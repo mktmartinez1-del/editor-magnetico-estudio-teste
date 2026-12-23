@@ -23,6 +23,8 @@ opc "command -v yt-dlp" "Baixar vídeo por link (yt-dlp)" "brew install yt-dlp"
 opc "[ -f '$S/gsap-core/SKILL.md' ]" "Skills do GSAP" "rode o instalador de novo"
 opc "[ -f '$S/talking-head-b-roll/SKILL.md' ] && [ -f '$S/animation-principles/SKILL.md' ] && [ -f '$S/motion-art-direction/SKILL.md' ] && [ -f '$S/animated-infographic/SKILL.md' ] && [ -f '$S/chart-animation/SKILL.md' ]" "Motion skills (b-roll, princípios, direção, infográfico, gráficos)" "rode o instalador de novo"
 opc "[ -f '$S/video-shotcraft/SKILL.md' ]" "Video Shotcraft" "rode o instalador de novo"
+opc "[ -f '$HOME/.claude/agents/agente-capa.md' ] && [ -f '$HOME/.claude/agents/agente-publicacao.md' ] && [ -f '$HOME/.claude/agents/revisor-final.md' ]" "Agentes da entrega (capa, legenda, revisão)" "rode o instalador com --skill"
+opc "[ -f '$S/reel-export/SKILL.md' ] && [ -f '$S/brand-intake/SKILL.md' ]" "Motion Graphics Skills (charlie947)" "rode o instalador de novo"
 opc "[ -x '$HOME/Constancy-Videos/.programa/earshot-venv/bin/earshot' ] && [ -f '$S/earshot/SKILL.md' ]" "Earshot (efeitos sonoros)" "rode o instalador de novo (sem ele, o Estúdio usa os sons do pacote)"
 opc "'$HOME/Constancy-Videos/.programa/manim-venv/bin/python' -c 'import manim'" "Manim" "brew install pango pkg-config cairo e rode o instalador de novo"
 if [ -d "$HOME/lemo-opuscar/core/render" ]; then echo "✓ Cinema premium (Lemo-Opuscar, uso não comercial)"; else echo "○ Cinema premium (opcional, não instalado)  →  instalar-mac.sh --cinema"; fi

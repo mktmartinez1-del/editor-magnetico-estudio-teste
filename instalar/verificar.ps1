@@ -18,6 +18,8 @@ Opc ($null -ne (Get-Command yt-dlp -ErrorAction SilentlyContinue)) "Baixar víde
 Opc (Test-Path "$S\gsap-core\SKILL.md") "Skills do GSAP"
 Opc ((Test-Path "$S\talking-head-b-roll\SKILL.md") -and (Test-Path "$S\animation-principles\SKILL.md") -and (Test-Path "$S\motion-art-direction\SKILL.md") -and (Test-Path "$S\animated-infographic\SKILL.md") -and (Test-Path "$S\chart-animation\SKILL.md")) "Motion skills"
 Opc (Test-Path "$S\video-shotcraft\SKILL.md") "Video Shotcraft"
+Opc ((Test-Path "$HOME\.claude\agents\agente-capa.md") -and (Test-Path "$HOME\.claude\agents\agente-publicacao.md") -and (Test-Path "$HOME\.claude\agents\revisor-final.md")) "Agentes da entrega (capa, legenda, revisão)"
+Opc ((Test-Path "$S\reel-export\SKILL.md") -and (Test-Path "$S\brand-intake\SKILL.md")) "Motion Graphics Skills (charlie947)"
 Opc ((Test-Path "$HOME\Constancy-Videos\.programa\earshot-venv\Scripts\earshot.exe") -and (Test-Path "$S\earshot\SKILL.md")) "Earshot (efeitos sonoros; sem ele, o Estúdio usa os sons do pacote)"
 $mv = "$HOME\Constancy-Videos\.programa\manim-venv\Scripts\python.exe"
 $temManim = $false; if (Test-Path $mv) { & $mv -c "import manim" 2>$null | Out-Null; $temManim = ($LASTEXITCODE -eq 0) }
