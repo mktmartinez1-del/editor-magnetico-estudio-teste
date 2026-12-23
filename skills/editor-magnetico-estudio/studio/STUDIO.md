@@ -35,7 +35,7 @@ O instalador do Constancy Editor já instala o motor 3D (`npm install` dentro de
    - A pessoa volta à tela por no mínimo 2 s entre os motions.
 2. **Só a copy:**
    - 100% motion: encadeie motions `cheia` seguindo a copy, com a narração do Andre (ou a voz que a pessoa escolher).
-   - Para uma peça única e longa (VSL), crie uma página própria no motor, como nos VSLs de referência em `~/Constancy-Videos/projetos/2026-12-05_vsl-*/`.
+   - Para uma peça única e longa (VSL), crie uma página própria no motor.
 3. **Preencher e compor (um comando só):**
    - Escreva `blocos.json` na pasta do projeto. Para cada momento, coloque um bloco com `inicio` (segundo da fala), `template` (ex.: `m15`), `modo` (`dividido`, `cheia` ou `transparente`) e `conteudo` (os campos do motion, que estão em `indice.json`, mais `dur`):
      ```json

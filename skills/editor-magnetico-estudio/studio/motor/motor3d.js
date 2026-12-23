@@ -97,7 +97,7 @@ let C={};
 // formato: 'cheia' (1080×1920), 'metade' (1080×960, motion em cima da pessoa) ou 'transparente' (sem fundo, .mov com alfa)
 // metade: título do motion abaixo de y 200 (faixa do nome do perfil no Reels) e fim do conteúdo dentro dos 960 px
 function formato(f){const st=$('stage'),cena=$('cena');st.classList.add('f-'+f);
-  if(f==='metade'){st.style.height='960px';cena.style.transformOrigin='540px 930px';cena.style.transform=`translateY(${C.metadeY??-300}px) scale(${C.escalaMetade||.6})`;}
+  if(f==='metade'){st.style.height='960px';cena.style.transformOrigin='540px 930px';cena.style.transform=`translateY(${Math.max(C.metadeY??-300,-300)}px) scale(${C.escalaMetade||.6})`;/* nunca acima de -300: título abaixo dos 200 px do topo (zona segura do Reels) */}
   if(f==='transparente'){document.documentElement.classList.add('alpha');}}
 function iniciar(padrao,montar,quadro,dur){C=conteudo(padrao);C.formato=q.get('formato')||C.formato||'cheia';if(C.formato==='dividido')C.formato='metade';window.C=C;tema(C.tema);$('stage').classList.toggle('umafonte',C.fonte==='uma');cenario();montar(C);formato(C.formato);
   const D=C.dur||dur;window.DURATION=D;window.seek=t=>quadro(Math.min(t,D),C);
