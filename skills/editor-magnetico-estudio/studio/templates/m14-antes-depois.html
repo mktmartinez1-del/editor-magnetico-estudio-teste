@@ -1,0 +1,99 @@
+<!doctype html><html><head><meta charset="utf-8"><title>M14 · Antes e depois (cartão que gira)</title>
+<link rel="stylesheet" href="../motor/motor3d.css">
+<style>
+#fl{position:absolute;left:0;top:0;transform-style:preserve-3d}
+.fc{position:absolute;left:-380px;top:-500px;width:760px;height:1000px;border-radius:58px;backface-visibility:hidden;-webkit-backface-visibility:hidden;overflow:hidden;
+  border:1.5px solid var(--cardline);box-shadow:var(--cardsh),inset 0 2px 0 rgba(255,255,255,.25)}
+.fc .ref{position:absolute;inset:0;mix-blend-mode:screen;pointer-events:none;z-index:5}
+#fA{background:color-mix(in srgb,var(--card) 90%,var(--sub))}
+#fB{background:var(--card);transform:rotateY(180deg);box-shadow:var(--cardsh),0 0 0 3px var(--ac),0 0 90px var(--acglow)}
+.tag{position:absolute;left:60px;top:60px;padding:12px 26px;border-radius:999px;font-size:28px;font-weight:800;letter-spacing:.16em;text-transform:uppercase}
+#fA .tag{background:var(--chip);color:var(--sub)}
+#fB .tag{background:var(--ac);color:var(--onac);box-shadow:0 12px 34px var(--acglow)}
+.ti{position:absolute;left:60px;right:60px;top:150px;font-size:62px;font-weight:800;letter-spacing:-.04em;line-height:1.05;text-wrap:balance}
+#fA .ti{color:var(--sub)}
+.va{position:absolute;left:0;width:760px;top:400px;text-align:center;font-size:150px;font-weight:800;letter-spacing:-.06em;line-height:1;white-space:nowrap;font-variant-numeric:tabular-nums}
+#fA .va{color:var(--sub);opacity:.75}
+#fB .va{color:var(--ac);text-shadow:0 0 50px var(--acglow)}
+.sv{position:absolute;left:0;top:560px;overflow:visible}
+.ft{position:absolute;left:60px;right:60px;top:840px;display:flex;align-items:center;gap:22px}
+.ft s{font-size:36px;font-weight:700;color:var(--sub);white-space:nowrap}
+.ft .ar{flex:1;height:40px;position:relative}
+.ft .pc{display:flex;align-items:center;gap:12px;padding:14px 26px;border-radius:999px;background:color-mix(in srgb,var(--ac) 16%,transparent);border:2px solid color-mix(in srgb,var(--ac) 40%,transparent);color:var(--ac);font-size:40px;font-weight:800;letter-spacing:-.02em;white-space:nowrap}
+.up{width:0;height:0;border-left:12px solid transparent;border-right:12px solid transparent;border-bottom:18px solid currentColor;display:inline-block}
+.dn{width:0;height:0;border-left:12px solid transparent;border-right:12px solid transparent;border-top:18px solid currentColor;display:inline-block}
+.fx{position:absolute;left:60px;top:850px;display:flex;align-items:center;gap:14px;font-size:32px;font-weight:700;color:var(--sub)}
+.sh{position:absolute;left:-360px;top:540px;width:720px;height:80px;border-radius:50%;background:radial-gradient(closest-side,rgba(0,0,0,.28),transparent);filter:blur(10px)}
+.halo{position:absolute;left:-420px;top:-420px;width:840px;height:840px;border-radius:50%;background:var(--ac);filter:blur(120px)}
+</style></head><body>
+<div id="stage"><div id="cena">
+  <div id="world"><div class="obj" id="o">
+    <div class="halo" id="halo"></div>
+    <div class="sh" id="sh"></div>
+    <div id="fl">
+      <div class="fc" id="fA"><div class="tag" id="tA"></div><div class="ti" id="iA"></div><div class="va" id="vA"></div>
+        <svg class="sv" width="760" height="230" viewBox="0 0 760 230"><path id="pA" d="M70 40 C170 50 210 120 300 110 S430 170 520 160 S640 210 690 200" fill="none" stroke="var(--sub)" stroke-width="8" stroke-linecap="round" stroke-dasharray="4 18" opacity=".6"/></svg>
+        <div class="fx" id="xA"><i class="dn"></i><span id="sA"></span></div>
+        <div class="ref" id="rA"></div></div>
+      <div class="fc" id="fB"><div class="tag" id="tB"></div><div class="ti" id="iB"></div><div class="va" id="vB"></div>
+        <svg class="sv" width="760" height="230" viewBox="0 0 760 230"><defs><linearGradient id="gB" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="var(--ac)" stop-opacity=".3"/><stop offset="1" stop-color="var(--ac)" stop-opacity="0"/></linearGradient></defs>
+          <path id="aB" d="M70 200 C170 190 210 150 300 150 S430 90 520 90 S640 30 690 24 L690 230 L70 230 Z" fill="url(#gB)"/>
+          <path id="pB" d="M70 200 C170 190 210 150 300 150 S430 90 520 90 S640 30 690 24" fill="none" stroke="var(--ac)" stroke-width="9" stroke-linecap="round"/>
+          <circle id="dB" cx="690" cy="24" r="14" fill="var(--ac)" stroke="var(--card)" stroke-width="6"/></svg>
+        <div class="ft"><s id="sB"></s><div class="ar"><svg width="100%" height="40" viewBox="0 0 200 40" preserveAspectRatio="none" style="overflow:visible"><path id="arB" d="M4 20 L186 20" stroke="var(--ac)" stroke-width="5" stroke-linecap="round" fill="none"/><path id="hdB" d="M174 8 L190 20 L174 32" stroke="var(--ac)" stroke-width="5" stroke-linecap="round" stroke-linejoin="round" fill="none"/></svg></div><div class="pc" id="pc"></div></div>
+        <div class="ref" id="rB"></div></div>
+    </div>
+  </div></div>
+</div></div>
+<script src="../motor/temas3d.js"></script>
+<script src="../motor/motor3d.js"></script>
+<script>
+// Conteúdo trocável (o editor preenche window.CONTEUDO antes do motor)
+const PADRAO={tema:'claro-laranja',dur:6,
+  antes:{tag:'Antes',titulo:'Vendendo só no balcão',valor:'R$ 3.200',sub:'por mês, sem previsão'},
+  depois:{tag:'Depois',titulo:'Com pedidos pelo WhatsApp',valor:'R$ 11.800',sub:'por mês'}};
+// lê o número de um texto como "R$ 3.200" ou "4,8 mil" (formato brasileiro)
+const num=s=>{const m=String(s).match(/\d[\d.]*(,\d+)?/);if(!m)return null;return{v:parseFloat(m[0].replace(/\./g,'').replace(',','.')),casas:(m[1]||',').length-1,m:m[0]};};
+Studio.iniciar(PADRAO,C=>{
+  const A=C.antes,B=C.depois;
+  $('tA').textContent=A.tag||'Antes';$('tB').textContent=B.tag||'Depois';
+  $('iA').textContent=A.titulo;$('iB').textContent=B.titulo;
+  $('vA').textContent=A.valor;$('sA').textContent=A.sub||'';
+  $('sB').textContent=A.valor;
+  C._na=num(A.valor);C._nb=num(B.valor);
+  const ok=C._na&&C._nb&&C._na.v>0&&C._nb.v>C._na.v;C._pct=ok?Math.round((C._nb.v/C._na.v-1)*100):null;
+  $('pc').innerHTML=C._pct!=null?`<i class="up"></i>+${C._pct.toLocaleString('pt-BR')}%`:`<i class="up"></i>${B.sub||''}`;
+  // valor grande cabe no cartão
+  const fs=s=>Math.round(Math.min(150,640/(String(s).length*.58)));$('vA').style.fontSize=fs(A.valor)+'px';$('vB').style.fontSize=fs(B.valor)+'px';
+  C._lp=$('pB').getTotalLength();C._la=$('pA').getTotalLength();
+},(t,C)=>{
+  const D=C.dur,tf=1.75;
+  // giro do cartão (mola firme, pequeno passo do alvo) + câmera girando junto
+  const kf=sp(t-tf,15,.68),ry=180*kf;
+  const lift=Math.sin(cl((t-tf)/.7)*Math.PI);
+  $('fl').style.transform=`translateZ(${(lift*220).toFixed(1)}px) rotateY(${ry.toFixed(2)}deg) rotateZ(${(lift*-4).toFixed(2)}deg)`;
+  const P=K([[0,[0,380,-140,26,22,6,.86]],[.6,[0,10,0,10,16,2,.92]],[tf,[0,0,60,6,10,1,.95]],[tf+.75,[0,-10,40,4,-16,-1,.93]],[3.7,[0,0,90,6,-6,0,.95]],[D,[0,0,40,8,8,1,.92]]]);
+  const p=P(t);$('o').style.transform=TR(p);
+  $('sh').style.opacity=(.6-.35*lift).toFixed(3);$('sh').style.transform=`translateZ(-120px) scale(${(1-.2*lift).toFixed(3)})`;
+  $('halo').style.opacity=(.06+.24*cl((t-tf-.3)/.4)).toFixed(3);$('halo').style.transform='translateZ(-260px)';
+  // frente (antes): apagada
+  rise($('tA'),t,.2,24);rise($('iA'),t,.32,30);rise($('vA'),t,.5,36);rise($('xA'),t,1.0,24);
+  $('pA').style.opacity=(.6*cl((t-.7)/.15)).toFixed(3);$('pA').style.clipPath=`inset(0 ${(100*(1-e3(cl((t-.7)/.7)))).toFixed(1)}% 0 0)`;
+  $('fA').style.filter=`saturate(${(.6-.4*cl((t-1.1)/.5)).toFixed(3)}) brightness(${(1-.08*cl((t-1.1)/.5)).toFixed(3)})`;
+  // verso (depois): número conta do antes ao depois
+  const B=C.depois;let vb=B.valor;
+  if(C._na&&C._nb){const k=eo5(cl((t-(tf+.35))/1.0)),v=lerp(C._na.v,C._nb.v,k);vb=B.valor.replace(C._nb.m,v.toLocaleString('pt-BR',{minimumFractionDigits:C._nb.casas,maximumFractionDigits:C._nb.casas}));}
+  $('vB').textContent=vb;
+  const t2=tf+.3;rise($('tB'),t,t2-.1,20,null,0);rise($('iB'),t,t2,30);
+  const kl=e3(cl((t-(t2+.15))/.8));$('pB').style.visibility=kl<.005?'hidden':'visible';$('pB').style.strokeDasharray=C._lp;$('pB').style.strokeDashoffset=(C._lp*(1-kl)).toFixed(1);
+  $('aB').style.clipPath=`inset(0 ${(100*(1-kl)).toFixed(1)}% 0 0)`;
+  const kd=sp(t-(t2+.9),22,.5);$('dB').setAttribute('r',(14*Math.max(0,kd)).toFixed(2));
+  // linha antes → depois
+  rise($('sB'),t,3.25,20,null,6);
+  const ka=e5(cl((t-3.35)/.45));$('arB').style.visibility=ka<.005?'hidden':'visible';$('arB').style.strokeDasharray=190;$('arB').style.strokeDashoffset=(190*(1-ka)).toFixed(1);$('hdB').style.opacity=cl((ka-.85)/.15);
+  pop($('pc'),t,3.75);
+  specSweep($('rA'),t,24,.22);specSweep($('rB'),t+1.2,26,.32);
+  flash(t,tf+.3,.16,.22);
+  fundo(t,{dof:.25*lift});
+},6);
+</script></body></html>

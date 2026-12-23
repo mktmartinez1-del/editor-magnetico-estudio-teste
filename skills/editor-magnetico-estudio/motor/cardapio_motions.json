@@ -1,0 +1,128 @@
+[
+ {
+  "id": "caixinha",
+  "nome": "Caixinha de pergunta",
+  "grupo": "Sobre o vídeo",
+  "desc": "A pergunta do seguidor aparece na caixinha do Instagram.",
+  "previa": "motions/caixinha.mp4"
+ },
+ {
+  "id": "palavra-atras",
+  "nome": "Palavra gigante atrás da cabeça",
+  "grupo": "Pessoa sem fundo",
+  "desc": "A palavra-chave enorme atrás de você.",
+  "previa": "motions/palavra-atras.mp4"
+ },
+ {
+  "id": "palavra-elegante",
+  "nome": "Palavra elegante atrás da cabeça",
+  "grupo": "Pessoa sem fundo",
+  "desc": "Palavra em serifa dourada, fina e premium, atrás de você.",
+  "previa": "motions/palavra-elegante.mp4"
+ },
+ {
+  "id": "pilares",
+  "nome": "Pilares crescendo",
+  "grupo": "Pessoa sem fundo",
+  "desc": "Barras douradas sobem atrás da cabeça.",
+  "previa": "motions/pilares.mp4"
+ },
+ {
+  "id": "neon-3d",
+  "nome": "Neon 3D atrás da cabeça",
+  "grupo": "Pessoa sem fundo",
+  "desc": "Um símbolo em neon com profundidade acende atrás de você.",
+  "previa": "motions/neon-3d.mp4"
+ },
+ {
+  "id": "pelicula",
+  "nome": "Película de fotos",
+  "grupo": "Pessoa sem fundo",
+  "desc": "Uma fita de filme com fotos passa atrás de você.",
+  "previa": "motions/pelicula.mp4"
+ },
+ {
+  "id": "fita",
+  "nome": "Fita dourada em volta",
+  "grupo": "Sobre o vídeo",
+  "desc": "Uma fita dourada nasce e contorna você.",
+  "previa": "motions/fita.mp4"
+ },
+ {
+  "id": "balao",
+  "nome": "Balão de fala",
+  "grupo": "Sobre o vídeo",
+  "desc": "Um balão com a frase entre aspas sai da sua cabeça.",
+  "previa": "motions/balao.mp4"
+ },
+ {
+  "id": "card-vidro",
+  "nome": "Card de vidro com gráfico",
+  "grupo": "Sobre o vídeo",
+  "desc": "Cartão de vidro com o gráfico subindo ao seu lado.",
+  "previa": "motions/card-vidro.mp4"
+ },
+ {
+  "id": "cartao-valor",
+  "nome": "Cartão com valor",
+  "grupo": "Tela dividida",
+  "desc": "Um cartão laranja com o valor, e você embaixo.",
+  "previa": "motions/cartao-valor.mp4"
+ },
+ {
+  "id": "grafico",
+  "nome": "Gráfico subindo",
+  "grupo": "Tela dividida",
+  "desc": "Gráfico de linha subindo, com o valor de antes e de agora.",
+  "previa": "motions/grafico.mp4"
+ },
+ {
+  "id": "antes-depois",
+  "nome": "Antes × depois",
+  "grupo": "Tela dividida",
+  "desc": "Dois quadros lado a lado: sem edição e com edição.",
+  "previa": "motions/antes-depois.mp4"
+ },
+ {
+  "id": "numero",
+  "nome": "Número gigante",
+  "grupo": "Motion (tela inteira)",
+  "desc": "O número enorme em dourado com um ícone.",
+  "previa": "motions/numero.mp4"
+ },
+ {
+  "id": "numero-ceu",
+  "nome": "Número gigante no céu",
+  "grupo": "Motion (tela inteira)",
+  "desc": "O valor gigante aparece no céu da imagem.",
+  "previa": "motions/numero-ceu.mp4"
+ },
+ {
+  "id": "passo-a-passo",
+  "nome": "Passo a passo com ícones",
+  "grupo": "Motion (tela inteira)",
+  "desc": "Etapas numeradas com ícones 3D entrando em sequência.",
+  "previa": "motions/passo-a-passo.mp4"
+ },
+ {
+  "id": "icones-contando",
+  "nome": "Ícones contando",
+  "grupo": "Motion (tela inteira)",
+  "desc": "Ícones repetidos aparecem um a um (ex.: 4 casas).",
+  "previa": "motions/icones-contando.mp4"
+ },
+ {
+  "id": "enquete",
+  "nome": "Enquete do Instagram",
+  "grupo": "Motion (tela inteira)",
+  "desc": "A caixinha de enquete com as opções aparecendo.",
+  "previa": "motions/enquete.mp4"
+ },
+ {
+  "id": "palavra-colchetes",
+  "nome": "Palavra riscada e trocada",
+  "grupo": "Motion (tela inteira)",
+  "desc": "Uma palavra é riscada e outra entra no lugar, com brilho.",
+  "previa": "motions/palavra-colchetes.mp4"
+ }
+]

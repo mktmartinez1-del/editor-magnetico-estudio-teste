@@ -1,0 +1,196 @@
+<!doctype html><html><head><meta charset="utf-8"><title>M30 · Conceito em cartão (direção de arte)</title>
+<link rel="stylesheet" href="../motor/motor3d.css">
+<style>
+/* Estilo "direção de arte": preto + 1 cor que guia o olho, cartão de interface com o conceito funcionando,
+   título com máscara e círculo à mão, legenda palavra a palavra, grão, poeira em camadas e brilho. */
+#stage{--mono:"SF Mono",Menlo,Consolas,ui-monospace,monospace}
+#luz{position:absolute;left:540px;top:640px;width:1100px;height:1100px;margin:-550px 0 0 -550px;border-radius:50%;
+  background:radial-gradient(circle,var(--acglow) 0%,rgba(0,0,0,0) 62%);opacity:.0;filter:blur(30px);pointer-events:none}
+#poeira,#poeira2{position:absolute;inset:-80px;pointer-events:none}
+#poeira i,#poeira2 i{position:absolute;border-radius:50%;background:var(--ink)}
+#grao{position:absolute;inset:-60px;pointer-events:none;opacity:.09;mix-blend-mode:overlay;
+  background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='220' height='220'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='2' stitchTiles='stitch'/></filter><rect width='100%' height='100%' filter='url(%23n)'/></svg>")}
+#blk{position:absolute;left:-540px;top:-960px;width:1080px;height:1920px}
+#card{position:absolute;left:130px;top:430px;width:820px;min-height:420px;border-radius:30px;background:linear-gradient(180deg,rgba(255,255,255,.035),rgba(255,255,255,0) 40%),var(--card);
+  border:1px solid var(--cardline);box-shadow:var(--cardsh),0 1px 0 rgba(255,255,255,.06) inset;overflow:hidden;transform-origin:50% 50%}
+#selo{position:absolute;left:50%;top:26px;transform:translateX(-50%);display:flex;align-items:center;gap:12px;padding:9px 20px;border-radius:999px;
+  background:var(--chip);border:1px solid var(--cardline);font:700 22px var(--mono);letter-spacing:.16em;text-transform:uppercase;color:var(--sub);white-space:nowrap;z-index:3}
+#selo i{width:11px;height:11px;border-radius:50%;background:var(--ac);box-shadow:0 0 14px var(--acglow)}
+#demo{position:absolute;left:0;top:0;width:820px;height:420px;transform-origin:50% 50%}
+.mono{font-family:var(--mono)}
+/* timeline */
+.tl-l{position:absolute;left:46px;font:500 25px var(--mono);color:var(--sub)}
+.tl-r{position:absolute;left:190px;right:70px;height:3px;border-radius:3px;background:var(--cardline)}
+.tl-f{position:absolute;left:0;top:0;height:3px;background:var(--ac);opacity:.65;border-radius:3px}
+.kf{position:absolute;width:26px;height:26px;margin:-13px 0 0 -13px;transform:rotate(45deg);border:3px solid var(--sub);border-radius:4px;background:var(--card)}
+.kf.on{background:var(--ac);border-color:var(--ac);box-shadow:0 0 18px var(--acglow)}
+#ph{position:absolute;top:86px;width:4px;height:290px;margin-left:-2px;background:var(--ac);box-shadow:0 0 18px var(--acglow);border-radius:4px}
+#ph:before{content:"";position:absolute;left:-10px;top:-12px;width:24px;height:24px;border-radius:50%;background:var(--ac);box-shadow:0 0 22px var(--acglow)}
+/* curva */
+#cv path{fill:none;stroke-linecap:round}
+#trilho{position:absolute;left:70px;right:70px;top:352px;height:4px;border-radius:4px;background:var(--cardline)}
+#bola{position:absolute;top:340px;width:28px;height:28px;margin-left:-14px;border-radius:50%;background:var(--ink);box-shadow:0 0 18px rgba(255,255,255,.35)}
+.rot{position:absolute;top:378px;font:600 22px var(--mono);color:var(--ac);letter-spacing:.06em}
+/* barras */
+.bar{position:absolute;bottom:40px;width:62px;border-radius:12px 12px 6px 6px;background:linear-gradient(180deg,#3a3d42,#26282c);transform-origin:50% 100%}
+.bar.d{background:var(--ac);box-shadow:0 0 40px var(--acglow)}
+.bar.d:before{content:"";position:absolute;left:50%;top:-30px;width:20px;height:20px;margin-left:-10px;border-radius:50%;background:var(--ac);box-shadow:0 0 20px var(--acglow)}
+.kpi{position:absolute;top:92px;padding:14px 20px;border-radius:16px;background:var(--chip);border:1px solid var(--cardline);min-width:190px}
+.kpi small{display:block;font:500 19px var(--mono);color:var(--sub);margin-bottom:4px}.kpi b{font-size:40px;font-weight:800;color:var(--ink);letter-spacing:-.02em}
+.kpi b.ac{color:var(--ac)}
+/* contador */
+#cnt{position:absolute;left:0;right:0;top:150px;text-align:center}
+#cnt small{display:block;font:600 21px var(--mono);letter-spacing:.2em;color:var(--sub);margin-bottom:14px;text-transform:uppercase}
+#cntv{display:inline-block;padding:16px 40px;border-radius:18px;background:var(--chip);border:1px solid var(--cardline);font:700 70px var(--mono);color:var(--ac);text-shadow:0 0 24px var(--acglow);letter-spacing:-.02em}
+#rastro{position:absolute;left:0;top:112px;height:12px;width:300px;border-radius:12px;background:linear-gradient(90deg,transparent,rgba(255,255,255,.75));filter:blur(6px)}
+/* máscara */
+.mk{position:absolute;left:0;right:0;text-align:center;overflow:hidden;height:150px}
+.mk span{display:inline-block;font-size:128px;font-weight:800;letter-spacing:-.05em;color:var(--ink);line-height:150px}
+.mkl{position:absolute;left:110px;right:110px;height:6px;border-radius:6px;background:var(--ac);box-shadow:0 0 18px var(--acglow);transform-origin:0 50%}
+.chip{position:absolute;padding:8px 18px;border-radius:999px;background:var(--chip);border:1px solid var(--cardline);font:700 21px var(--mono);letter-spacing:.12em;color:var(--sub);text-transform:uppercase;white-space:nowrap}
+.chip.on{color:var(--ac);border-color:var(--ac);background:rgba(0,0,0,.2)}
+.chip i{display:inline-block;width:9px;height:9px;border-radius:50%;background:var(--ac);margin-right:10px;vertical-align:2px}
+/* ondas */
+.wv{position:absolute;top:150px;width:6px;border-radius:6px;background:#4a4d52}
+.wv.on{background:var(--ac);box-shadow:0 0 10px var(--acglow)}
+.pal{position:absolute;top:296px;padding:8px 18px;border-radius:999px;background:var(--chip);border:1px solid var(--cardline);font-size:26px;font-weight:700;color:var(--ink)}
+.pal.on{background:var(--ac);color:var(--onac);border-color:var(--ac)}
+/* textos */
+#tit{position:absolute;left:0;right:0;top:1020px;text-align:center;height:150px}
+#titw{position:relative;display:inline-block;overflow:hidden;padding:0 26px;height:150px}
+#titt{display:inline-block;font-size:118px;font-weight:800;letter-spacing:-.055em;line-height:150px;color:var(--ink)}
+#titt b{color:var(--ac);font-weight:800}
+#circ{position:absolute;left:50%;top:1012px;overflow:visible;pointer-events:none}
+#circ path{fill:none;stroke:var(--ac);stroke-width:7;stroke-linecap:round;filter:drop-shadow(0 0 10px var(--acglow))}
+#sub{position:absolute;left:90px;right:90px;top:1196px;text-align:center;font-size:50px;font-weight:700;letter-spacing:-.02em;line-height:1.3;color:var(--ink)}
+#sub .w{display:inline-block;white-space:nowrap}
+#sub .d{color:var(--ac);position:relative}
+#sub .d u{position:absolute;left:0;right:0;bottom:-6px;height:5px;border-radius:5px;background:var(--ac);transform-origin:0 50%;text-decoration:none}
+</style></head><body>
+<div id="stage"><div id="cena">
+  <div id="luz"></div><div id="poeira"></div>
+  <div id="world"><div class="obj" id="o"><div id="blk">
+    <div id="card"><div id="selo"><i></i><span id="selot"></span></div><div id="demo"></div></div>
+    <div id="tit"><div id="titw"><span id="titt"></span></div></div>
+    <svg id="circ"><path id="circp"/></svg>
+    <div id="sub"></div>
+  </div></div></div>
+  <div id="poeira2"></div><div id="grao"></div>
+</div></div>
+<script src="../motor/temas3d.js"></script>
+<script src="../motor/motor3d.js"></script>
+<script>
+// Conteúdo trocável:
+//  selo (etiqueta do cartão) · titulo ("pullback." — *palavra* fica na cor) · circulo (true = círculo à mão no título)
+//  frase (legenda que entra palavra a palavra no tempo da fala) · destaque (palavra da frase na cor, sublinhada)
+//  demo: "timeline" | "curva" | "barras" | "contador" | "mascara" | "ondas"   + campos da demo:
+//   timeline: linhas ["posição","escala",...]          curva: rotulos ["acelera","freia"]
+//   barras: valores [..], destaque (índice), kpis [["retenção","34%"],["salvamentos","+4%"]]
+//   contador: de, ate, sufixo, rotulo                    mascara: mascara ["mask","reveal"], chips ["clip-path","overflow hidden"]
+//   ondas: palavras ["solta","palavra","por","palavra"]
+//  tempos (opcional): [t0, t1] da legenda; sem isso a frase se espalha pela duração.
+const PADRAO={tema:'noite-amarelo',dur:5.5,selo:'Termos de motion',demo:'barras',titulo:'pullback.',circulo:true,
+  frase:'A câmera sai do detalhe e revela o contexto inteiro.',destaque:'contexto',
+  valores:[38,52,46,64,58,72,96],destaque_barra:6,kpis:[['retenção','34%'],['salvamentos','+4%']],
+  linhas:['posição','escala','opacidade','blur'],rotulos:['acelera','freia'],de:0,ate:1654,sufixo:' px/s',rotulo:'velocidade',
+  palavras:['solta','palavra','por','palavra'],mascara:['mask','reveal'],chips:['clip-path','overflow hidden']};
+const esc=s=>String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;');
+const norm=s=>s.toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g,'').replace(/[^\w%]/g,'');
+let NW=0,ID=-1,DEMO=null;
+// pseudo-aleatório fixo (render determinístico)
+const rnd=(i,s=1)=>{const x=Math.sin(i*127.1+s*311.7)*43758.5453;return x-Math.floor(x);};
+
+// ---------- demos: cada uma devolve {html, quadro(t, k)} ; k = tempo desde a entrada do cartão ----------
+const DEMOS={
+ timeline(C){const L=C.linhas.slice(0,4),xs=L.map((_,i)=>[.08+.1*i,.38+.07*i,.7+.05*(i%2)]);let h='';
+  L.forEach((n,i)=>{const y=126+i*68;h+=`<div class="tl-l" style="top:${y-17}px">${esc(n)}</div><div class="tl-r" style="top:${y}px"><div class="tl-f" id="tf${i}"></div></div>`;
+   xs[i].forEach((x,j)=>h+=`<div class="kf" id="k${i}_${j}" style="left:${190+x*560}px;top:${y+1}px"></div>`);});
+  h+='<div id="ph"></div>';
+  return {html:h,quadro(t,k,D){const px=K([[.35,[0]],[D-1.1,[1]]],)(k)[0],X=190+px*560;$('ph').style.left=X+'px';
+   L.forEach((_,i)=>{$('tf'+i).style.width=(px*560)+'px';xs[i].forEach((x,j)=>{const el=$(`k${i}_${j}`),a=.15+.06*(i+j),s=Math.max(0,sp(k-a,26,.55));
+    el.style.transform=`rotate(45deg) scale(${s.toFixed(3)})`;el.classList.toggle('on',x<=px+.001);});});}}},
+ curva(C){const r=C.rotulos||['acelera','freia'];
+  const h=`<svg id="cv" width="820" height="420" style="position:absolute;left:0;top:0"><path d="M90 300 L730 300" stroke="var(--cardline)" stroke-width="3"/>
+   <path id="cvp" d="M90 300 C 330 300, 470 110, 730 110" stroke="var(--ac)" stroke-width="7" style="filter:drop-shadow(0 0 10px var(--acglow))"/><circle id="cvd" r="12" fill="var(--ac)"/></svg>
+   <div id="trilho"></div><div id="bola"></div><div class="rot" id="r0" style="left:70px">${esc(r[0])}</div><div class="rot" id="r1" style="right:70px">${esc(r[1])}</div>`;
+  return {html:h,quadro(t,k,D){const p=$('cvp'),L=p.getTotalLength(),u=e3(cl((k-.3)/(D-1.4)));p.style.strokeDasharray=L;p.style.strokeDashoffset=(L*(1-u)).toFixed(1);
+   const q=p.getPointAtLength(L*u);$('cvd').setAttribute('cx',q.x);$('cvd').setAttribute('cy',q.y);$('cvd').style.opacity=u>0?1:0;
+   $('bola').style.left=(70+680*u)+'px';const v=Math.abs(e3(cl((k-.3)/(D-1.4)+.01))-u)*80;$('bola').style.filter=v>.3?`blur(${Math.min(6,v).toFixed(1)}px)`:'none';
+   show($('r0'),cl((k-.5)/.3));show($('r1'),cl((k-(D-1.4))/.3));}}},
+ barras(C){const v=C.valores,n=v.length,w=62,gap=(700-n*w)/(n-1),mx=Math.max(...v),dI=C.destaque_barra??n-1;let h='';
+  v.forEach((x,i)=>h+=`<div class="bar${i===dI?' d':''}" id="b${i}" style="left:${60+i*(w+gap)}px;height:${(x/mx*250).toFixed(0)}px"></div>`);
+  (C.kpis||[]).slice(0,2).forEach((kp,i)=>h+=`<div class="kpi" id="kp${i}" style="left:${60+i*220}px"><small>${esc(kp[0])}</small><b class="${i?'ac':''}">${esc(kp[1])}</b></div>`);
+  const bx=60+dI*(w+gap)+w/2;
+  return {html:h,quadro(t,k,D){v.forEach((_,i)=>{const s=Math.max(0,sp(k-.2-.05*i,20,.6));$('b'+i).style.transform=`scaleY(${s.toFixed(3)})`;});
+   (C.kpis||[]).slice(0,2).forEach((_,i)=>rise($('kp'+i),k,.9+.15*i,24));
+   // pullback: começa colado na barra de destaque e recua revelando o painel
+   const z=K([[0,[2.4,bx]],[.25,[2.4,bx]],[1.6,[1,410]]],)(k);$('demo').style.transformOrigin=`${z[1]}px 330px`;$('demo').style.transform=`scale(${z[0].toFixed(4)})`;}}},
+ contador(C){const h=`<div id="rastro"></div><div id="cnt"><small>${esc(C.rotulo||'')}</small><span id="cntv">0</span></div>`;
+  return {html:h,quadro(t,k,D){const a=.4,b=Math.min(D-1.3,1.9),u=cl((k-a)/(b-a)),ve=1-u;// velocidade cai no freio
+   const val=lerp(C.de??0,C.ate,eo5(u));$('cntv').textContent=Math.round(val).toLocaleString('pt-BR')+(C.sufixo||'');
+   // motion blur: rastro proporcional à velocidade (cai para 0 quando freia)
+   const sp_=u>0&&u<1?Math.pow(1-u,4):0;$('rastro').style.opacity=(sp_*.9).toFixed(3);$('rastro').style.transform=`translateX(${(80+k*900)%1100-200}px) scaleX(${(.4+sp_).toFixed(3)})`;
+   $('cntv').style.filter=sp_>.05?`blur(${(sp_*5).toFixed(1)}px)`:'none';}}},
+ mascara(C){const p=(C.mascara||['mask','reveal']).slice(0,2),ch=(C.chips||[]).slice(0,2);let h='';
+  p.forEach((w,i)=>h+=`<div class="mk" style="top:${70+i*150}px"><span id="m${i}">${esc(w)}</span></div><div class="mkl" id="ml${i}" style="top:${212+i*150}px"></div>`);
+  ch.forEach((c,i)=>h+=`<div class="chip" id="c${i}" style="left:${ch.length>1?(i?430:130):300}px;top:372px"><i></i>${esc(c)}</div>`);
+  return {html:h,quadro(t,k,D){p.forEach((_,i)=>{const a=.35+.3*i,s=sp(k-a,20,.72);$('m'+i).style.transform=`translateY(${((1-s)*150).toFixed(1)}px)`;
+    $('ml'+i).style.transform=`scaleX(${e5(cl((k-a+.15)/.45)).toFixed(3)})`;});
+   ch.forEach((_,i)=>{const a=1.2+.3*i;pop($('c'+i),k,a);$('c'+i).classList.toggle('on',k>a+.5+.4*i);});}}},
+ ondas(C){const N=96,p=(C.palavras||[]).slice(0,5);let h='';
+  for(let i=0;i<N;i++){const a=10+Math.abs(Math.sin(i*.55)*Math.cos(i*.21))*90+rnd(i)*30;h+=`<div class="wv" id="v${i}" style="left:${60+i*7.3}px;height:${a.toFixed(0)}px;margin-top:${(-a/2+60).toFixed(0)}px"></div>`;}
+  h+='<div id="ph" style="top:100px;height:120px"></div>';
+  p.forEach((w,i)=>h+=`<div class="pal" id="pw${i}" style="left:${70+i*(680/Math.max(1,p.length))}px">${esc(w)}</div>`);
+  return {html:h,quadro(t,k,D){const u=cl((k-.3)/(D-1.3)),X=60+u*700;$('ph').style.left=X+'px';
+   for(let i=0;i<N;i++)$('v'+i).classList.toggle('on',60+i*7.3<=X);
+   p.forEach((_,i)=>{const a=.3+(D-1.3)*(i+.3)/p.length;pop($('pw'+i),k,a);$('pw'+i).classList.toggle('on',k>=a&&k<a+(D-1.3)/p.length);});}}}
+};
+
+Studio.iniciar(PADRAO,C=>{
+  $('selot').textContent=C.selo||'';if(!C.selo)$('selo').style.display='none';
+  // título: *palavra* na cor
+  $('titt').innerHTML=esc(C.titulo).replace(/\*([^*]+)\*/g,'<b>$1</b>');
+  // título longo: diminui a fonte até caber em 940 px
+  document.fonts.ready.then(()=>{});let fs=118;$('titt').style.fontSize=fs+'px';
+  while($('titt').scrollWidth>900&&fs>60){fs-=4;$('titt').style.fontSize=fs+'px';}
+  const ws=(C.frase||'').split(/\s+/).filter(Boolean);NW=ws.length;const dn=norm(C.destaque||'');
+  $('sub').innerHTML=ws.map((w,i)=>{const d=dn&&norm(w)===dn&&ID<0;if(d)ID=i;return `<span class="w${d?' d':''}" id="w${i}">${esc(w)}${d?'<u id="sul"></u>':''}</span>`;}).join(' ');
+  DEMO=(DEMOS[C.demo]||DEMOS.barras)(C);$('demo').innerHTML=DEMO.html;
+  // poeira em duas camadas (parallax): fundo lento e pequena, frente mais rápida e desfocada
+  let a='',b='';for(let i=0;i<46;i++)a+=`<i style="left:${(rnd(i)*1240).toFixed(0)}px;top:${(rnd(i,2)*2080).toFixed(0)}px;width:${(2+rnd(i,3)*2.5).toFixed(1)}px;height:${(2+rnd(i,3)*2.5).toFixed(1)}px;opacity:${(.08+rnd(i,4)*.25).toFixed(2)}"></i>`;
+  for(let i=0;i<10;i++)b+=`<i style="left:${(rnd(i,7)*1240).toFixed(0)}px;top:${(rnd(i,8)*2080).toFixed(0)}px;width:${(5+rnd(i,9)*6).toFixed(1)}px;height:${(5+rnd(i,9)*6).toFixed(1)}px;opacity:${(.06+rnd(i,5)*.12).toFixed(2)};filter:blur(3px)"></i>`;
+  $('poeira').innerHTML=a;$('poeira2').innerHTML=b;
+},(t,C)=>{
+  const D=C.dur,out=cl((t-(D-.36))/.3);
+  // câmera: entra de perto e inclinada, assenta (mola) e faz um push-in lento; sai com blur
+  const P=K([[0,[0,90,-260,14,-8,-2,.94]],[.9,[0,0,0,2,-1,0,1]],[D,[0,-14,60,-1.5,2,0,1.02]]]);
+  const v=P(t);v[1]+=Math.sin(t*1.9)*3;$('o').style.transform=TR(v);
+  // parallax: grade .35x, poeira .7x, poeira da frente 1.25x
+  $('dots').style.transform=`translate(${(-t*4)%44}px,${(-t*7)%44}px)`;
+  $('poeira').style.transform=`translate(${(-t*9).toFixed(1)}px,${(-t*16).toFixed(1)}px)`;
+  $('poeira2').style.transform=`translate(${(-t*16).toFixed(1)}px,${(-t*30).toFixed(1)}px)`;
+  $('grao').style.transform=`translate(${(rnd(Math.floor(t*24))*60-30).toFixed(0)}px,${(rnd(Math.floor(t*24),3)*60-30).toFixed(0)}px)`;
+  // luz guia: acende com o cartão e respira
+  $('luz').style.opacity=(cl(t/.8)*(.55+.08*Math.sin(t*2.4))*(1-out*.6)).toFixed(3);
+  // cartão: sobe com mola, blur de entrada, inclinação que assenta
+  const kc=sp(t-.05,18,.62),card=$('card');card.style.transform=`translateY(${((1-kc)*120).toFixed(1)}px) rotateX(${((1-kc)*18).toFixed(2)}deg) scale(${(.92+.08*kc).toFixed(4)})`;
+  card.style.opacity=cl(t/.2).toFixed(3);const cb=(1-cl(t/.35))*14;card.style.filter=cb>.1?`blur(${cb.toFixed(1)}px)`:'none';
+  DEMO.quadro(t,t-.05,D);
+  // título: máscara (sobe de trás da linha) com motion blur vertical
+  const kt=sp(t-.25,20,.7),tt=$('titt');tt.style.transform=`translateY(${((1-kt)*150).toFixed(1)}px)`;const tb=(1-cl((t-.25)/.25))*8;tt.style.filter=tb>.1?`blur(${tb.toFixed(1)}px)`:'none';
+  // círculo à mão em volta do título
+  const cs=$('circ'),cp=$('circp');
+  if(C.circulo){const w=$('titw').offsetWidth+40,h=170;cs.setAttribute('width',w);cs.setAttribute('height',h);cs.style.marginLeft=(-w/2)+'px';
+    cp.setAttribute('d',`M ${w*.14} ${h*.2} C ${w*.45} ${h*.02}, ${w*.98} ${h*.12}, ${w*.97} ${h*.52} C ${w*.96} ${h*.95}, ${w*.25} ${h*.98}, ${w*.04} ${h*.62} C ${-w*.02} ${h*.34}, ${w*.2} ${h*.12}, ${w*.42} ${h*.08}`);
+    const L=cp.getTotalLength(),u=e3(cl((t-.85)/.5));cp.style.strokeDasharray=L;cp.style.strokeDashoffset=(L*(1-u)).toFixed(1);cs.style.opacity=u>0?1:0;}
+  else cs.style.opacity=0;
+  // legenda palavra a palavra (split text) no compasso da fala
+  const [a0,a1]=C.tempos||[.75,Math.max(1.2,D-1.1)],tw=i=>a0+(a1-a0)*i/Math.max(1,NW);
+  for(let i=0;i<NW;i++){const el=$('w'+i),a=tw(i),k=sp(t-a,24,.72),o=cl((t-a)/.1),b=(1-cl((t-a)/.18))*10;
+    el.style.transform=`translateY(${((1-k)*28).toFixed(1)}px)`;el.style.opacity=o.toFixed(3);el.style.filter=b>.1?`blur(${b.toFixed(1)}px)`:'none';el.style.visibility=t<a?'hidden':'visible';}
+  const su=$('sul');if(su){const a=tw(ID)+.18;su.style.transform=`scaleX(${e5(cl((t-a)/.35)).toFixed(3)})`;}
+  // saída: tudo desfoca e some junto
+  const blk=$('blk');blk.style.opacity=(1-out).toFixed(3);blk.style.filter=out>0?`blur(${(out*14).toFixed(1)}px)`:'none';
+  fundo(t,{glow:.35});
+},5.5);
+</script></body></html>

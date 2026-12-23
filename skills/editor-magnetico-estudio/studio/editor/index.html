@@ -1,0 +1,164 @@
+<!doctype html><html lang="pt-BR"><head><meta charset="utf-8"><title>Editor Magnético Estúdio</title>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<style>
+@font-face{font-family:Inter;src:url(/s/assets/fonts/Inter.ttf);font-weight:100 900}
+:root{--bg:#090B0A;--p1:#0f1210;--p2:#151916;--p3:#1d221e;--line:#262c28;--ink:#E7E9EC;--sub:#A4AAB2;--ac:#CEFA20;--red:#FF5A4E}
+*{box-sizing:border-box}html,body{margin:0;height:100%;background:var(--bg);color:var(--ink);font-family:Inter,system-ui,sans-serif;font-size:16px;-webkit-font-smoothing:antialiased}
+body{display:flex;overflow:hidden}
+button{font:inherit;color:inherit;cursor:pointer}
+input,textarea{font:inherit;color:var(--ink);background:var(--bg);border:2px solid var(--line);border-radius:12px;padding:12px 14px;width:100%;outline:none}
+input:focus,textarea:focus{border-color:var(--ac)}
+textarea{resize:vertical;min-height:96px;line-height:1.45}
+#esq{width:44%;min-width:300px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:16px;padding:20px;border-right:1px solid var(--line)}
+#prevBox{position:relative;border-radius:20px;overflow:hidden;box-shadow:0 0 0 2px var(--line),0 30px 80px rgba(0,0,0,.6);background:#000}
+#prevBox iframe{position:absolute;left:0;top:0;width:1080px;height:1920px;border:0;transform-origin:0 0;pointer-events:none}
+#ctl{display:flex;align-items:center;gap:14px}
+#play{width:54px;height:54px;border-radius:50%;border:0;background:var(--ac);color:#090B0A;font-size:20px;font-weight:900}
+#tempo{color:var(--sub);font-weight:600;font-variant-numeric:tabular-nums}
+#dir{flex:1;display:flex;flex-direction:column;min-width:0}
+header{padding:22px 28px 14px;display:flex;align-items:center;gap:14px;border-bottom:1px solid var(--line)}
+header h1{margin:0;font-size:22px;letter-spacing:-.02em}
+header h1 b{color:var(--ac)}
+header p{margin:4px 0 0;color:var(--sub);font-size:14px}
+#salvo{margin-left:auto;color:var(--sub);font-size:13px;font-weight:600;white-space:nowrap}
+#lista{flex:1;overflow:auto;padding:18px 28px 120px}
+.card{border:2px solid var(--line);background:var(--p1);border-radius:18px;margin-bottom:12px;overflow:hidden}
+.card.on{border-color:var(--ac)}
+.topo{display:flex;align-items:center;gap:14px;padding:16px 18px;cursor:pointer}
+.num{width:40px;height:40px;border-radius:12px;background:var(--p3);display:flex;align-items:center;justify-content:center;font-size:20px;flex:none}
+.card.on .num{background:var(--ac)}
+.tt{min-width:0}
+.tt b{display:block;font-size:17px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.tt b i{color:var(--ac);font-weight:600}
+.tt span{color:var(--sub);font-size:13px;font-weight:600}
+.seta{margin-left:auto;color:var(--sub);font-size:14px}
+.corpo{padding:4px 18px 18px;display:none}
+.card.on .corpo{display:block}
+.campo{margin-bottom:14px}
+.campo label{display:block;font-size:14px;font-weight:700;margin-bottom:7px}
+.campo small{color:var(--sub);font-weight:500}
+.par{display:flex;gap:8px;margin-bottom:8px}
+.acoes{display:flex;gap:10px;flex-wrap:wrap;margin-top:6px}
+.bt{border:2px solid var(--line);background:var(--p2);border-radius:999px;padding:11px 18px;font-weight:700;font-size:15px}
+.bt.red{color:var(--red)}
+.grade{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:8px;margin:4px 0 14px}
+.op{border:2px solid var(--line);background:var(--p2);border-radius:14px;padding:12px;text-align:left;font-weight:700;font-size:14px;display:flex;gap:8px;align-items:center}
+.op.sel{border-color:var(--ac);color:var(--ac)}
+.op em{font-style:normal;font-size:20px}
+#leg{line-height:2.1;font-size:16px}
+#leg span{padding:3px 4px;border-radius:6px;cursor:pointer}
+#leg span:hover{background:var(--p3)}
+#leg span.ac{color:var(--ac);font-weight:700}
+#leg span.ed{background:var(--ac);color:#090B0A}
+#pal{display:none;gap:8px;align-items:center;margin-top:12px;flex-wrap:wrap}
+#pal input{flex:1;min-width:160px}
+#rod{position:fixed;right:0;bottom:0;width:56%;padding:16px 28px;background:linear-gradient(transparent,var(--bg) 30%);display:flex;justify-content:flex-end}
+#gerar{border:0;background:var(--ac);color:#090B0A;border-radius:999px;padding:18px 34px;font-size:18px;font-weight:900;box-shadow:0 10px 40px rgba(206,250,32,.25)}
+#modal{position:fixed;inset:0;background:rgba(0,0,0,.75);display:none;align-items:center;justify-content:center;z-index:50}
+#modal .cx{width:440px;background:var(--p1);border:2px solid var(--line);border-radius:24px;padding:30px;text-align:center}
+#modal h3{margin:0 0 10px;font-size:22px}#modal p{color:var(--sub);line-height:1.5;margin:0 0 18px}
+.barra{height:10px;border-radius:5px;background:var(--p3);overflow:hidden;margin-bottom:18px}
+.barra i{display:block;height:100%;width:30%;background:var(--ac);border-radius:5px;animation:vai 1.4s ease-in-out infinite}
+@keyframes vai{0%{transform:translateX(-100%)}100%{transform:translateX(340%)}}
+@media (max-width:900px){body{flex-direction:column;overflow:auto}#esq{width:100%;border:0}#rod{width:100%}}
+</style></head><body>
+<div id="esq"><div id="prevBox"><iframe id="ifr"></iframe></div><div id="ctl"><button id="play" title="Tocar">▶</button><span id="tempo"></span></div></div>
+<div id="dir">
+  <header><div><h1>Editor Magnético <b>Estúdio</b></h1><p>Toque numa parte para mudar o texto ou a animação. Tudo se salva sozinho.</p></div><span id="salvo"></span></header>
+  <div id="lista"></div>
+</div>
+<div id="rod"><button id="gerar">Pronto, gerar meu vídeo</button></div>
+<div id="modal"><div class="cx"><h3 id="mT"></h3><p id="mP"></p><div class="barra" id="mB"><i></i></div><div class="acoes" style="justify-content:center" id="mA"></div></div></div>
+<script>
+// Editor do Estúdio (modo simples): cada parte do vídeo vira um cartão. A pessoa só troca textos, troca a animação ou tira a parte.
+// Tempos, telas cheias e cliques ficam com o editor (Claude). Lê e salva studio/edicao.json pelo servir.py.
+const $=id=>document.getElementById(id);
+const TIPOS={casa:['🏠','Imóvel com preço'],mapa:['📍','Mapa com distância'],parcelas:['🔑','Parcelas até as chaves'],saldo:['💰','Dinheiro subindo'],proposta:['💬','Mensagem com clique'],preco:['🏷️','Preço que sobe'],contas:['🧾','Contas para pagar'],
+  lista:['✅','Lista com check'],grafico:['📊','Gráfico subindo'],aceita:['🔴','Carimbo em tudo'],filtro:['🗑️','Propostas descartadas']};
+// campos que a pessoa vê, em português simples (t = texto, n = número, ls = um por linha, it = itens com partes)
+const CAMPOS={casa:[['titulo','Nome do imóvel','t'],['local','Etiqueta','t'],['preco','Preço do imóvel','t'],['rotulo','Texto acima do valor','t'],['ate','Valor (US$)','n'],['selo','Carimbo','t']],
+  mapa:[['de','Ponto de saída','t'],['ate','Destino','t'],['tempo','Tempo de viagem','t']],
+  parcelas:[['rotulo','Texto acima do valor','t'],['total','Valor total','n'],['fim','Etiqueta final','t'],['legenda','Texto de baixo','t']],
+  saldo:[['rotulo','Nome do saldo','t'],['ate','Valor final (R$)','n'],['chip','Etiqueta verde','t']],
+  proposta:[['de','Quem manda a mensagem','t'],['msg','Mensagem','t'],['sim','Botão de aceitar','t'],['nao','Botão de recusar (o que é clicado)','t'],['ok','Carimbo','t']],
+  preco:[['rotulo','Nome','t'],['de','Preço antigo (R$)','n'],['ate','Preço novo (R$)','n'],['chip','Etiqueta verde','t']],
+  contas:[['itens','Contas',[['n','Conta'],['v','Valor']]],['selo','Etiqueta vermelha','t']],
+  lista:[['titulo','Título','t'],['itens','Itens da lista',[['tx','Item'],['tag','Etiqueta']]]],
+  grafico:[['rotulo','Título','t'],['chip','Etiqueta verde','t']],
+  aceita:[['titulo','Título','t'],['itens','Itens (um por linha)','ls'],['selo','Carimbo','t']],
+  filtro:[['itens','Propostas',[['tx','Proposta']]],['selo','Carimbo','t']]};
+const PADROES={casa:{foto:'',titulo:'Casa',local:'Localização',rotulo:'Reserva com',de:0,ate:50000,prefixo:'US$ ',selo:'RESERVADA',carimbo:2.6},
+  mapa:{de:'Sua casa',ate:'Destino',tempo:'20 min'},parcelas:{rotulo:'Valor total',total:50000,prefixo:'US$ ',n:6,fim:'Entrega das chaves',legenda:'parcelado até a entrega',passo:.35},
+  saldo:{rotulo:'Saldo disponível',de:0,ate:10000,chip:'▲ este mês'},proposta:{de:'Cliente',msg:'Consegue fazer por R$ 300?',sim:'Aceito',nao:'Não quero',clique:1.6,ok:'RECUSADO'},
+  preco:{rotulo:'Seu preço',de:500,ate:5000,chip:'cobra caro'},contas:{itens:[{n:'Aluguel',v:'R$ 1.800'},{n:'Cartão',v:'R$ 2.350'}],selo:'VENCE HOJE'},
+  lista:{titulo:'',itens:[{tx:'Item 1',tag:'feito'},{tx:'Item 2',tag:'feito'}]},grafico:{rotulo:'',valores:[2,3,5,8],chip:'▲ subiu'},
+  aceita:{titulo:'',itens:['Item 1','Item 2','Item 3'],selo:'ACEITO'},filtro:{selo:'NÃO ME INTERESSA',tempos:[1,1.8,2.6],itens:[{de:'Proposta',tx:'Texto 1'},{de:'Proposta',tx:'Texto 2'},{de:'Proposta',tx:'Texto 3'}]}};
+let E,C,aberto=-1,T=0,tocando=false,timer=null,palSel=-1;
+const ifr=$('ifr'),clone=o=>JSON.parse(JSON.stringify(o)),esc=s=>String(s??'').replace(/&/g,'&amp;').replace(/"/g,'&quot;').replace(/</g,'&lt;');
+const mmss=t=>{t=Math.max(0,t);return Math.floor(t/60)+':'+String(Math.floor(t%60)).padStart(2,'0');};
+const api=()=>ifr.contentWindow&&ifr.contentWindow.editor;
+function previa(){const c=clone(C);c.video='/p/'+(C.videoPrevia||C.video);c.base='/p/';return c;}
+function aplicar(){const a=api();if(a)a.aplicar(previa());}
+// salva sozinho 0,8 s depois da última mudança
+function mudou(){aplicar();$('salvo').textContent='Salvando…';clearTimeout(timer);timer=setTimeout(salvar,800);}
+function salvar(){E.conteudo=C;return fetch('/api/salvar',{method:'POST',body:JSON.stringify(E)}).then(()=>{$('salvo').textContent='Salvo ✓';});}
+fetch('/api/edicao').then(r=>r.json()).then(j=>{E=j;C=E.conteudo;ifr.src='/s/studio/templates/'+(E.template||'r02-tela-dividida')+'.html?editor';
+  ifr.onload=()=>{aplicar();seek(C.cenas[0].ini+1.2);};escala();lista();});
+function escala(){const box=$('esq'),h=box.clientHeight-130,w=box.clientWidth-40,s=Math.min(h/1920,w/1080);
+  $('prevBox').style.width=1080*s+'px';$('prevBox').style.height=1920*s+'px';ifr.style.transform=`scale(${s})`;}
+addEventListener('resize',escala);
+function seek(t){T=Math.max(0,Math.min(C.dur,t));const a=api();if(a)a.seek(T);$('tempo').textContent=mmss(T)+' de '+mmss(C.dur);}
+function tocar(de){const a=api();if(!a)return;if(tocando){a.pausar();tocando=false;$('play').textContent='▶';if(de==null)return;}
+  if(de!=null)T=de;if(T>=C.dur-.1)T=0;tocando=true;$('play').textContent='❚❚';
+  const p=a.tocar(T,(t,fim)=>{T=t;$('tempo').textContent=mmss(T)+' de '+mmss(C.dur);if(fim){tocando=false;$('play').textContent='▶';}});if(p&&p.catch)p.catch(()=>{});}
+$('play').onclick=()=>tocar();
+// ---------- lista de partes
+function lista(){const cs=C.cenas;
+  $('lista').innerHTML=cs.map((c,i)=>{const[ic,nm]=TIPOS[c.tipo]||['✨',c.tipo];return `<div class="card${i===aberto?' on':''}" id="k${i}">
+    <div class="topo" data-i="${i}"><div class="num">${ic}</div><div class="tt"><b>${esc(c.h1)} <i>${esc(c.h2)}</i></b><span>${mmss(c.ini)} · ${nm}</span></div><div class="seta">${i===aberto?'▲':'Mudar ▼'}</div></div>
+    <div class="corpo">${i===aberto?corpo(c,i):''}</div></div>`;}).join('')+
+    `<div class="card${aberto==='leg'?' on':''}"><div class="topo" data-i="leg"><div class="num">💬</div><div class="tt"><b>Legenda</b><span>Corrigir uma palavra ou deixar verde</span></div><div class="seta">${aberto==='leg'?'▲':'Mudar ▼'}</div></div>
+    <div class="corpo">${aberto==='leg'?legenda():''}</div></div>`;
+  ligar();}
+function corpo(c,i){let h=`<div class="campo"><label>Frase no topo</label><input data-c="h1" value="${esc(c.h1)}"></div>
+  <div class="campo"><label>Destaque <small>(a parte em letra elegante, verde)</small></label><input data-c="h2" value="${esc(c.h2)}"></div>`;
+  for(const[k,lb,tp]of CAMPOS[c.tipo]||[]){const v=c[k];
+    if(tp==='t')h+=`<div class="campo"><label>${lb}</label><input data-c="${k}" value="${esc(v)}"></div>`;
+    else if(tp==='n')h+=`<div class="campo"><label>${lb}</label><input data-c="${k}" data-n="1" inputmode="numeric" value="${v??''}"></div>`;
+    else if(tp==='ls')h+=`<div class="campo"><label>${lb}</label><textarea data-c="${k}" data-ls="1">${esc((v||[]).join('\n'))}</textarea></div>`;
+    else h+=`<div class="campo"><label>${lb}</label>`+(v||[]).map((it,j)=>`<div class="par">`+tp.map(([sk,sl])=>`<input data-it="${k}|${j}|${sk}" placeholder="${sl}" value="${esc(it[sk])}">`).join('')+`</div>`).join('')+`</div>`;}
+  h+=`<div class="campo"><label>Animação</label><div class="grade">${Object.entries(TIPOS).map(([k,[ic,nm]])=>`<button class="op${k===c.tipo?' sel':''}" data-tipo="${k}"><em>${ic}</em>${nm}</button>`).join('')}</div></div>
+   <div class="acoes"><button class="bt" data-ver="${i}">▶ Ver esta parte</button>${C.cenas.length>1?`<button class="bt red" data-tirar="${i}">Tirar esta parte</button>`:''}</div>`;
+  return h;}
+function legenda(){const D=new Set((C.destaques||[]).map(w=>w.toLowerCase()));
+  return `<p style="color:var(--sub);margin:0 0 10px;font-size:14px">Toque na palavra que quer mudar.</p><div id="leg">`+
+    C.palavras.map(([a,b,w],j)=>{const tx=w.replace(/[.,!?:;]+$/,'');return `<span data-p="${j}" class="${D.has(tx.toLowerCase())?'ac':''}${j===palSel?' ed':''}">${esc(w)}</span>`;}).join(' ')+
+    `</div><div id="pal" style="display:${palSel>=0?'flex':'none'}"><input id="palIn" value="${palSel>=0?esc(C.palavras[palSel][2]):''}"><button class="bt" id="palV">${palSel>=0&&D.has(C.palavras[palSel][2].replace(/[.,!?:;]+$/,'').toLowerCase())?'Tirar o verde':'Deixar verde'}</button></div>`;}
+function ligar(){
+  document.querySelectorAll('.topo').forEach(el=>el.onclick=()=>{const i=el.dataset.i==='leg'?'leg':+el.dataset.i;aberto=aberto===i?-1:i;palSel=-1;lista();
+    if(typeof aberto==='number'&&aberto>=0){seek(C.cenas[aberto].ini+1.2);document.getElementById('k'+aberto).scrollIntoView({block:'nearest'});}});
+  document.querySelectorAll('[data-c]').forEach(el=>el.oninput=()=>{const c=C.cenas[aberto],k=el.dataset.c;
+    c[k]=el.dataset.n?(+el.value.replace(/\D/g,'')||0):el.dataset.ls?el.value.split('\n').filter(x=>x.trim()):el.value;
+    const tt=document.querySelector(`#k${aberto} .tt b`);if(tt)tt.innerHTML=`${esc(c.h1)} <i>${esc(c.h2)}</i>`;mudou();});
+  document.querySelectorAll('[data-it]').forEach(el=>el.oninput=()=>{const[k,j,sk]=el.dataset.it.split('|');C.cenas[aberto][k][+j][sk]=el.value;mudou();});
+  document.querySelectorAll('[data-tipo]').forEach(el=>el.onclick=()=>{const c=C.cenas[aberto],t=el.dataset.tipo;if(t===c.tipo)return;
+    C.cenas[aberto]={ini:c.ini,tipo:t,h1:c.h1,h2:c.h2,...clone(PADROES[t])};mudou();lista();seek(c.ini+1.2);});
+  document.querySelectorAll('[data-ver]').forEach(el=>el.onclick=()=>tocar(C.cenas[+el.dataset.ver].ini));
+  document.querySelectorAll('[data-tirar]').forEach(el=>el.onclick=()=>{const i=+el.dataset.tirar;if(!confirm('Tirar esta parte do vídeo? A animação anterior continua no lugar dela.'))return;
+    C.cenas.splice(i,1);C.cenas[0].ini=0;aberto=-1;mudou();lista();});
+  document.querySelectorAll('#leg span').forEach(el=>el.onclick=()=>{palSel=+el.dataset.p;seek(C.palavras[palSel][0]+.05);lista();const i=$('palIn');if(i){i.focus();i.select();}});
+  if($('palIn')){$('palIn').oninput=e=>{C.palavras[palSel][2]=e.target.value;const s=document.querySelector(`#leg span[data-p="${palSel}"]`);if(s)s.textContent=e.target.value;mudou();};
+    $('palV').onclick=()=>{const k=C.palavras[palSel][2].replace(/[.,!?:;]+$/,'').toLowerCase(),D=(C.destaques||[]).map(x=>x.toLowerCase());
+      C.destaques=D.includes(k)?D.filter(x=>x!==k):[...D,k];mudou();lista();};}}
+// ---------- gerar
+$('gerar').onclick=()=>{if(tocando)tocar();clearTimeout(timer);salvar().then(()=>fetch('/api/gerar',{method:'POST'})).then(()=>{$('modal').style.display='flex';$('mA').innerHTML='';$('mB').style.display='block';acompanhar();});};
+function acompanhar(){fetch('/api/status').then(r=>r.json()).then(s=>{
+  if(s.fase==='pronto'){$('mT').textContent='Seu vídeo está pronto 🎉';$('mP').textContent='Ele está na pasta exportacao.';$('mB').style.display='none';
+    $('mA').innerHTML='<button class="bt" id="abr" style="background:var(--ac);color:#090B0A;border-color:var(--ac)">Abrir o vídeo</button><button class="bt" id="fch">Voltar a editar</button>';
+    $('abr').onclick=()=>fetch('/api/abrir',{method:'POST'});$('fch').onclick=()=>$('modal').style.display='none';return;}
+  if(s.fase==='erro'){$('mT').textContent='Não deu certo';$('mP').textContent='Copie esta mensagem e mande para o Claude: '+s.msg;$('mB').style.display='none';
+    $('mA').innerHTML='<button class="bt" id="fch">Fechar</button>';$('fch').onclick=()=>$('modal').style.display='none';return;}
+  $('mT').textContent='Gerando o seu vídeo…';$('mP').textContent='Isso leva alguns minutos. Pode deixar esta página aberta.'+(s.segundos?` (${Math.floor(s.segundos/60)} min ${s.segundos%60} s)`:'');
+  setTimeout(acompanhar,1000);});}
+addEventListener('keydown',e=>{if(e.code==='Space'&&!['INPUT','TEXTAREA'].includes(document.activeElement.tagName)){e.preventDefault();tocar();}});
+</script></body></html>

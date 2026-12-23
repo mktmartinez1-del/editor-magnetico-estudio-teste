@@ -1,0 +1,66 @@
+<!doctype html><html><head><meta charset="utf-8"><title>M19 · Grade de fotos</title>
+<link rel="stylesheet" href="../motor/motor3d.css">
+<style>
+.tl{position:absolute;left:-125px;top:-160px;width:250px;height:320px;border-radius:30px;overflow:hidden;background:var(--card);border:1px solid var(--cardline);box-shadow:0 30px 70px rgba(0,0,0,.22);background-repeat:no-repeat}
+.tl.cor{background:linear-gradient(150deg,var(--ac2),var(--ac));border:0;box-shadow:0 30px 70px var(--acglow)}
+.tl .icon{left:70px;top:70px;width:110px;height:110px}
+.tl .lb{position:absolute;left:0;right:0;bottom:44px;text-align:center;font-size:30px;font-weight:800;letter-spacing:-.02em;color:var(--ink)}
+.tl.cor .lb{color:var(--onac)}
+.tl .lb small{display:block;font-size:19px;font-weight:700;opacity:.75;letter-spacing:0}
+.hero{position:absolute;left:-125px;top:-160px;width:250px;height:320px;border-radius:30px;overflow:hidden;background-size:cover;background-position:center;box-shadow:0 40px 90px rgba(0,0,0,.35)}
+.hero .bd{position:absolute;inset:0;border-radius:30px;border:3px solid var(--ac);opacity:0}
+.hero .sh{position:absolute;inset:0;mix-blend-mode:screen}
+.halo{position:absolute;left:-420px;top:-480px;width:840px;height:960px;border-radius:50%;background:radial-gradient(circle,var(--acglow) 0%,transparent 62%);opacity:0}
+#fadeT{position:absolute;left:-900px;top:-400px;width:2880px;height:1160px;background:linear-gradient(var(--bg) 0%,var(--bg) 66%,transparent 100%);z-index:81;pointer-events:none}
+#fadeB{position:absolute;left:-900px;top:1060px;width:2880px;height:1260px;background:linear-gradient(transparent 0%,var(--bg) 36%);z-index:81;pointer-events:none}
+#stage.f-transparente #fadeT,#stage.f-transparente #fadeB{display:none}
+</style></head><body>
+<div id="stage"><div id="cena">
+  <div id="world"><div class="obj" id="o"></div></div>
+  <div id="fadeT"></div><div id="fadeB"></div>
+  <div class="kt" id="tit" style="top:235px;font-size:84px;font-weight:800;letter-spacing:-.045em;line-height:1.02"></div>
+  <div class="kt" id="leg" style="top:1300px;font-size:64px;font-weight:800;letter-spacing:-.035em;line-height:1.05"></div>
+</div></div>
+<script src="../motor/temas3d.js"></script>
+<script src="../motor/motor3d.js"></script>
+<script>
+const PADRAO={tema:'claro-laranja',dur:6.4,
+  titulo:'Nosso trabalho',destaque:'fala por si',
+  imagens:['../assets/img/galeria.jpg','../assets/img/perfil.jpg','../assets/img/fade.jpg'],
+  legenda:'Cada corte,',legendaDestaque:'uma assinatura',
+  cartoes:[['heart','+2 mil','clientes felizes'],['star','4,9','de avaliação'],['scissor','Desde','2019'],['medal','Top 1','do bairro']]};
+const COLS=4,ROWS=5,GX=274,GY=344,HR=2,HC=1; // célula da foto destaque
+// recortes diferentes da mesma foto: [tamanho %, posição x %, posição y %]
+const CROP=[[240,30,20],[180,70,60],[300,50,35],[160,20,80],[220,80,30],[260,45,70],[200,60,15],[340,35,50]];
+let T=[];
+Studio.iniciar(PADRAO,C=>{
+  const im=C.imagens.length?C.imagens:['../assets/img/galeria.jpg'];let h='<div class="halo" id="ha"></div>',pi=0,ci=0;T=[];
+  for(let r=0;r<ROWS;r++)for(let c=0;c<COLS;c++){if(r===HR&&c===HC)continue;const i=r*COLS+c,cor=(i*5+2)%7===0||(i*3+1)%8===0;
+    if(cor){const k=C.cartoes[ci++%C.cartoes.length],alt=ci%2===0;h+=`<div class="tl${alt?'':' cor'}" id="t${i}">${icone(k[0])}<div class="lb">${k[1]}<small>${k[2]}</small></div></div>`;}
+    else{const cr=CROP[pi%CROP.length],src=im[(pi+1)%im.length];pi++;h+=`<div class="tl" id="t${i}" style="background-image:url(${src});background-size:${cr[0]}% auto;background-position:${cr[1]}% ${cr[2]}%"></div>`;}
+    T.push([i,r,c]);}
+  h+=`<div class="hero" id="hr" style="background-image:url(${im[0]})"><div class="sh" id="hs"></div><div class="bd" id="hb"></div></div>`;
+  $('o').innerHTML=h;
+},(t,C)=>{
+  const D=C.dur,MT=C.formato==='metade',hx=(HC-(COLS-1)/2)*GX,hy=(HR-(ROWS-1)/2)*GY;
+  // câmera: parede inclinada → mergulha na foto destaque (centralizada e de frente) → órbita curta
+  const P=K([[0,[150,170,-320,40,0,-24,.92]],[1.4,[120,100,-150,34,4,-18,.95]],[2.0,[100,70,-90,30,2,-15,.97]],[2.9,[-hx,-hy-40,0,0,0,0,1],e3],[4.5,[-hx,-hy-40,30,2,-6,0,1]],[D,[-hx,-hy-40,10,3,5,0,1]]]);
+  const pv=P(t);if(MT)pv[1]-=30;$('o').style.transform=TR(pv);
+  words($('tit'),[[C.titulo,.12],[`<span class="se ac" style="font-weight:400;font-size:100px">${C.destaque}</span>`,.4]],t,D-.3,18);if($('tit').children[1])$('tit').children[1].style.display='block';
+  words($('leg'),[[C.legenda,3.35],[`<span class="se ac" style="font-weight:400;font-size:78px">${C.legendaDestaque}</span>`,3.6]],t,D-.3,14);if($('leg').children[1])$('leg').children[1].style.display='block';
+  const dv=e5(cl((t-2.35)/.7)); // mergulho: as outras recuam
+  for(const[i,r,c]of T){const el=$('t'+i),d=.08+(r+c)*.075,k=sp(t-d,20,.7),x=(c-(COLS-1)/2)*GX,y=(r-(ROWS-1)/2)*GY;
+    const dist=Math.hypot(r-HR,c-HC),bk=e5(cl((t-2.3-dist*.04)/.6));
+    el.style.transform=TR([x,y,-(1-k)*700-bk*(260+dist*40),-(1-k)*70,0,0,1]);show(el,cl((t-d)/.14));
+    el.style.filter=bk>.01?`blur(${(bk*5).toFixed(2)}px) brightness(${(1-.25*bk).toFixed(3)})`:'none';}
+  // foto destaque: entra junto com a onda, recebe destaque e cresce até o centro
+  const hr=$('hr'),dh=.08+(HR+HC)*.075,kh=sp(t-dh,20,.7),g=sp(t-2.5,16,.72);
+  hr.style.transform=TR([hx,hy,-(1-kh)*700+g*200,-(1-kh)*70,0,0,1+1.08*g]);show(hr,cl((t-dh)/.14));
+  const bd=cl((t-1.55)/.15)*(1-cl((t-3.6)/.5)*.6);$('hb').style.opacity=bd.toFixed(3);
+  const pu=t>1.55&&t<2.3?1+.05*Math.sin((t-1.55)*Math.PI/.75):1;if(t<2.5)hr.style.transform+=` scale(${pu.toFixed(4)})`;
+  $('ha').style.transform=`translate3d(${hx}px,${hy}px,${(-40+g*150).toFixed(1)}px) scale(${(.4+.8*g).toFixed(3)})`;$('ha').style.opacity=(cl((t-1.6)/.3)*.9).toFixed(3);
+  specSweep($('hs'),t,30,.35);
+  flash(t,2.55,.1,.22);
+  fundo(t,{dof:(MT?.4:1)*dv*.9});
+},6.4);
+</script></body></html>

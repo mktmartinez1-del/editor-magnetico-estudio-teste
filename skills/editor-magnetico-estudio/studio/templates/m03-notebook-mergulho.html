@@ -1,0 +1,87 @@
+<!doctype html><html><head><meta charset="utf-8"><title>M03 · Notebook mergulho</title>
+<link rel="stylesheet" href="../motor/motor3d.css">
+<style>
+/* tela do notebook depois que o site sai: brilho */
+.lglow{position:absolute;inset:0;background:radial-gradient(ellipse 70% 80% at 50% 60%,var(--acglow),transparent 70%),var(--scr)}
+/* janela do site (mesma caixa da tela do notebook; sai em 3D) */
+#web{position:absolute;left:18px;top:18px;width:904px;height:552px;border-radius:18px;overflow:hidden;background:var(--scr);color:var(--scrInk);transform-origin:50% 50%;box-shadow:0 0 0 1px var(--cardline)}
+.br{height:46px;display:flex;align-items:center;gap:10px;padding:0 16px;background:var(--chip)}
+.br i{width:13px;height:13px;border-radius:50%;background:var(--sub);opacity:.45}
+.br .u{margin-left:16px;flex:1;height:30px;border-radius:15px;background:var(--scr);display:flex;align-items:center;padding:0 16px;font-size:17px;font-weight:700;color:var(--sub);gap:8px}
+.br .u .lk{width:12px;height:14px;border-radius:3px;background:var(--sub);opacity:.6}
+.pg{position:absolute;left:0;right:0;top:46px;bottom:0;overflow:hidden}
+.nav{display:flex;align-items:center;gap:26px;padding:18px 34px;font-size:16px;font-weight:700;color:var(--sub)}
+.nav .lg{display:flex;align-items:center;gap:10px;font-size:21px;font-weight:800;color:var(--scrInk);letter-spacing:-.02em;margin-right:auto}
+.nav .lg .dot{width:26px;height:26px;border-radius:9px}
+.nav .bt{padding:9px 18px;border-radius:999px;background:var(--ac);color:var(--onac)}
+.hero{display:flex;gap:28px;padding:10px 34px 0;align-items:center}
+.hero .tx{flex:1.1}
+.hero h1{margin:0;font-size:46px;line-height:1.02;letter-spacing:-.045em;font-weight:800}
+.hero p{margin:12px 0 18px;font-size:17px;color:var(--sub);font-weight:600;line-height:1.35}
+.hero .cta{display:inline-block;padding:13px 26px;border-radius:999px;background:var(--ac);color:var(--onac);font-size:18px;font-weight:800;box-shadow:0 12px 30px var(--acglow)}
+.hero .im{flex:1;height:220px;border-radius:24px;background:linear-gradient(150deg,var(--ac2),var(--ac));position:relative;overflow:hidden;background-size:cover;background-position:center}
+.hero .im .icon{width:150px;height:150px;left:50%;top:50%;margin:-75px 0 0 -75px}
+.cds{display:flex;gap:16px;padding:22px 34px 0}
+.cd{flex:1;display:flex;align-items:center;gap:12px;padding:14px;border-radius:18px;background:var(--card);border:1px solid var(--cardline);box-shadow:0 8px 20px rgba(0,0,0,.06)}
+.cd .ic{width:48px;height:48px;border-radius:14px;background:var(--chip);background-size:40px;background-position:center;background-repeat:no-repeat;flex:none}
+.cd b{display:block;font-size:16px;letter-spacing:-.01em}.cd span{font-size:13px;color:var(--sub);font-weight:600}
+.shot{position:absolute;left:0;right:0;top:46px;bottom:0;background-size:cover;background-position:top center}
+#wS{position:absolute;inset:0;mix-blend-mode:screen;pointer-events:none}
+.sh{position:absolute;left:-600px;top:-340px;width:1200px;height:700px;border-radius:50%;background:radial-gradient(closest-side,rgba(0,0,0,.28),transparent);transform:translate3d(0,8px,310px) rotateX(90deg)}
+#web,.lscr{backface-visibility:hidden}.lscr{transform:translateZ(1px)}
+</style></head><body>
+<div id="stage"><div id="cena">
+  <div class="kt" id="tit" style="top:235px;font-size:84px;font-weight:800;letter-spacing:-.045em;line-height:1.02"></div>
+  <div class="kt" id="tit2" style="top:322px;font-size:100px;line-height:1.02"></div>
+  <div id="world"><div class="obj" id="o"></div></div>
+</div></div>
+<script src="../motor/temas3d.js"></script>
+<script src="../motor/motor3d.js"></script>
+<script>
+const PADRAO={tema:'claro-laranja',dur:6.5,
+  titulo:'Seu site no ar',destaque:'em 7 dias',
+  url:'atelieflordesal.com.br',
+  img:'', // opcional: print do site (ex.: ../assets/img/galeria.jpg)
+  site:{marca:'Flor de Sal',menu:['Cardápio','Encomendas','Contato'],botao:'Pedir agora',
+    h1:'Bolos que viram memória',texto:'Encomende em 2 minutos e receba no dia da festa.',cta:'Encomendar bolo',icone:'gift',
+    cards:[['cup','Cafés','12 opções'],['heart','Bolos','Sob encomenda'],['star','Avaliação','4,9 no Google']]}};
+const ICO=n=>`background-image:url(../../assets/icons/dynamic-color/${n}.png)`;
+Studio.iniciar(PADRAO,C=>{
+  const S=C.site;
+  const pagina=C.img?`<div class="shot" style="background-image:url(${C.img})"></div>`:
+   `<div class="pg" id="pg"><div class="nav"><div class="lg"><div class="dot"></div>${S.marca}</div>${S.menu.map(m=>`<span>${m}</span>`).join('')}<span class="bt">${S.botao}</span></div>
+    <div class="hero"><div class="tx"><h1>${S.h1}</h1><p>${S.texto}</p><span class="cta" id="cta">${S.cta}</span></div>
+      <div class="im"><div class="icon" id="hic" style="${ICO(S.icone)}"></div></div></div>
+    <div class="cds">${S.cards.map(([ic,a,b])=>`<div class="cd"><div class="ic" style="${ICO(ic)}"></div><div><b>${a}</b><span>${b}</span></div></div>`).join('')}</div></div>`;
+  $('o').innerHTML=`<div class="sh" id="sh"></div>`+notebook('nb','<div class="lglow" id="lg"></div>');
+  $('nbL').insertAdjacentHTML('beforeend',`<div id="web"><div class="br"><i></i><i></i><i></i><div class="u"><span class="lk"></span><span id="url"></span></div></div>${pagina}<div id="wS"></div></div>`);
+},(t,C)=>{
+  const D=C.dur;
+  // câmera: entra fechado → tampa abre → mergulho na tela → site sai e orbita → recuo
+  const P=K([[0,[0,180,-60,-34,-22,-4,.8]],
+    [.7,[20,220,60,-20,-12,-2,.9]],
+    [1.3,[60,330,260,-8,-2,0,1.04]],
+    [2.25,[210,430,470,-4,7,0,1.2],eo],
+    [3.05,[0,300,40,-13,-12,0,.74]],
+    [4.6,[0,290,0,-12,10,0,.72]],
+    [D,[0,285,-40,-12,-4,0,.71]]]);
+  $('o').style.transform=TR(P(t));
+  // tampa: -88° (fechada) → 8° (aberta, levemente reclinada) com mola firme
+  const ab=sp(t-.05,14,.64);$('nbL').style.transform=`rotateX(${(-88+96*ab).toFixed(2)}deg)`;
+  // site sai da tela e flutua
+  const sai=sp(t-2.3,15,.62),orb=K([[2.3,[0]],[3.2,[-16]],[4.5,[14]],[D,[2]]])(t)[0];
+  const bob=Math.sin((t-2.3)*2.4)*6*cl((t-2.6)/.4);
+  $('web').style.transform=`translate3d(0px,${(-230*sai+bob).toFixed(1)}px,${(3+300*sai).toFixed(1)}px) rotateX(${(-8*sai).toFixed(2)}deg) rotateY(${(orb*cl(sai)).toFixed(2)}deg) scale(${(1+.06*sai).toFixed(4)})`;
+  $('web').style.boxShadow=`0 0 0 1px var(--cardline),0 ${(60*sai).toFixed(0)}px ${(120*sai).toFixed(0)}px rgba(0,0,0,${(.3*cl(sai)).toFixed(2)}),0 0 ${(90*cl(sai)).toFixed(0)}px var(--acglow)`;
+  $('lg').style.opacity=cl((t-2.35)/.3).toFixed(3);
+  // url digitando, botão do site pulsa
+  const u=typedC(C.url,t,1.05,1.85);$('url').innerHTML=u+(t>1&&t<2.3?caret(t,t<1.85):'');
+  if($('cta')){const pk=Math.max(0,1-Math.abs(t-2.05)/.16);$('cta').style.transform=`scale(${(1+.08*pk).toFixed(3)})`;}
+  if($('hic'))$('hic').style.transform=`translateY(${(Math.sin(t*2.6)*8).toFixed(1)}px) rotate(${(Math.sin(t*1.8)*8).toFixed(2)}deg)`;
+  specSweep($('wS'),t,26,.32);specSweep($('nbS'),t,18,.25);
+  $('sh').style.opacity=(.6*cl((t-.2)/.5)).toFixed(3);
+  words($('tit'),spread(C.titulo,2.6,2.85),t,D-.35,18);words($('tit2'),[[`<span class="se ac">${C.destaque}</span>`,2.95]],t,D-.35,18);
+  fundo(t,{dof:cl((t-1.2)/.3)*(1-cl((t-2.55)/.4))*.85+cl((t-3.2)/.4)*.35});
+  flash(t,2.32,.16,.2);
+},6.5);
+</script></body></html>

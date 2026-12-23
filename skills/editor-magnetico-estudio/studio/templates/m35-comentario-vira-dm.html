@@ -1,0 +1,121 @@
+<!doctype html><html><head><meta charset="utf-8"><title>M35 · Comentário vira DM</title>
+<link rel="stylesheet" href="../motor/motor3d.css">
+<style>
+/* comentário no post */
+#cm{position:absolute;left:-440px;top:-440px;width:880px;height:250px;border-radius:44px;background:var(--card);border:1px solid var(--cardline);box-shadow:var(--cardsh);padding:34px 40px}
+.lin{display:flex;align-items:flex-start;gap:24px}
+.av{width:92px;height:92px;flex:none;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:42px;font-weight:800;color:var(--onac);background:linear-gradient(140deg,var(--ac2),var(--ac))}
+.av.cz{background:var(--chip);color:var(--sub)}
+.us{font-size:28px;font-weight:700;color:var(--sub);letter-spacing:-.01em}.us b{color:var(--ink);font-weight:800;margin-right:12px}
+#tx{margin-top:8px;font-size:58px;font-weight:900;letter-spacing:-.03em;color:var(--ink);white-space:nowrap;height:70px}
+#tx .pv{color:var(--ac)}#txi{display:inline-block}
+.rs{margin-top:10px;display:flex;gap:30px;font-size:24px;font-weight:700;color:var(--sub)}
+#co{position:absolute;right:44px;top:92px;width:58px;height:58px}
+#co svg{width:58px;height:58px}
+/* seta e palavra que voa */
+#seta{position:absolute;left:-540px;top:-930px;width:1080px;height:1920px;overflow:visible;pointer-events:none}
+#voa{position:absolute;left:0;top:0;padding:18px 34px;border-radius:999px;background:var(--ac);color:var(--onac);font-size:44px;font-weight:900;letter-spacing:-.02em;white-space:nowrap;box-shadow:0 18px 50px var(--acglow);transform:translate(-50%,-50%)}
+/* conversa no direct */
+#dm{position:absolute;left:-440px;top:-40px;width:880px;height:600px;border-radius:52px;background:var(--card);border:1px solid var(--cardline);box-shadow:var(--cardsh);overflow:hidden}
+.dh{display:flex;align-items:center;gap:20px;height:128px;padding:0 36px;border-bottom:1px solid var(--cardline)}
+.dh .av{width:74px;height:74px;font-size:34px}
+.dh .nm{font-size:32px;font-weight:800;color:var(--ink);letter-spacing:-.02em}.dh .st{font-size:22px;font-weight:600;color:var(--sub)}
+.dh .vf{width:26px;height:26px;border-radius:50%;background:linear-gradient(140deg,var(--ac2),var(--ac));display:inline-block;vertical-align:-3px;margin-left:8px;position:relative}
+.dh .vf:after{content:'';position:absolute;left:9px;top:5px;width:6px;height:11px;border-right:3px solid var(--onac);border-bottom:3px solid var(--onac);transform:rotate(40deg)}
+.bl{position:absolute;max-width:600px;padding:22px 30px;border-radius:34px;font-size:32px;font-weight:700;letter-spacing:-.015em;line-height:1.25}
+#b1{right:34px;top:160px;background:var(--ac);color:var(--onac);border-bottom-right-radius:10px;font-weight:900}
+#b2{left:34px;top:262px;background:var(--chip);color:var(--ink);border-bottom-left-radius:10px}
+#lk{position:absolute;left:34px;top:366px;width:560px;height:300px;border-radius:30px;background:var(--chip);overflow:hidden;border:1px solid var(--cardline)}
+#lk .th{height:170px;background:radial-gradient(120% 140% at 0% 0%,var(--ac2),var(--ac) 45%,color-mix(in srgb,var(--ac) 35%,var(--chip)) 100%);position:relative}
+#lk .th i{position:absolute;right:28px;bottom:-34px;width:84px;height:84px;border-radius:24px;background:var(--card);box-shadow:0 10px 30px rgba(0,0,0,.25);display:flex;align-items:center;justify-content:center}
+#lk .th i:before,#lk .th i:after{content:'';position:absolute;width:30px;height:16px;border:5px solid var(--ac);border-radius:12px;transform:rotate(-45deg)}
+#lk .th i:before{transform:translate(-8px,8px) rotate(-45deg)}#lk .th i:after{transform:translate(8px,-8px) rotate(-45deg)}
+#lk .tt{padding:22px 28px 0;font-size:32px;font-weight:800;color:var(--ink);letter-spacing:-.02em;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#lk .ur{padding:4px 28px 0;font-size:24px;font-weight:600;color:var(--sub)}
+</style></head><body>
+<div id="stage"><div id="cena">
+  <div class="kt" id="tit" style="top:235px;font-size:84px;font-weight:800;letter-spacing:-.045em;line-height:1.02"></div>
+  <div id="world"><div class="obj" id="o"></div></div>
+</div></div>
+<script src="../motor/vendor/gsap.min.js"></script>
+<script src="../motor/temas3d.js"></script>
+<script src="../motor/motor3d.js"></script>
+<script>
+// Comentário vira DM: a pessoa comenta a PALAVRA, a palavra voa pela seta até o direct e chega a mensagem com o link.
+// Tempos (segundos do motion): digita (tDigita), voa (tVoa), resposta com link (tLink), toque no link (tToque).
+const PADRAO={tema:'claro-laranja',dur:5.2,escalaMetade:.6,metadeY:-345,
+  titulo:'Comenta',destaque:'que eu te mando',
+  palavra:'ESTÚDIO',
+  seguidor:'@seguidor',            // quem comenta (genérico)
+  usuario:'@seuperfil',            // o perfil da pessoa (marca)
+  nome:'Seu Perfil',
+  resposta:'Aqui está o seu link',
+  link:{titulo:'Guia grátis do Estúdio',url:'seusite.com/estudio'},
+  tDigita:.55,tVoa:1.75,tLink:2.75,tToque:3.85};
+let TL,ESC=1;
+// encolhe o texto até caber na largura
+function caber(el,max){let f=parseFloat(getComputedStyle(el).fontSize);while(el.scrollWidth>max&&f>18){f-=2;el.style.fontSize=f+'px';}}
+Studio.iniciar(PADRAO,C=>{
+  const ini=s=>(s||'?').replace('@','').trim()[0].toUpperCase();
+  $('tit').innerHTML=`<span id="t1">${C.titulo}</span><br><span id="t2" class="se ac" style="font-weight:400;font-size:100px">${C.destaque}</span>`;
+  $('o').innerHTML=`
+  <div id="cm"><div class="lin"><div class="av cz">${ini(C.seguidor)}</div><div style="flex:1;min-width:0">
+     <div class="us"><b>${C.seguidor}</b>agora</div><div id="tx"></div><div class="rs"><span>Responder</span><span>Ver tradução</span></div></div></div>
+     <div id="co"><svg viewBox="0 0 24 24"><path id="cor" d="M12 21s-7.5-4.6-9.6-9.2C.9 8.4 3 4.5 6.7 4.5c2.2 0 3.6 1.2 5.3 3.1 1.7-1.9 3.1-3.1 5.3-3.1 3.7 0 5.8 3.9 4.3 7.3C19.5 16.4 12 21 12 21z" fill="none" stroke="var(--sub)" stroke-width="2"/></svg></div></div>
+  <svg id="seta" viewBox="0 0 1080 1920"><path id="sp" d="M 560 756 C 590 830 640 836 706 878" fill="none" stroke="var(--ac)" stroke-width="8" stroke-linecap="round"/>
+     <path id="sh" d="" fill="none" stroke="var(--ac)" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+  <div id="dm"><div class="dh"><div class="av">${ini(C.nome||C.usuario)}</div><div><div class="nm">${C.usuario}<span class="vf"></span></div><div class="st">Mensagem direta</div></div></div>
+     <div class="bl" id="b1">${C.palavra}</div>
+     <div class="bl" id="b2">${C.resposta}</div>
+     <div id="lk"><div class="th"><i></i></div><div class="tt">${C.link.titulo}</div><div class="ur">${C.link.url}</div>
+       <div class="tap" id="tp" style="left:280px;top:150px"></div><div class="ring" id="rg" style="left:280px;top:150px"></div></div></div>
+  <div id="voa">${C.palavra}</div>`;
+  caber($('t2'),940);
+  // a palavra digitada: uma letra por vez
+  const P=[...C.palavra];$('tx').innerHTML='<span id="txi">'+P.map(c=>`<span class="pv" style="opacity:0">${c}</span>`).join('')+'<span class="car" id="car"></span></span>';
+  {let f=58;while($('txi').offsetWidth>600&&f>24){f-=2;$('tx').style.fontSize=f+'px';}}
+  // posições de saída e pouso da palavra, medidas antes de qualquer animação
+  const r=e=>{const o=$('o').getBoundingClientRect(),b=e.getBoundingClientRect();return{x:b.left+b.width/2-o.left,y:b.top+b.height/2-o.top};};
+  const A=r($('txi')),B=r($('b1'));
+  gsap.defaults({ease:'expo.out',duration:.4});
+  const tl=TL=gsap.timeline({paused:true});
+  // câmera
+  tl.fromTo('#o',{y:120,rotationX:14,scale:.94},{y:0,rotationX:4,scale:1,duration:1.2,ease:'power3.out'},0)
+    .to('#o',{y:-10,rotationX:-2,duration:2,ease:'power3.inOut'},C.tVoa-.2)
+    .to('#o',{y:-20,rotationX:-4,scale:.98,duration:C.dur-C.tToque,ease:'power1.inOut'},C.tToque);
+  // título
+  tl.from('#t1',{y:50,opacity:0,filter:'blur(12px)'},.1).from('#t2',{y:50,opacity:0,filter:'blur(12px)'},.3);
+  // comentário entra e a palavra é digitada
+  tl.from('#cm',{y:140,opacity:0,rotationX:-30,duration:.6},.2);
+  P.forEach((c,i)=>tl.set(`#txi .pv:nth-child(${i+1})`,{opacity:1},C.tDigita+i*.06));
+  tl.set('#car',{opacity:0},C.tDigita+P.length*.06+.15);
+  // curtida no comentário
+  tl.to('#cor',{attr:{fill:'var(--ac)',stroke:'var(--ac)'},duration:.01},C.tVoa-.35)
+    .fromTo('#co',{scale:.6},{scale:1,duration:.5,ease:'back.out(3)'},C.tVoa-.35);
+  // seta desenha e a palavra voa até o direct
+  const sp=$('sp'),L=sp.getTotalLength();gsap.set(sp,{attr:{'stroke-dasharray':L,'stroke-dashoffset':L}});
+  gsap.set('#sh',{opacity:0});
+  tl.to(sp,{attr:{'stroke-dashoffset':0},duration:.7,ease:'power3.inOut'},C.tVoa).to('#sh',{opacity:1,duration:.15},C.tVoa+.6);
+  // ponta da seta, na direção do fim da curva
+  {const a=sp.getPointAtLength(L),b=sp.getPointAtLength(L-12),ang=Math.atan2(a.y-b.y,a.x-b.x),m=30,d=.6;
+   $('sh').setAttribute('d',`M ${a.x-m*Math.cos(ang-d)} ${a.y-m*Math.sin(ang-d)} L ${a.x} ${a.y} L ${a.x-m*Math.cos(ang+d)} ${a.y-m*Math.sin(ang+d)}`);}
+  // a palavra sai do comentário, segue a seta e pousa na mensagem do direct (coordenadas do palco - centro do objeto)
+  const m1=sp.getPointAtLength(0),m2=sp.getPointAtLength(L);
+  const pts=[A,{x:m1.x-540,y:m1.y-930},{x:m2.x-540,y:m2.y-930},B];
+  gsap.set('#voa',{x:pts[0].x,y:pts[0].y,opacity:0,scale:.6,xPercent:-50,yPercent:-50});
+  tl.to('#voa',{opacity:1,scale:1,duration:.2},C.tVoa)
+    .to('#voa',{keyframes:pts.slice(1).map(p=>({x:p.x,y:p.y})),duration:.75,ease:'power3.inOut'},C.tVoa)
+    .to('#voa',{scale:.5,opacity:0,duration:.25,ease:'power3.in'},C.tVoa+.75);
+  // direct: abre, a palavra chega como mensagem, resposta e link
+  tl.from('#dm',{y:160,opacity:0,scale:.92,duration:.6},C.tVoa+.15)
+    .from('#b1',{scale:.4,opacity:0,transformOrigin:'100% 100%',duration:.45,ease:'back.out(2)'},C.tVoa+.8)
+    .from('#b2',{x:-40,opacity:0},C.tLink-.3)
+    .from('#lk',{y:60,opacity:0,scale:.94,transformOrigin:'0% 0%',duration:.5},C.tLink);
+  // fim: cena parada nos últimos 0,4 s
+},(t,C)=>{
+  TL.seek(t,false);
+  $('car').style.visibility=(t>C.tDigita-.3&&t<C.tDigita+[...C.palavra].length*.06+.15&&Math.floor(t*4)%2===0)?'visible':'hidden';
+  tapFx($('tp'),$('rg'),t,C.tToque);
+  fundo(t,{dof:0});
+},5.2);
+</script></body></html>

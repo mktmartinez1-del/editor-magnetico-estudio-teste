@@ -1,0 +1,264 @@
+<!doctype html><html><head><meta charset="utf-8"><title>R02 · Tela dividida · um motion por frase</title>
+<style>
+@font-face{font-family:I;src:url(../../assets/fonts/Inter.ttf);font-weight:100 900}
+@font-face{font-family:S;src:url(../../assets/fonts/InstrumentSerif-Italic.ttf);font-style:italic}
+:root{--bg:#090B0A;--card:#121513;--card2:#181c19;--line:#29302b;--ink:#E7E9EC;--sub:#A4AAB2;--ac:#CEFA20;--acg:var(--ac);--onac:#090B0A;--red:#FF5A4E;--deep:#0d100e;--soft:#20251f;--muted:#232a25;--sky:#69A1E0}
+html,body{margin:0;background:#000;overflow:hidden}
+*{box-sizing:border-box}
+#stage{position:relative;width:1080px;height:1920px;overflow:hidden;background:var(--bg);font-family:I,sans-serif;color:var(--ink);-webkit-font-smoothing:antialiased}
+#glow{position:absolute;left:140px;top:300px;width:800px;height:600px;border-radius:50%;background:var(--ac);opacity:.09;filter:blur(150px)}
+#grid{position:absolute;left:0;top:0;width:1080px;height:1060px;background-image:radial-gradient(rgba(255,255,255,.07) 2px,transparent 2.5px);background-size:44px 44px;-webkit-mask-image:linear-gradient(#000 55%,transparent)}
+#painel{position:absolute;left:0;top:0;width:1080px;height:1060px;overflow:hidden}
+/* cabeçalho abaixo da faixa do nome do perfil no Reels (y > 200 px) */
+#cab{position:absolute;left:50px;right:50px;top:220px;text-align:center;z-index:5}
+#h1{font-weight:800;font-size:54px;letter-spacing:-.035em;line-height:1.1;height:62px;white-space:nowrap}
+#h2{font-family:S,serif;font-style:italic;font-size:96px;line-height:1.02;color:var(--ac);margin-top:2px;height:100px;white-space:nowrap}
+#h1 span,#h2 span{display:inline-block;white-space:pre}
+.umafonte #h2{font-family:I,sans-serif;font-style:normal;font-weight:900;font-size:88px;letter-spacing:-.045em}
+#mundo{position:absolute;left:0;top:380px;width:1080px;height:640px}
+.cena{position:absolute;top:0;width:1080px;height:640px}
+.liga{position:absolute;top:318px;height:4px;border-radius:2px;background:linear-gradient(90deg,transparent,var(--ac) 20%,var(--ac) 80%,transparent);opacity:.5}
+.liga:before,.liga:after{content:'';position:absolute;top:-6px;width:16px;height:16px;border-radius:50%;background:var(--ac)}
+.liga:before{left:40px}.liga:after{right:40px}
+#leg{position:absolute;left:0;width:1080px;text-align:center;font-weight:900;font-size:86px;letter-spacing:-.04em;z-index:30;color:#fff;-webkit-text-stroke:9px #000;paint-order:stroke fill;white-space:nowrap}
+#leg .ac{color:var(--ac)}
+#tapa{position:absolute;left:0;width:1080px;z-index:25;backdrop-filter:blur(24px);-webkit-backdrop-filter:blur(24px);-webkit-mask-image:linear-gradient(transparent,#000 25%,#000 75%,transparent);opacity:0;pointer-events:none}
+#card{position:absolute;overflow:hidden;z-index:20;background:#000;box-shadow:0 30px 90px rgba(0,0,0,.6),0 0 0 2px rgba(255,255,255,.08)}
+#card video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+/* peças dos motions */
+.box{position:absolute;background:linear-gradient(180deg,var(--card2),var(--card));border:2px solid var(--line);border-radius:36px;box-shadow:0 40px 90px rgba(0,0,0,.55);transform-origin:50% 60%}
+.rot{font-size:34px;font-weight:600;color:var(--sub)}
+.val{font-size:118px;font-weight:900;letter-spacing:-.05em;line-height:1.05;margin-top:6px;white-space:nowrap}
+.pill{display:inline-block;padding:8px 22px;border-radius:999px;font-size:28px;font-weight:800;background:var(--acg);color:var(--onac)}
+.pill.red{background:var(--red);color:#fff}
+.row{position:absolute;left:40px;right:40px;height:104px;border-radius:24px;background:var(--deep);border:2px solid var(--line);display:flex;align-items:center;padding:0 28px;gap:22px;font-size:38px;font-weight:700}
+.row .r{margin-left:auto}
+.chk{width:56px;height:56px;border-radius:50%;border:4px solid var(--line);display:flex;align-items:center;justify-content:center;font-size:34px;font-weight:900;color:var(--onac);flex:none}
+.av{width:72px;height:72px;border-radius:50%;background:color-mix(in srgb,var(--ac) 22%,var(--card));color:var(--ac);display:inline-flex;align-items:center;justify-content:center;font-size:36px;font-weight:900;font-style:normal}
+.bub{position:absolute;left:46px;top:150px;right:90px;padding:30px 34px;border-radius:12px 34px 34px 34px;background:var(--soft);font-size:48px;font-weight:700;line-height:1.15}
+.bt{position:absolute;top:390px;width:336px;height:104px;border-radius:26px;display:flex;align-items:center;justify-content:center;font-size:40px;font-weight:800;border:3px solid var(--line);background:var(--deep)}
+.cur{position:absolute;left:0;top:0;width:60px;z-index:9;filter:drop-shadow(0 8px 14px rgba(0,0,0,.6))}
+.selo{position:absolute;font-weight:900;letter-spacing:.02em;border:6px solid currentColor;border-radius:16px;padding:4px 18px;white-space:nowrap}
+.bar{position:absolute;bottom:90px;width:96px;border-radius:18px 18px 8px 8px;background:var(--muted)}
+.bar.ac{background:var(--acg);box-shadow:0 0 60px color-mix(in srgb,var(--ac) 35%,transparent)}
+</style></head><body>
+<div id="stage">
+  <div id="painel"><div id="glow"></div><div id="grid"></div>
+    <div id="cab"><div id="h1"></div><div id="h2"></div></div>
+    <div id="mundo"><div id="trilho" style="position:absolute;left:0;top:0"></div></div>
+  </div>
+  <div id="card"><video id="v" muted playsinline preload="auto"></video></div>
+  <div id="tapa"></div><div id="leg"></div>
+</div>
+<script>
+// Tela dividida do Estúdio: em cima um motion por frase (o editor escolhe, ilustrando ao pé da letra o que é dito),
+// embaixo a pessoa num cartão; legenda de uma palavra entre os dois; "cheia" = respiro com o rosto em tela cheia.
+// CONTEUDO = {dur, video, off?, rosto (trilha do motor/enquadrar.py: segue o rosto sozinho) ou focoY/focoYcheia (enquadramento fixo %), tapaY (y da legenda gravada no original, p/ borrar), legYcheia, palavras:[[ini,fim,'palavra']], destaques:['palavra'], cheia:[[ini,fim]],
+//   cores:{bg,card,card2,line,ink,sub,ac,acg (preenchimento, pode ser gradiente),onac (texto sobre o destaque),red,deep,soft,muted,sky} = tema da marca da pessoa,
+//   fonte:'uma' (h2 na mesma Inter, sem serifa itálica), legenda:'seca' (sem pop por palavra), cabecalho:'fala' (padrão: cada palavra do topo entra quando é dita) | 'cena',
+//   tempos da fala: lista/contas -> itens[i].t, aceita -> tempos[i] (segundo em que o item é dito; entra 0,2 s antes), saldo -> tNum (segundo em que o número final é dito),
+//   cenas:[{ini, tipo, h1, h2, ...campos do tipo}]}. Tipos: casa, mapa, parcelas, saldo, proposta, preco, contas, lista, grafico, aceita, filtro, motion (um mNN renderizado).
+const PADRAO={dur:6,video:'',palavras:[],destaques:[],cheia:[],cenas:[
+  {ini:0,tipo:'saldo',h1:'Você faz mais dinheiro',h2:'quando não precisa',rotulo:'Saldo disponível',de:1200,ate:48700,chip:'+ R$ 47.500'},
+  {ini:3,tipo:'proposta',h1:'Porque você sabe',h2:'dizer não',de:'Cliente',msg:'Consegue fazer por R$ 300?',sim:'Aceito',nao:'Não quero',clique:1.6}]};
+let C=Object.assign({},PADRAO,window.CONTEUDO||{});
+const $=id=>document.getElementById(id),cl=(x,a=0,b=1)=>Math.min(b,Math.max(a,x)),lerp=(a,b,k)=>a+(b-a)*k;
+const e5=x=>x<.5?16*x**5:1-Math.pow(-2*x+2,5)/2,eo=x=>1-Math.pow(1-cl(x),3);
+const e3=x=>x<.5?4*x*x*x:1-Math.pow(-2*x+2,3)/2;
+const sp=(t,w=16,z=.62)=>{if(t<=0)return 0;const wd=w*Math.sqrt(1-z*z);return 1-Math.exp(-z*w*t)*(Math.cos(wd*t)+z*w/wd*Math.sin(wd*t));};
+const fmt=n=>Math.round(n).toLocaleString('pt-BR');
+const CUR='<svg viewBox="0 0 24 24" width="60" height="60"><path d="M4 2.5l6.8 18.6 2.5-7.4 7.4-2.6z" fill="#fff" stroke="#090B0A" stroke-width="1.4" stroke-linejoin="round"/></svg>';
+const pop=(b,u,base='')=>{const s=.82+.18*sp(u);b.style.opacity=cl(u/.14);b.style.transform=`${base} scale(${s.toFixed(4)})`;};
+const entra=(r,u,dx=120)=>{const k=sp(u,18,.7);r.style.opacity=cl(u/.12);r.style.transform=`translateX(${((1-k)*dx).toFixed(2)}px)`;};
+const KEY='<svg viewBox="0 0 24 24" width="54" height="54"><circle cx="7.5" cy="12" r="4.5" fill="none" style="stroke:var(--onac)" stroke-width="2.6"/><path d="M12 12h10M18 12v4M21 12v3" style="stroke:var(--onac)" stroke-width="2.6" stroke-linecap="round"/></svg>';
+const T={
+ // imóvel: foto + ficha + valor contando + carimbo (campos: foto, titulo, local, preco, itens:['3 quartos',...], rotulo, de, ate, prefixo, selo, carimbo)
+ casa:{m:c=>`<div class="box" style="left:150px;top:0;width:780px;height:610px;overflow:hidden">
+   <div data-f style="position:absolute;left:0;top:0;width:780px;height:300px;background:#222 url('${(C.base||'')+(c.foto||'')}') center/cover"></div>
+   <div style="position:absolute;left:0;top:150px;width:780px;height:150px;background:linear-gradient(transparent,color-mix(in srgb,var(--bg) 85%,transparent))"></div>
+   <span class="pill" style="position:absolute;left:28px;top:24px">${c.local||''}</span>
+   <div style="position:absolute;left:28px;top:236px;display:flex;gap:10px">${(c.itens||[]).map(x=>`<span data-it style="padding:8px 18px;border-radius:14px;font-size:26px;font-weight:700;background:color-mix(in srgb,var(--bg) 70%,transparent);border:2px solid color-mix(in srgb,var(--ink) 25%,transparent);backdrop-filter:blur(6px)">${x}</span>`).join('')}</div>
+   <div style="position:absolute;left:40px;top:326px;font-size:38px;font-weight:800">${c.titulo||''}</div>
+   ${c.preco?`<div style="position:absolute;right:40px;top:332px;font-size:30px;font-weight:700;color:var(--sub)">${c.preco}</div>`:''}
+   <div class="rot" style="position:absolute;left:40px;top:384px;font-size:30px">${c.rotulo||'Reserva com'}</div>
+   <div class="val" data-v style="position:absolute;left:36px;top:420px;color:var(--ac)"></div>
+   <div class="selo" data-s style="right:34px;top:150px;font-size:44px;color:var(--ac);background:color-mix(in srgb,var(--bg) 78%,transparent)">${c.selo||'RESERVADA'}</div></div>`,
+  q:(el,c,u)=>{pop(el.querySelector('.box'),u);const k=e5(cl((u-.05)/1.3));el.querySelector('[data-v]').textContent=(c.prefixo??'US$ ')+fmt(lerp(c.de||0,c.ate,k));
+   el.querySelector('[data-f]').style.transform=`scale(${(1.12-.12*eo(cl(u/2.5))).toFixed(4)})`;
+   el.querySelectorAll('[data-it]').forEach((x,i)=>{const a=u-.35-i*.18;x.style.opacity=cl(a/.12);x.style.transform=`translateY(${((1-sp(a,18,.7))*24).toFixed(1)}px)`;});
+   const s=el.querySelector('[data-s]'),a=u-(c.carimbo??2.6);s.style.opacity=cl(a/.06);s.style.transform=`rotate(-8deg) scale(${(1.8-.8*eo(cl(a/.18))).toFixed(3)})`;}},
+ // mapa: caminho da casa até o destino; o carrinho anda, o tempo conta e, na chegada, o castelo acende com fogos (campos: de, ate, tempo, castelo:true|false)
+ mapa:{m:c=>{const fx=[0,1,2].map(j=>Array.from({length:14},(_,i)=>`<i data-fx="${j}" data-i="${i}" style="position:absolute;left:0;top:0;width:12px;height:12px;margin:-6px 0 0 -6px;border-radius:50%;background:${i%3?'var(--ac)':'#fff'};box-shadow:0 0 14px ${i%3?'var(--ac)':'#fff'};opacity:0"></i>`).join('')).join('');
+   const CAST=`<svg viewBox="0 0 260 300" width="260" height="300" style="overflow:visible">
+     <defs><linearGradient id="mw" x1="0" x2="0" y1="0" y2="1"><stop offset="0" stop-color="#fff"/><stop offset="1" stop-color="#C9D6F0"/></linearGradient>
+     <linearGradient id="mr" x1="0" x2="1"><stop offset="0" style="stop-color:var(--sky)"/><stop offset=".5" style="stop-color:color-mix(in srgb,var(--sky) 70%,#fff)"/><stop offset="1" style="stop-color:color-mix(in srgb,var(--sky) 60%,#000)"/></linearGradient></defs>
+     <g fill="url(#mw)" stroke="color-mix(in srgb,var(--bg) 40%,transparent)" stroke-width="1.5">
+      <path d="M30 300V205h14v-12h14v12h14v-12h14v12h14v-12h14v12h28v-12h14v12h14v-12h14v12h14v-12h14v12h14V300z"/>
+      <rect x="14" y="150" width="46" height="150"/><rect x="200" y="150" width="46" height="150"/>
+      <rect x="66" y="135" width="32" height="165"/><rect x="162" y="135" width="32" height="165"/>
+      <rect x="98" y="100" width="64" height="200"/></g>
+     <g fill="url(#mr)"><path d="M8 152L37 78L66 152z"/><path d="M194 152L223 78L252 152z"/><path d="M62 137L82 85L102 137z"/><path d="M158 137L178 85L198 137z"/><path d="M92 102L130 6L168 102z"/></g>
+     <g data-fl style="fill:var(--ac)"><path d="M37 78V58l16 6l-16 6"/><path d="M223 78V58l16 6l-16 6"/><path d="M130 6v-24l20 7l-20 7"/></g>
+     <g stroke="color-mix(in srgb,var(--bg) 50%,transparent)" stroke-width="2"><path d="M37 78V58M223 78V58M130 6v-24"/></g>
+     <path d="M110 300v-46a20 20 0 0 1 40 0v46z" style="fill:var(--bg)"/>
+     <g data-w style="fill:color-mix(in srgb,var(--bg) 70%,#000)"><rect x="30" y="180" width="14" height="22" rx="7"/><rect x="216" y="180" width="14" height="22" rx="7"/><rect x="123" y="130" width="14" height="26" rx="7"/><rect x="75" y="165" width="12" height="20" rx="6"/><rect x="173" y="165" width="12" height="20" rx="6"/><rect x="108" y="190" width="12" height="20" rx="6"/><rect x="140" y="190" width="12" height="20" rx="6"/></g></svg>`;
+   return `<div class="box" style="left:130px;top:0;width:820px;height:610px;overflow:hidden;background:radial-gradient(120% 90% at 75% 40%,color-mix(in srgb,var(--sky) 14%,var(--deep)),var(--deep))">
+   <svg width="820" height="610" style="position:absolute;left:0;top:0">
+     <g style="fill:color-mix(in srgb,var(--sky) 22%,var(--deep))"><path d="M40 120c40-40 130-30 150 10s-40 80-100 70-90-40-50-80z"/><path d="M300 520c30-30 110-25 120 10s-60 50-100 45-40-30-20-55z"/><path d="M700 560c20-40 120-40 140 0z"/></g>
+     <g style="stroke:color-mix(in srgb,var(--ink) 9%,transparent)" stroke-width="16" fill="none" stroke-linecap="round">
+      <path d="M-20 470 L840 410"/><path d="M110 -20 L210 630"/><path d="M-20 230 L840 280"/><path d="M640 -20 L580 630"/><path d="M360 -20 L400 630"/></g>
+     <path d="M120 500 C 250 520, 260 380, 360 360 S 520 420, 600 400" fill="none" style="stroke:color-mix(in srgb,var(--ink) 30%,transparent)" stroke-width="6" stroke-linecap="round" stroke-dasharray="2 16"/>
+     <path data-r d="M120 500 C 250 520, 260 380, 360 360 S 520 420, 600 400" fill="none" style="stroke:var(--ac);filter:drop-shadow(0 0 10px var(--ac))" stroke-width="12" stroke-linecap="round" stroke-dasharray="1" pathLength="1"/></svg>
+   <div data-g style="position:absolute;left:600px;top:300px;width:420px;height:420px;margin:-210px 0 0 -210px;border-radius:50%;background:radial-gradient(color-mix(in srgb,var(--ac) 60%,transparent),transparent 65%);opacity:0"></div>
+   <div data-c style="position:absolute;left:600px;top:415px;transform-origin:50% 100%"><div style="position:absolute;left:-130px;bottom:0">${CAST}</div></div>
+   <div data-bl style="position:absolute;left:600px;top:420px;transform:translateX(-50%);font-family:S,serif;font-style:italic;font-size:58px;color:var(--ac);white-space:nowrap;text-shadow:0 4px 20px rgba(0,0,0,.6)">${c.ate||'Destino'}</div>
+   <div style="position:absolute;left:120px;top:500px;transform:translate(-50%,-50%)"><div style="width:74px;height:74px;border-radius:50%;background:#fff;display:flex;align-items:center;justify-content:center;box-shadow:0 0 0 8px color-mix(in srgb,#fff 25%,transparent),0 10px 30px rgba(0,0,0,.5)">
+     <svg viewBox="0 0 24 24" width="40" height="40"><path d="M3 11.5L12 4l9 7.5V20a1 1 0 0 1-1 1h-5v-6h-6v6H4a1 1 0 0 1-1-1z" style="fill:var(--bg)"/><rect x="10" y="15" width="4" height="6" style="fill:var(--ac)"/></svg></div></div>
+   <div style="position:absolute;left:120px;top:548px;transform:translateX(-50%);font-size:30px;font-weight:800;white-space:nowrap">${c.de||'Sua casa'}</div>
+   <div data-car style="position:absolute;left:0;top:0;width:0;height:0"><svg viewBox="-26 -15 52 30" width="52" height="30" style="position:absolute;left:-26px;top:-15px;filter:drop-shadow(0 6px 10px rgba(0,0,0,.6))"><rect x="-24" y="-13" width="48" height="26" rx="9" fill="#fff"/><rect x="2" y="-10" width="12" height="20" rx="4" style="fill:var(--bg)"/><rect x="-18" y="-10" width="9" height="20" rx="3" style="fill:color-mix(in srgb,var(--bg) 70%,#fff)"/><circle cx="23" cy="-8" r="2.5" style="fill:var(--ac)"/><circle cx="23" cy="8" r="2.5" style="fill:var(--ac)"/></svg></div>
+   ${fx}
+   <div data-t style="position:absolute;left:36px;top:36px;display:flex;align-items:center;gap:14px;padding:14px 30px 14px 20px;border-radius:999px;background:var(--acg);color:var(--onac);font-size:52px;font-weight:900;letter-spacing:-.03em;box-shadow:0 14px 40px rgba(0,0,0,.45)">
+     <svg viewBox="0 0 24 24" width="50" height="50"><circle cx="12" cy="12" r="9.5" fill="none" style="stroke:var(--onac)" stroke-width="2.6"/><path data-pt d="M12 12V6.5" style="stroke:var(--onac)" stroke-width="2.6" stroke-linecap="round"/><path d="M12 12l3.5 2" style="stroke:var(--onac)" stroke-width="2.6" stroke-linecap="round"/></svg><span data-tn></span></div></div>`;},
+  q:(el,c,u)=>{pop(el.querySelector('.box'),u);const r=el.querySelector('[data-r]'),k=e3(cl((u-.1)/.85)),ch=.95;r.style.strokeDashoffset=(1-k).toFixed(4);
+   const L=r.getTotalLength(),p=r.getPointAtLength(L*k),q=r.getPointAtLength(Math.min(L,L*k+2)),p0=r.getPointAtLength(Math.max(0,L*k-2));
+   const car=el.querySelector('[data-car]');car.style.transform=`translate(${p.x.toFixed(1)}px,${p.y.toFixed(1)}px) rotate(${(Math.atan2(q.y-p0.y,q.x-p0.x)*180/Math.PI).toFixed(1)}deg)`;car.style.opacity=cl((u-.08)/.08)*(1-cl((u-ch)/.12));
+   // tempo contando junto com o carrinho
+   const tm=String(c.tempo||'20 min'),nm=parseFloat(tm),suf=tm.replace(/^[\d.,\s]+/,'');el.querySelector('[data-tn]').textContent=isNaN(nm)?tm:Math.round(nm*k)+' '+suf;
+   el.querySelector('[data-pt]').setAttribute('transform',`rotate(${(360*k*1.5).toFixed(1)} 12 12)`);
+   const t=el.querySelector('[data-t]'),a=u-ch;t.style.transform=`scale(${(a>0?1+.18*Math.sin(Math.min(a,.5)*2*Math.PI)*Math.exp(-a*5):1).toFixed(3)})`;t.style.opacity=cl((u-.12)/.12);
+   // castelo: esperando apagado, acende e pula na chegada; fogos em três estouros
+   const cs=el.querySelector('[data-c]'),on=a>0?sp(a,14,.45):0;cs.style.transform=`scale(${(.95+.25*on).toFixed(4)})`;cs.style.filter=`brightness(${(.55+.45*cl(a/.25)).toFixed(3)}) drop-shadow(0 0 ${(30*cl(a/.3)).toFixed(0)}px var(--ac))`;
+   el.querySelector('[data-g]').style.opacity=(cl(a/.25)*(.85+.15*Math.sin(u*6))).toFixed(3);
+   el.querySelector('[data-w]').style.fill=a>.05?'var(--ac)':'';
+   el.querySelector('[data-fl]').style.transform=`skewY(${(6*Math.sin(u*9)).toFixed(2)}deg)`;
+   const bl=el.querySelector('[data-bl]');bl.style.transform=`translateX(-50%) scale(${(1+.15*(a>0?Math.exp(-a*6)*Math.sin(a*20):0)).toFixed(3)})`;
+   const B=[[600,170,0],[500,230,.18],[700,210,.34]];
+   el.querySelectorAll('[data-fx]').forEach(d=>{const[bx,by,bt]=B[+d.dataset.fx],i=+d.dataset.i,aa=a-bt;if(aa<=0){d.style.opacity=0;return;}
+     const ang=i/14*Math.PI*2+ +d.dataset.fx,rr=(110+20*(i%2))*eo(cl(aa/.5));d.style.opacity=(1-cl((aa-.35)/.45)).toFixed(3);
+     d.style.transform=`translate(${(bx+Math.cos(ang)*rr).toFixed(1)}px,${(by+Math.sin(ang)*rr+70*aa*aa).toFixed(1)}px) scale(${(1.2-.6*cl(aa/.8)).toFixed(3)})`;});}},
+ // parcelas: valor total dividido até a entrega das chaves (campos: rotulo, total, prefixo, n, fim)
+ parcelas:{m:c=>{const n=c.n||6;return `<div class="box" style="left:130px;top:20px;width:820px;height:580px;padding:44px 50px">
+   <div class="rot">${c.rotulo||'Parcelado até a entrega'}</div><div class="val" data-v style="color:var(--ac)">${(c.prefixo??'US$ ')+fmt(c.total||0)}</div>
+   <div style="position:absolute;left:50px;right:170px;top:330px;display:flex;gap:12px">`+Array.from({length:n},(_,i)=>`<div data-p style="flex:1;height:84px;border-radius:16px;background:var(--muted);position:relative;overflow:hidden"><i style="position:absolute;inset:0;background:var(--acg);transform-origin:0 50%;transform:scaleX(0)"></i><b style="position:absolute;left:0;right:0;top:26px;text-align:center;font-size:26px;color:var(--sub);z-index:2">${i+1}ª</b></div>`).join('')+
+   `</div><div data-k style="position:absolute;right:46px;top:310px;width:120px;height:120px;border-radius:50%;background:var(--acg);display:flex;align-items:center;justify-content:center;box-shadow:0 0 60px color-mix(in srgb,var(--ac) 50%,transparent)">${KEY}</div>
+   <span class="pill" data-e style="position:absolute;right:40px;bottom:40px;font-size:30px">${c.fim||'Entrega das chaves'}</span>
+   <div class="rot" style="position:absolute;left:50px;bottom:50px;font-size:28px">${c.legenda||'sem pagar tudo de uma vez'}</div></div>`;},
+  q:(el,c,u)=>{pop(el.querySelector('.box'),u);const ps=el.querySelectorAll('[data-p]'),st=c.passo||.32;
+   ps.forEach((p,i)=>{const k=e5(cl((u-.6-i*st)/.25));p.querySelector('i').style.transform=`scaleX(${k.toFixed(3)})`;p.querySelector('b').style.color=k>.5?'var(--onac)':'';});
+   const a=u-.6-ps.length*st;const kk=el.querySelector('[data-k]');kk.style.transform=`scale(${Math.max(0,sp(a,16,.5)).toFixed(3)}) rotate(${(-30*(1-cl(a/.4))).toFixed(1)}deg)`;
+   el.querySelector('[data-e]').style.opacity=cl((a-.2)/.2);}},
+ saldo:{m:c=>`<div class="box" style="left:150px;top:60px;width:780px;height:500px;padding:46px 52px">
+   <div class="rot">${c.rotulo||'Saldo disponível'}</div><div class="val" data-v></div><span class="pill" style="margin-top:8px">${c.chip||'+ este mês'}</span>
+   <svg style="position:absolute;left:52px;bottom:36px" viewBox="0 0 676 150" width="676" height="150"><path d="M0 140 C90 132 130 112 200 110 S320 74 380 80 S500 36 560 28 S640 10 676 6" fill="none" style="stroke:var(--ac)" stroke-width="8" stroke-linecap="round" pathLength="1" stroke-dasharray="1"/></svg></div>`,
+  q:(el,c,u)=>{pop(el.querySelector('.box'),u);const k=c.tNum!=null?e5(cl((u-.25)/Math.max(.3,c.tNum-c.ini-.25))):e5(cl((u-.25)/1.5));el.querySelector('[data-v]').textContent=(c.prefixo??'R$ ')+fmt(lerp(c.de||0,c.ate,k));
+   el.querySelector('path').style.strokeDashoffset=(1-k).toFixed(4);const p=el.querySelector('.pill');p.style.opacity=cl((u-1.2)/.2);p.style.transform=`scale(${(.6+.4*sp(u-1.2)).toFixed(3)})`;}},
+ proposta:{m:c=>`<div class="box" style="left:140px;top:30px;width:800px;height:560px">
+   <div style="position:absolute;left:46px;top:40px;display:flex;align-items:center;gap:20px;font-size:38px;font-weight:800"><i class="av">${(c.de||'C')[0]}</i>${c.de||'Cliente'}<span style="font-size:28px;color:var(--sub);font-weight:600">agora</span></div>
+   <div class="bub">${c.msg}</div><div class="bt" data-s style="left:46px">${c.sim||'Aceito'}</div><div class="bt" data-n style="left:416px">${c.nao||'Não quero'}</div>
+   <div class="cur">${CUR}</div><div class="selo" style="right:36px;top:36px;font-size:30px;color:var(--ac)">${c.ok||'RECUSADO'}</div></div>`,
+  q:(el,c,u)=>{pop(el.querySelector('.box'),u);const ck=c.clique||1.4,k=e5(cl((u-.35)/(ck-.35))),pr=u>ck&&u<ck+.14;
+   const cu=el.querySelector('.cur');cu.style.transform=`translate(${lerp(760,560,k).toFixed(1)}px,${lerp(640,430,k).toFixed(1)}px) scale(${pr?.85:1})`;cu.style.opacity=cl((u-.3)/.15);
+   const n=el.querySelector('[data-n]'),on=u>ck;n.style.background=on?'var(--acg)':'var(--deep)';n.style.color=on?'var(--onac)':'';n.style.borderColor=on?'var(--ac)':'';n.style.transform=`scale(${pr?.94:1})`;
+   const s=el.querySelector('.selo'),a=u-ck-.15;s.style.opacity=cl(a/.06);s.style.transform=`rotate(-8deg) scale(${(1.7-.7*eo(cl(a/.18))).toFixed(3)})`;}},
+ preco:{m:c=>`<div class="box" style="left:170px;top:50px;width:740px;height:520px;padding:50px 56px">
+   <div class="rot">${c.rotulo||'Seu preço'}</div><div style="position:relative;display:inline-block;font-size:64px;font-weight:800;color:var(--sub);margin-top:14px">R$ ${fmt(c.de)}<i data-r style="position:absolute;left:-6px;right:-6px;top:52%;height:7px;border-radius:4px;background:var(--red);transform-origin:0 50%"></i></div>
+   <div class="val" data-v style="color:var(--ac)"></div><span class="pill" style="margin-top:6px">▲ ${c.chip||'cobra caro'}</span></div>`,
+  q:(el,c,u)=>{pop(el.querySelector('.box'),u);const k0=c.k0??.55;el.querySelector('[data-r]').style.transform=`scaleX(${e5(cl((u-k0+.25)/.3)).toFixed(3)})`;
+   const k=e5(cl((u-k0)/1.0)),v=el.querySelector('[data-v]');v.textContent='R$ '+fmt(lerp(c.de,c.ate,k));v.style.opacity=cl((u-k0+.05)/.15);
+   const p=el.querySelector('.pill');p.style.opacity=cl((u-k0-1)/.2);}},
+ contas:{m:c=>`<div style="position:absolute;left:120px;top:0;width:840px;height:620px">`+(c.itens||[]).map((it,i)=>`<div class="row" data-i style="top:${40+i*136}px;height:116px"><span style="font-size:40px">${it.n}</span><b class="r" style="font-size:40px">${it.v}</b><span class="pill red" data-b>${c.selo||'VENCE HOJE'}</span></div>`).join('')+'</div>',
+  q:(el,c,u)=>{el.querySelectorAll('[data-i]').forEach((r,i)=>{const it=(c.itens||[])[i]||{},a=it.t!=null?u-(it.t-c.ini-.2):u-.15-i*(c.passo||.38);entra(r,a);const b=r.querySelector('[data-b]');b.style.transform=`scale(${(1+.08*Math.sin(Math.max(0,a-.3)*9)*Math.exp(-Math.max(0,a-.3)*1.5)).toFixed(3)})`;});}},
+ lista:{m:c=>`<div class="box" style="left:120px;top:10px;width:840px;height:600px;padding:40px 0 0">
+   <div class="rot" style="padding:0 44px">${c.titulo||''}</div>`+(c.itens||[]).map((it,i)=>`<div class="row" data-i style="top:${120+i*150}px;height:122px"><i class="chk" data-c>✓</i><span>${it.tx}</span><span class="pill r" data-t style="font-size:26px">${it.tag||''}</span></div>`).join('')+'</div>',
+  q:(el,c,u)=>{pop(el.querySelector('.box'),u);el.querySelectorAll('[data-i]').forEach((r,i)=>{const it=(c.itens||[])[i]||{},a=it.t!=null?u-(it.t-c.ini-.2):u-.3-i*(c.passo||.55);entra(r,a,80);const ch=r.querySelector('[data-c]'),on=a>.3;
+   ch.style.background=on?'var(--ac)':'transparent';ch.style.borderColor=on?'var(--ac)':'';ch.style.color=on?'var(--onac)':'transparent';ch.style.transform=`scale(${on?(.7+.3*sp(a-.3,20,.5)).toFixed(3):1})`;
+   const t=r.querySelector('[data-t]');t.style.opacity=cl((a-.42)/.15);});}},
+ grafico:{m:c=>{const v=c.valores||[2,3,5,8],mx=Math.max(...v),n=v.length,w=96,g=(740-n*w)/(n-1);return `<div class="box" style="left:150px;top:20px;width:780px;height:590px">
+   <div class="rot" style="position:absolute;left:44px;top:36px">${c.rotulo||''}</div>`+v.map((x,i)=>`<div class="bar${i===n-1?' ac':''}" data-b="${(x/mx*350).toFixed(1)}" style="left:${20+i*(w+g)}px"></div>`).join('')+
+   `<span class="pill" data-p style="position:absolute;right:30px;top:36px">${c.chip||'▲ bom negócio'}</span><div style="position:absolute;left:30px;right:30px;bottom:86px;height:3px;background:var(--line)"></div></div>`;},
+  q:(el,c,u)=>{pop(el.querySelector('.box'),u);el.querySelectorAll('[data-b]').forEach((b,i)=>{const k=sp(u-.25-i*.16,14,.7);b.style.height=(Math.max(0,k)*+b.dataset.b).toFixed(1)+'px';});
+   const p=el.querySelector('[data-p]');p.style.opacity=cl((u-1.1)/.2);}},
+ aceita:{m:c=>`<div style="position:absolute;left:120px;top:0;width:840px;height:620px"><div class="rot" style="text-align:center;margin-top:-6px">${c.titulo||''}</div>`+(c.itens||[]).map((it,i)=>`<div class="row" data-i style="top:${54+i*138}px;height:116px"><span>${it}</span><span class="selo r" data-s style="position:relative;font-size:30px;color:var(--red)">${c.selo||'ACEITO'}</span></div>`).join('')+'</div>',
+  q:(el,c,u)=>{el.querySelectorAll('[data-i]').forEach((r,i)=>{const tt=(c.tempos||[])[i],a=tt!=null?u-(tt-c.ini-.2):u-.2-i*(c.passo||.6);entra(r,a);const s=r.querySelector('[data-s]'),b=a-.3;s.style.opacity=cl(b/.05);s.style.transform=`rotate(-8deg) scale(${(1.8-.8*eo(cl(b/.16))).toFixed(3)})`;});}},
+ // motion: um motion do banco já renderizado (formato metade, 1080×960, webm) ocupa o painel; o cabeçalho fica com os títulos do próprio motion
+ // (campos: arquivo = webm relativo ao projeto). Renderize com render3d.js "formato=metade" e converta para webm com keyframe a cada 10 quadros.
+ motion:{m:c=>`<video data-mv src="${(C.base||'')+c.arquivo}" muted playsinline preload="auto" style="position:absolute;left:0;top:-380px;width:1080px;height:960px;object-fit:cover"></video>`,
+  q:(el,c,u)=>{const v=el.querySelector('video'),tt=Math.max(0,Math.min(u,(v.duration||99)-.04));if(Math.abs(v.currentTime-tt)>.001)v.currentTime=tt;}},
+ filtro:{m:c=>`<div style="position:absolute;left:0;top:0;width:1080px;height:640px">`+(c.itens||[]).map((it,i)=>`<div class="box" data-i style="left:170px;top:70px;width:740px;height:440px;padding:46px 50px;z-index:${10-i}">
+   <div style="display:flex;align-items:center;gap:20px;font-size:36px;font-weight:800"><i class="av">${(it.de||'P')[0]}</i>${it.de||'Proposta'}</div>
+   <div style="font-size:60px;font-weight:900;letter-spacing:-.04em;margin-top:40px;line-height:1.1">${it.tx}</div>
+   <div class="selo" data-s style="left:120px;bottom:56px;font-size:44px;color:var(--red)">${c.selo||'NÃO ME INTERESSA'}</div></div>`).join('')+'</div>',
+  q:(el,c,u)=>{const ts=c.tempos||[1,1.8,2.6];el.querySelectorAll('[data-i]').forEach((b,i)=>{const tk=ts[i]??(1+i),feitos=ts.filter(x=>u>x+.35).length,pos=i-feitos;
+   const out=e3(cl((u-tk-.35)/.4)),ent=sp(u-i*.12);
+   b.style.opacity=(cl((u-i*.12)/.15)*(1-cl((out-.75)/.25))).toFixed(3); // só some depois de sair de cima da próxima (sem fantasma)
+   const y=Math.max(0,pos)*26,s=1-Math.max(0,pos)*.05;
+   b.style.transform=`translate(${(-1000*out).toFixed(1)}px,${(y+(1-ent)*60).toFixed(1)}px) rotate(${(-16*out).toFixed(2)}deg) scale(${s.toFixed(3)})`;
+   const st=b.querySelector('[data-s]'),a=u-tk;st.style.opacity=cl(a/.05);st.style.transform=`rotate(-7deg) scale(${(1.8-.8*eo(cl(a/.16))).toFixed(3)})`;});}}
+};
+// ---- montagem (montar() refaz tudo; o Editor do Estúdio chama de novo a cada mudança)
+const V=$('v');let CN=[],DEST=new Set(),cabAtual=-1,TOCANDO=false;
+let CORES=[];
+function montar(nc){if(nc)C=Object.assign({},PADRAO,nc);
+  const st=$('stage').style;CORES.forEach(k=>st.removeProperty(k));CORES=Object.entries(Object.assign(C.cores&&C.cores.ac&&!C.cores.acg?{acg:C.cores.ac}:{},C.cores||{})).map(([k,v])=>{st.setProperty('--'+k,v);return '--'+k;});
+  CN=C.cenas.map((c,i)=>({...c,_d:((C.cenas[i+1]||{}).ini??C.dur)-c.ini}));
+  $('stage').classList.toggle('umafonte',C.fonte==='uma');
+  $('trilho').innerHTML=CN.map((c,i)=>`<div class="cena" id="c${i}" style="left:${i*1080}px;top:${+(c.dy||0)}px">${(T[c.tipo]||T.saldo).m(c)}</div>`).join('')+
+    CN.slice(1).map((c,i)=>`<div class="liga" style="left:${i*1080+880}px;width:400px"></div>`).join('');
+  if(V.getAttribute('src')!==C.video)V.src=C.video;cabAtual=-1;DEST=new Set((C.destaques||[]).map(w=>w.toLowerCase()));}
+montar();
+const sp1=s=>String(s).split(' ').map(w=>`<span>${w} </span>`).join('');
+const nrm=w=>String(w).normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase().replace(/[^a-z0-9%]/g,'');
+// cabecalho:'fala' (padrão) = cada palavra do h1/h2 aparece no segundo em que é dita (0,1 s antes); palavra que não está na fala
+// aparece junto com a anterior. cabecalho:'cena' = jeito antigo (a frase se escreve inteira no começo da cena).
+function temposFala(c,n){const ws=(String(c.h1||'')+' '+String(c.h2||'')).split(' ').filter(Boolean).map(nrm);
+  if(C.cabecalho==='cena'||c.cabecalho==='cena'||!C.palavras||!C.palavras.length)return [];
+  const P=C.palavras.filter(p=>p[0]>=c.ini-.4&&p[0]<c.ini+c._d),usado=new Set(),out=[];let ant=c.ini-.05;
+  ws.forEach(w=>{const k=P.findIndex((p,i)=>!usado.has(i)&&nrm(p[2])===w);if(k>=0){usado.add(k);ant=Math.max(ant,P[k][0]-.1);}out.push(Math.max(c.ini-.3,ant));});return out;} // nunca antes da fala, sempre na ordem de leitura
+const limpa=w=>String(w).replace(/[.,!?:;]+$/,'');
+function cheiaK(t){let f=0;for(const[a,b]of C.cheia||[])f=Math.max(f,Math.min(cl((t-a)/.22),cl((b-t)/.22)));return e5(f);}
+function quadro(t){
+  // câmera anda pelo trilho de motions
+  let x=0;CN.forEach((c,i)=>{if(i>0)x+=1080*e5(cl((t-c.ini+.3)/.55));});
+  $('trilho').style.transform=`translateX(${(-x).toFixed(1)}px)`;
+  const cur=CN.reduce((n,c,i)=>t>=c.ini-.3?i:n,0);
+  CN.forEach((c,i)=>{const el=$('c'+i);if(Math.abs(i-cur)>1){el.style.visibility='hidden';return;}el.style.visibility='visible';T[c.tipo].q(el,c,t-c.ini);});
+  // cabeçalho: a frase se escreve palavra a palavra
+  const ci=CN.reduce((n,c,i)=>t>=c.ini-.05?i:n,0),c=CN[ci];
+  if(ci!==cabAtual){cabAtual=ci;$('h1').innerHTML=sp1(c.h1||'');$('h2').innerHTML=sp1(c.h2||'');}
+  const ws=[...$('h1').children,...$('h2').children],u=t-c.ini,st=Math.min(.2,(Math.min(c._d,3)*.6)/Math.max(1,ws.length)),tf=c._tf||(c._tf=temposFala(c,ws.length));
+  ws.forEach((w,k)=>{const a=(tf[k]!=null?t-tf[k]:u-.05-k*st),kk=sp(a,18,.7);w.style.opacity=cl(a/.1);w.style.transform=`translateY(${((1-kk)*28).toFixed(1)}px)`;w.style.filter=k>=$('h1').children.length?`blur(${(8*(1-cl(a/.25))).toFixed(1)}px)`:'none';});
+  const sw=1-cl((t-(c.ini+c._d)+.25)/.2);$('cab').style.opacity=sw.toFixed(3);
+  // cartão da pessoa: dividido <-> tela cheia
+  const f=cheiaK(t),R=[lerp(40,0,f),lerp(1076,0,f),lerp(1000,1080,f),lerp(806,1920,f),lerp(44,0,f)];
+  const cd=$('card');Object.assign(cd.style,{left:R[0]+'px',top:R[1]+'px',width:R[2]+'px',height:R[3]+'px',borderRadius:R[4]+'px'});
+  if(RT&&V.videoWidth)enquadra(t,R[2],R[3],f);else V.style.objectPosition=`50% ${lerp(C.focoY??24,C.focoYcheia??40,f).toFixed(1)}%`;
+  // legenda de uma palavra
+  const P=C.palavras;let w=null;for(let i=0;i<P.length;i++){if(P[i][0]<=t&&t<((P[i+1]||[])[0]??P[i][1]+.4)&&t<P[i][1]+.6)w=P[i];}
+  const lg=$('leg');if(w){const tx=limpa(w[2]);lg.innerHTML=`<span class="${DEST.has(tx.toLowerCase())?'ac':''}">${tx}</span>`;const k=eo(cl((t-w[0])/.12));lg.style.opacity=1;lg.style.transform=C.legenda==='seca'?'none':`scale(${(1.14-.14*k).toFixed(3)})`;}else lg.style.opacity=0;
+  lg.style.top=lerp(966,C.legYcheia??1430,f).toFixed(1)+'px';
+  // tapa: borra a legenda que já vem gravada no vídeo original (só aparece na tela cheia)
+  const tp=$('tapa');if(C.tapaY){tp.style.top=(C.tapaY-90)+'px';tp.style.height='180px';tp.style.opacity=f.toFixed(3);}
+  if(!TOCANDO){const vt=Math.min(t+(C.off||0),(V.duration||999)-.04);if(Math.abs(V.currentTime-vt)>.001)V.currentTime=vt;}
+}
+// enquadramento automático (CONTEUDO.rosto = trilha do enquadrar.py: [[t,cx,cy,h],...] ou {trilha:[...]}): o cartão segue o rosto,
+// rosto no terço de cima (com espaço para o cabelo), zoom fixo por estado (dividido / tela cheia), caminho já suavizado
+const RT=(C.rosto&&(C.rosto.trilha||C.rosto))||null;
+function rostoEm(t){const tr=RT;t+=(C.off||0);if(t<=tr[0][0])return tr[0];for(let i=1;i<tr.length;i++){const a=tr[i-1],b=tr[i];if(t<=b[0]){const k=(t-a[0])/Math.max(1e-6,b[0]-a[0]);return a.map((v,j)=>v+(b[j]-v)*k);}}return tr[tr.length-1];}
+const ZR={};function zoomR(jw,jh,vw,vh){const k=jw+'x'+jh;if(ZR[k])return ZR[k];const base=Math.max(jw/vw,jh/vh);
+  const zs=RT.map(a=>Math.min(1.6,Math.max(1,.30/Math.max(.05,a[3]*vh*base/jh)))).sort((a,b)=>a-b);return ZR[k]=zs[zs.length>>1];}
+function enquadra(t,jw,jh,f){const vw=V.videoWidth,vh=V.videoHeight,[,cx,cy,fh]=rostoEm(t);
+  const z=lerp(zoomR(1000,806,vw,vh),zoomR(1080,1920,vw,vh),f),s=Math.max(jw/vw,jh/vh)*z,W=vw*s,H=vh*s,fhw=fh*H/jh;
+  const ay=Math.max(lerp(.36,.30,f),.85*fhw+.06),x=cl(jw/2-cx*W,jw-W,0),y=cl(jh*ay-cy*H,jh-H,0);
+  Object.assign(V.style,{objectFit:'fill',inset:'auto',left:x.toFixed(1)+'px',top:y.toFixed(1)+'px',width:W.toFixed(1)+'px',height:H.toFixed(1)+'px'});}
+const espera1=v=>(v.seeking||v.readyState<2)?new Promise(r=>{const h=()=>{v.removeEventListener('seeked',h);v.removeEventListener('loadeddata',h);r();};v.addEventListener('seeked',h);v.addEventListener('loadeddata',h);setTimeout(r,4000);}):Promise.resolve();
+window.esperar=()=>Promise.all([V,...[...document.querySelectorAll('[data-mv]')].filter(v=>v.closest('.cena').style.visibility!=='hidden')].map(espera1)).then(()=>new Promise(r=>requestAnimationFrame(()=>requestAnimationFrame(r))));
+const QS=new URLSearchParams(location.search),T0=+(QS.get('de')||0);window.DURATION=(+QS.get('ate')||C.dur)-T0;window.seek=t=>quadro(t+T0); // ?de=12&ate=20 renderiza só esse trecho (render em partes)
+document.fonts.ready.then(()=>window.seek(0));
+if(!location.search.includes('render')&&!location.search.includes('editor')){const t0=performance.now();const loop=()=>{quadro(((performance.now()-t0)/1000)%C.dur);requestAnimationFrame(loop);};requestAnimationFrame(loop);}
+// ---- ponte com o Editor do Estúdio (mesma origem: http://localhost do servir.py)
+window.editor={t:0,aplicar(nc){montar(nc);quadro(this.t);},seek(t){this.t=t;quadro(t);},
+  tocar(t,cb){TOCANDO=true;V.muted=false;V.currentTime=t+(C.off||0);const fim=()=>{this.pausar();cb&&cb(this.t,true);};
+    const loop=()=>{if(!TOCANDO)return;const tt=V.currentTime-(C.off||0);this.t=tt;quadro(tt);cb&&cb(tt);if(tt>=C.dur-.04||V.ended)return fim();requestAnimationFrame(loop);};
+    requestAnimationFrame(loop);return V.play();},
+  pausar(){TOCANDO=false;V.pause();V.muted=true;}};
+</script></body></html>

@@ -1,0 +1,52 @@
+<!doctype html><html><head><meta charset="utf-8"><title>M01 · Celular 3D</title>
+<link rel="stylesheet" href="../motor/motor3d.css">
+<style>
+.tl{position:absolute;inset:0;padding:120px 30px 0;background:var(--scr)}
+.tl h2{margin:0 6px 6px;font-size:46px;font-weight:800;letter-spacing:-.04em}
+.tl .s{margin:0 6px 26px;font-size:24px;font-weight:600;color:var(--sub)}
+.it{display:flex;align-items:center;gap:20px;padding:22px;border-radius:30px;background:var(--card);border:1px solid var(--cardline);margin-bottom:16px;box-shadow:0 10px 30px rgba(0,0,0,.08)}
+.it .ic{width:76px;height:76px;border-radius:22px;background:var(--chip);flex:none;background-size:62px;background-position:center;background-repeat:no-repeat}
+.it b{display:block;font-size:28px;letter-spacing:-.02em}.it i{font-style:normal;font-size:22px;color:var(--sub);font-weight:600}
+.tim{position:absolute;inset:0;background-size:cover;background-position:center}
+.tb{position:absolute;left:30px;right:30px;bottom:60px;height:100px;font-size:32px}
+.ok{width:150px;height:150px;border-radius:50%;margin:240px auto 40px;background:var(--ac);box-shadow:0 30px 80px var(--acglow);position:relative}
+.ok:after{content:'';position:absolute;left:52px;top:36px;width:40px;height:66px;border-right:14px solid var(--onac);border-bottom:14px solid var(--onac);transform:rotate(40deg)}
+</style></head><body>
+<div id="stage"><div id="cena">
+  <div class="kt" id="tit" style="top:235px;font-size:84px;font-weight:800;letter-spacing:-.045em;line-height:1.02"></div>
+  <div id="world"><div class="obj" id="o"></div></div>
+</div></div>
+<script src="../motor/temas3d.js"></script>
+<script src="../motor/motor3d.js"></script>
+<script>
+// Conteúdo trocável (o editor preenche window.CONTEUDO antes do motor)
+const PADRAO={tema:'claro-laranja',dur:6.5,
+  titulo:'Seu cliente agenda',destaque:'em 3 toques',
+  tela1:{titulo:'Hoje',sub:'Quinta, 14 de março',itens:[['calender','Corte + barba','10:30 · Rafael'],['clock','Degradê','11:15 · Lucas'],['star','Pigmentação','14:00 · André']]},
+  tela2:{img:'../assets/img/galeria.jpg'},
+  tela3:{titulo:'Horário confirmado',sub:'Te esperamos às 14:00'},
+  toques:[2.6,4.2]};
+function tela(d,id){if(d.img)return `<div class="view tim" id="${id}" style="background-image:url(${d.img})"></div>`;
+  if(d.itens)return `<div class="view tl" id="${id}"><h2>${d.titulo}</h2><div class="s">${d.sub||''}</div>${d.itens.map(([ic,a,b])=>`<div class="it"><div class="ic" style="background-image:url(../../assets/icons/dynamic-color/${ic}.png)"></div><div><b>${a}</b><i>${b}</i></div></div>`).join('')}<div class="btn tb">Agendar</div></div>`;
+  return `<div class="view tl" id="${id}" style="text-align:center"><div class="ok"></div><h2>${d.titulo}</h2><div class="s">${d.sub||''}</div></div>`;}
+Studio.iniciar(PADRAO,C=>{
+  $('o').innerHTML=celular('ph',tela(C.tela1,'v1')+tela(C.tela2,'v2')+tela(C.tela3,'v3')+'<div class="tap" id="tp"></div><div class="ring" id="rg"></div>','9:41');
+},(t,C)=>{
+  const[t1,t2]=C.toques,D=C.dur;
+  // câmera: entra girando, mergulha no topo da tela, orbita, recua
+  const P=K([[0,[0,1500,-500,40,-10,-14,.82]],[.75,[0,120,0,14,-16,-4,.86]],[t1-.35,[0,330,380,8,-8,-1,1.0]],[t1+.5,[0,160,120,6,12,2,.92]],
+    [t2-.2,[0,120,200,4,-10,0,.95]],[t2+.6,[0,90,40,8,14,2,.88]],[D,[0,60,-120,10,-8,0,.84]]]);
+  $('o').style.transform=TR(P(t));
+  words($('tit'),[[C.titulo,.25],[`<span class="se ac" style="font-weight:400;font-size:100px">${C.destaque}</span>`,.55]],t,D-.35,18);
+  // telas: push estilo iOS e abertura circular
+  const pu=e5(cl((t-t1-.05)/.5)),ci=e5(cl((t-t2-.05)/.55));
+  $('v1').style.transform=`translateX(${(-30*pu).toFixed(1)}%)`;$('v1').style.filter=`brightness(${(1-.35*pu).toFixed(3)})`;
+  $('v2').style.transform=`translateX(${(100*(1-pu)).toFixed(2)}%) scale(${(1.15-.15*pu).toFixed(4)})`;
+  $('v3').style.clipPath=`circle(${(ci*130).toFixed(1)}% at 50% 86%)`;
+  // toques
+  const tp=$('tp'),rg=$('rg'),tq=t<t2-.1?t1:t2,pos=t<t2-.1?[246,960]:[246,700];
+  for(const e of[tp,rg]){e.style.left=pos[0]+'px';e.style.top=pos[1]+'px';}tapFx(tp,rg,t,tq);
+  specSweep($('phS'),t);
+  fundo(t,{dof:cl((t-.9)/.4)*(1-cl((t-(t1+.4))/.4))*.9+cl((t-(t2+.2))/.3)*.4});
+},6.5);
+</script></body></html>

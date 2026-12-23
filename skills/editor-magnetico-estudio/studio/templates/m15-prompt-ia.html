@@ -1,0 +1,95 @@
+<!doctype html><html><head><meta charset="utf-8"><title>M15 · Prompt de IA que vira resultado</title>
+<link rel="stylesheet" href="../motor/motor3d.css">
+<style>
+#bd,#bdG{position:absolute;border-radius:50px}
+#bdG{filter:blur(26px)}
+#bx{position:absolute;overflow:hidden;background:var(--card);box-shadow:var(--cardsh),inset 0 2px 0 rgba(255,255,255,.25)}
+#pr{position:absolute;left:0;top:0;width:860px;height:340px}
+.mk{position:absolute;left:44px;top:38px;display:flex;align-items:center;gap:14px;font-size:28px;font-weight:800;letter-spacing:-.01em;color:var(--sub)}
+.mk i{width:18px;height:18px;border-radius:50%;background:var(--ac);box-shadow:0 0 0 6px color-mix(in srgb,var(--ac) 22%,transparent),0 0 22px var(--acglow)}
+.tx{position:absolute;left:44px;top:96px;width:772px;font-size:44px;font-weight:700;letter-spacing:-.03em;line-height:1.22;color:var(--ink)}
+.ph{position:absolute;left:44px;top:96px;font-size:44px;font-weight:600;letter-spacing:-.03em;color:var(--sub);opacity:.5}
+.chs{position:absolute;left:44px;bottom:36px;display:flex;gap:12px}
+.chs span{padding:12px 22px;border-radius:999px;background:var(--chip);font-size:24px;font-weight:700;color:var(--sub)}
+.snd{position:absolute;right:36px;bottom:28px;width:92px;height:92px;border-radius:50%;background:var(--ac);box-shadow:0 14px 40px var(--acglow);display:flex;align-items:center;justify-content:center}
+.snd b{position:relative;width:34px;height:40px}
+.snd b:before{content:'';position:absolute;left:14px;top:8px;width:6px;height:32px;border-radius:3px;background:var(--onac)}
+.snd b:after{content:'';position:absolute;left:4px;top:2px;width:20px;height:20px;border-left:6px solid var(--onac);border-top:6px solid var(--onac);border-radius:3px;transform:rotate(45deg);transform-origin:50% 50%}
+#rs{position:absolute;left:0;top:0;width:720px;height:1020px}
+.im{position:absolute;left:22px;top:22px;width:676px;height:700px;border-radius:38px;background-size:cover;background-position:center 30%}
+.im:after{content:'';position:absolute;inset:0;border-radius:38px;background:linear-gradient(180deg,transparent 60%,rgba(0,0,0,.35))}
+.bdg{position:absolute;left:46px;top:46px;z-index:2;display:flex;align-items:center;gap:12px;padding:12px 22px;border-radius:999px;background:rgba(10,8,6,.55);backdrop-filter:blur(14px);color:#fff;font-size:24px;font-weight:800}
+.bdg i{width:14px;height:14px;border-radius:50%;background:var(--ac)}
+.rt{position:absolute;left:50px;right:50px;top:760px;font-size:52px;font-weight:800;letter-spacing:-.04em;line-height:1.06;text-wrap:balance}
+.rsub{position:absolute;left:50px;top:910px;display:flex;align-items:center;gap:12px;font-size:28px;font-weight:700;color:var(--sub)}
+.rsub i{width:16px;height:16px;border-radius:50%;background:var(--ac)}
+.fl1{position:absolute;left:-700px;top:-14px;width:1400px;height:28px;border-radius:50%;background:radial-gradient(closest-side,#fff,var(--ac2) 40%,transparent);filter:blur(4px);mix-blend-mode:screen}
+.fl2{position:absolute;left:-260px;top:-260px;width:520px;height:520px;border-radius:50%;background:radial-gradient(closest-side,rgba(255,255,255,.95),var(--acglow) 35%,transparent 70%);mix-blend-mode:screen}
+</style></head><body>
+<div id="stage"><div id="cena">
+  <div id="world"><div class="obj" id="o">
+    <div id="bdG"></div><div id="bd"></div>
+    <div id="bx">
+      <div id="pr"><div class="mk"><i></i><span id="mk"></span></div><div class="ph" id="ph">Descreva o que você quer criar…</div><div class="tx" id="tx"></div>
+        <div class="chs" id="chs"></div><div class="snd" id="snd"><b></b></div><div class="tap" id="tp"></div><div class="ring" id="rg"></div></div>
+      <div id="rs"><div class="im" id="im"><div class="bdg"><i></i><span id="bdg"></span></div></div><div class="rt" id="rt"></div><div class="rsub" id="rsub"><i></i><span id="rsubT"></span></div></div>
+    </div>
+    <div id="fl" style="position:absolute;left:0;top:0"><div class="fl2" id="fl2"></div><div class="fl1" id="fl1"></div></div>
+  </div></div>
+</div></div>
+<script src="../motor/temas3d.js"></script>
+<script src="../motor/motor3d.js"></script>
+<script>
+// Conteúdo trocável (o editor preenche window.CONTEUDO antes do motor)
+const PADRAO={tema:'claro-laranja',dur:6.5,
+  marca:'Editor Magnético Studio',
+  frase:'Crie um post do degradê navalhado por R$ 45 só nesta sexta',
+  chips:['Post','Foto','Legenda'],
+  resultado_titulo:'Degradê navalhado: R$ 45 só nesta sexta',
+  resultado_sub:'Pronto em 4 segundos',selo:'Gerado com IA',
+  img:'../assets/img/fade.jpg'};
+const W0=860,H0=340,W1=720,H1=1020;
+Studio.iniciar(PADRAO,C=>{
+  $('mk').textContent=C.marca;$('chs').innerHTML=(C.chips||[]).map(c=>`<span>${c}</span>`).join('');
+  $('im').style.backgroundImage=`url(${C.img})`;$('bdg').textContent=C.selo||'';if(!C.selo)$('im').firstChild.style.display='none';
+  $('rt').textContent=C.resultado_titulo;$('rsubT').textContent=C.resultado_sub||'';
+  const tp=$('tp'),rg=$('rg');for(const e of[tp,rg]){e.style.left=(W0-36-46)+'px';e.style.top=(H0-28-46)+'px';}
+},(t,C)=>{
+  const D=C.dur,tT0=.35,tT1=2.25,tTap=2.75,tM=3.0,tM1=3.65;
+  // câmera: macro acompanhando a digitação (DOF) → recua no toque → morph e órbita curta
+  const kt=cl((t-tT0)/(tT1-tT0));
+  const P=K([[0,[-40,90,240,12,-8,2,.9]],[tT1,[-50,60,220,6,-4,0,.92],e3],[tTap-.15,[-40,30,240,6,-6,0,.92]],
+    [tM+.1,[-20,20,180,4,-6,0,.94]],[tM1+.2,[0,0,40,6,12,1,.98]],[4.9,[0,0,0,8,-6,-1,.96]],[D,[0,-10,-30,6,2,0,.94]]]);
+  const p=P(t).slice();
+  // dividido: campo maior enquanto digita; o cartão do resultado sobe e encolhe para caber acima da divisão
+  if(C.formato==='metade'){const km0=cl((t-tM)/.5);p[6]*=lerp(1.3,.88,e3(km0));p[1]+=lerp(-380,-170,e3(km0));}
+  const pk=t>tTap?Math.sin(cl((t-tTap)/.28)*Math.PI)*.025:0;p[6]*=1+pk;
+  $('o').style.transform=TR(p);
+  // MORPH campo → cartão (mola firme)
+  const km=cl(sp(t-tM,18,.78),0,1.04),w=lerp(W0,W1,km),h=lerp(H0,H1,km),r=lerp(50,58,km);
+  const bx=$('bx');bx.style.left=(-w/2).toFixed(1)+'px';bx.style.top=(-h/2).toFixed(1)+'px';bx.style.width=w.toFixed(1)+'px';bx.style.height=h.toFixed(1)+'px';bx.style.borderRadius=r+'px';
+  const ent=sp(t-.02,22,.7);bx.style.opacity=cl(ent*2);
+  // borda de luz correndo
+  const ang=(t*140)%360,bw=4;
+  for(const id of['bd','bdG']){const e=$(id);e.style.left=(-w/2-bw).toFixed(1)+'px';e.style.top=(-h/2-bw).toFixed(1)+'px';e.style.width=(w+2*bw).toFixed(1)+'px';e.style.height=(h+2*bw).toFixed(1)+'px';e.style.borderRadius=(r+bw)+'px';
+    e.style.background=`conic-gradient(from ${ang.toFixed(1)}deg,transparent 0deg,var(--ac2) 40deg,var(--ac) 80deg,transparent 140deg,transparent 200deg,var(--ac) 260deg,transparent 320deg)`;}
+  $('bdG').style.opacity=(.9-.5*cl((t-tM1)/.5)).toFixed(3);$('bd').style.opacity=(1-.6*cl((t-tM1)/.5)).toFixed(3);
+  // prompt: digitação, cursor, toque
+  const s=typedC(C.frase,t,tT0,tT1),digitando=t>tT0&&t<tT1;
+  $('tx').innerHTML=s+(t<tTap+.1?caret(t,digitando):'');show($('ph'),t<tT0?1:0);
+  const sb=t>tTap-.05&&t<tTap+.14?.9:1,kb=sp(t-(tTap+.14),26,.5);$('snd').style.transform=`scale(${(t<tTap+.14?sb:.9+.1*kb).toFixed(3)})`;
+  tapFx($('tp'),$('rg'),t,tTap);
+  const po=1-cl((t-tM)/.16);$('pr').style.opacity=po;$('pr').style.filter=po<1?`blur(${((1-po)*12).toFixed(1)}px)`:'none';$('pr').style.visibility=po<.01?'hidden':'visible';
+  // resultado
+  const ri=cl((t-tM-.12)/.2);$('rs').style.opacity=ri;$('rs').style.visibility=ri<.01?'hidden':'visible';
+  $('im').style.transform=`scale(${(1.14-.14*eo(cl((t-tM)/.9))).toFixed(4)})`;
+  rise($('rt'),t,tM+.38,36);rise($('rsub'),t,tM+.62,24);
+  // flare quando o cartão chega
+  const tf=tM+.45,kf=cl((t-tf)/.55),fo=t<tf?0:Math.sin(Math.min(1,kf)*Math.PI);
+  $('fl').style.transform=`translate3d(${(-260+520*e3(kf)).toFixed(1)}px,${(-150).toFixed(0)}px,60px)`;
+  $('fl1').style.opacity=(fo*.95).toFixed(3);$('fl2').style.opacity=(fo*.8).toFixed(3);$('fl2').style.transform=`scale(${(.6+.6*kf).toFixed(3)})`;
+  $('fl').style.visibility=fo<.01?'hidden':'visible';
+  flash(t,tf+.05,.14,.22);
+  fundo(t,{dof:(1-cl((t-(tT1+.1))/.4))*.95});
+},6.5);
+</script></body></html>

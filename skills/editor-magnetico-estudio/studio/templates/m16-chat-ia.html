@@ -1,0 +1,81 @@
+<!doctype html><html><head><meta charset="utf-8"><title>M16 · Chat com IA</title>
+<link rel="stylesheet" href="../motor/motor3d.css">
+<style>
+.ch{position:absolute;inset:0;background:var(--scr)}
+.hd{position:absolute;left:0;right:0;top:0;height:200px;padding:96px 28px 0;display:flex;align-items:center;gap:18px;border-bottom:1.5px solid var(--cardline);background:color-mix(in srgb,var(--scr) 92%,var(--chip))}
+.av{width:72px;height:72px;border-radius:50%;flex:none;background:radial-gradient(circle at 35% 30%,var(--ac2),var(--ac) 70%);box-shadow:0 8px 24px var(--acglow);position:relative}
+.av:before,.av:after{content:'';position:absolute;left:50%;top:50%;background:var(--onac);border-radius:2px}
+.av:before{width:32px;height:32px;margin:-14px 0 0 -18px;clip-path:polygon(50% 0,62% 38%,100% 50%,62% 62%,50% 100%,38% 62%,0 50%,38% 38%)}
+.av:after{width:14px;height:14px;margin:-24px 0 0 8px;clip-path:polygon(50% 0,62% 38%,100% 50%,62% 62%,50% 100%,38% 62%,0 50%,38% 38%)}
+.hd b{display:block;font-size:30px;font-weight:800;letter-spacing:-.02em;color:var(--scrInk)}
+.hd i{display:flex;align-items:center;gap:8px;font-style:normal;font-size:21px;font-weight:700;color:var(--sub)}
+.hd i:before{content:'';width:12px;height:12px;border-radius:50%;background:var(--ac)}
+.ms{position:absolute;left:22px;right:22px;top:228px;display:flex;flex-direction:column;gap:18px}
+.bb{max-width:380px;padding:20px 24px;font-size:29px;font-weight:600;line-height:1.3;letter-spacing:-.015em;border-radius:30px}
+.me{align-self:flex-end;background:var(--ac);color:var(--onac);border-bottom-right-radius:10px;box-shadow:0 10px 28px var(--acglow);transform-origin:100% 100%}
+.ia{align-self:flex-start;background:var(--card);color:var(--scrInk);border:1.5px solid var(--cardline);border-bottom-left-radius:10px;box-shadow:0 10px 30px rgba(0,0,0,.08);transform-origin:0 100%}
+.ty{display:flex;gap:10px;padding:26px 28px}
+.ty span{width:14px;height:14px;border-radius:50%;background:var(--sub)}
+.ax{align-self:flex-start;width:370px;border-radius:30px;background:var(--card);border:1.5px solid var(--cardline);box-shadow:0 18px 44px rgba(0,0,0,.14);overflow:hidden;transform-origin:0 0}
+.ax .im{height:180px;background-size:cover;background-position:center 30%}
+.ax .bo{padding:18px 22px 20px}
+.ax b{display:block;font-size:28px;font-weight:800;letter-spacing:-.02em;color:var(--scrInk)}
+.ax i{display:block;font-style:normal;font-size:22px;font-weight:700;color:var(--sub);margin:4px 0 14px}
+.ax .bt{height:64px;border-radius:20px;font-size:25px;position:relative}
+.ip{position:absolute;left:22px;right:22px;bottom:34px;height:84px;border-radius:42px;background:var(--chip);display:flex;align-items:center;padding:0 12px 0 30px;font-size:25px;font-weight:600;color:var(--sub)}
+.ip .s{margin-left:auto;width:60px;height:60px;border-radius:50%;background:var(--ac)}
+#btT{display:flex;align-items:center;gap:14px;white-space:nowrap}
+.ck{display:block;width:13px;height:24px;border-right:5px solid var(--onac);border-bottom:5px solid var(--onac);transform:rotate(40deg);margin-top:-6px}
+</style></head><body>
+<div id="stage"><div id="cena">
+  <div id="world"><div class="obj" id="o"></div></div>
+</div></div>
+<script src="../motor/temas3d.js"></script>
+<script src="../motor/motor3d.js"></script>
+<script>
+// Conteúdo trocável (o editor preenche window.CONTEUDO antes do motor)
+const PADRAO={tema:'claro-laranja',dur:6.5,
+  nome:'Atendente IA',status:'responde na hora',
+  pergunta:'Oi! Tem horário pra degradê amanhã de manhã?',
+  resposta:'Tenho sim! 10h30 com o Rafael. Separei pra você:',
+  anexo:{img:'../assets/img/fade.jpg',titulo:'Degradê + barba',sub:'Amanhã · 10:30 · R$ 55',botao:'Confirmar',ok:'Confirmado'},
+  toque:5.0};
+Studio.iniciar(PADRAO,C=>{
+  const A=C.anexo||{};
+  const tela=`<div class="view ch"><div class="hd"><div class="av"></div><div><b>${C.nome}</b><i>${C.status}</i></div></div>
+    <div class="ms"><div class="bb me" id="q">${C.pergunta}</div>
+      <div class="bb ia ty" id="ty"><span></span><span></span><span></span></div>
+      <div class="bb ia" id="r"></div>
+      ${C.anexo?`<div class="ax" id="ax"><div class="im" style="background-image:url(${A.img})"></div><div class="bo"><b>${A.titulo}</b><i>${A.sub||''}</i><div class="btn bt" id="bt"><span id="btT">${A.botao||''}</span></div></div></div>`:''}</div>
+    <div class="ip">Mensagem…<div class="s"></div></div>
+    <div class="tap" id="tp"></div><div class="ring" id="rg"></div></div>`;
+  $('o').innerHTML=celular('ph',tela,'9:41');
+},(t,C)=>{
+  const D=C.dur,tq=.55,ty0=1.25,tr0=2.15,tr1=3.35,tx=3.65,tk=C.toque;
+  // câmera: celular entra girando, aproxima da conversa, foca no anexo e recua levemente
+  const P=K([[0,[0,760,-220,32,-14,-10,.86]],[.7,[0,40,0,10,-14,-3,.9]],[tr0,[0,70,200,6,-8,-1,1.1]],
+    [tx+.2,[0,0,290,5,9,1,1.2]],[tk+.2,[0,-50,320,7,5,0,1.22]],[D,[0,-10,170,8,-6,0,1.04]]]);
+  $('o').style.transform=TR(P(t));
+  // bolha do cliente
+  const q=$('q'),kq=sp(t-tq,22,.62);q.style.transform=`translateY(${((1-kq)*40).toFixed(1)}px) scale(${(.6+.4*kq).toFixed(4)})`;q.style.opacity=cl((t-tq)/.12);
+  // digitando… (3 pontos)
+  const ty=$('ty');const on=t>=ty0&&t<tr0;ty.style.display=on||t<ty0?'flex':'none';
+  const kt=sp(t-ty0,24,.65);ty.style.transform=`scale(${(.5+.5*cl(kt)).toFixed(3)})`;ty.style.opacity=t<ty0?0:cl((t-ty0)/.1);
+  [...ty.children].forEach((s,i)=>{const ph=(t*3.2-i*.22)%1;const b=ph>0&&ph<.5?Math.sin(ph*2*Math.PI):0;s.style.transform=`translateY(${(-10*b).toFixed(1)}px)`;s.style.opacity=(.45+.55*b).toFixed(2);});
+  // resposta da IA digitando
+  const r=$('r');r.style.display=t>=tr0?'block':'none';
+  r.innerHTML=typedC(C.resposta,t,tr0,tr1)+(t<tr1+.2?caret(t,t<tr1):'');
+  const kr=sp(t-tr0,24,.65);r.style.transform=`scale(${(.7+.3*cl(kr)).toFixed(3)})`;
+  // anexo
+  const ax=$('ax');if(ax){const ka=sp(t-tx,20,.6);ax.style.transform=`translateY(${((1-ka)*50).toFixed(1)}px) scale(${(.75+.25*ka).toFixed(4)})`;ax.style.opacity=cl((t-tx)/.12);ax.style.visibility=t<tx?'hidden':'visible';
+    const bt=$('bt'),ok=t>tk+.12,kb=sp(t-(tk+.12),26,.5);bt.style.transform=`scale(${(t>tk&&t<tk+.12?.94:ok?.94+.06*kb:1).toFixed(3)})`;
+    $('btT').innerHTML=ok?`<i class="ck"></i>${C.anexo.ok||C.anexo.botao}`:(C.anexo.botao||'');
+    // posição do toque = centro do botão (em coordenadas da tela)
+    let x=bt.offsetWidth/2,y=bt.offsetHeight/2;for(let e=bt;e&&!e.classList.contains('view');e=e.offsetParent){x+=e.offsetLeft;y+=e.offsetTop;}
+    const tp=$('tp'),rg=$('rg');for(const e of[tp,rg]){e.style.left=x.toFixed(1)+'px';e.style.top=y.toFixed(1)+'px';}
+    tapFx(tp,rg,t,tk);}
+  specSweep($('phS'),t);
+  flash(t,tk+.12,.1,.2);
+  fundo(t,{dof:cl((t-1.6)/.5)*(.85-.6*cl((t-tx)/.4))*(C.formato==='metade'?.5:1)});
+},6.5);
+</script></body></html>

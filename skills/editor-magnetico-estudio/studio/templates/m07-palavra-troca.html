@@ -1,0 +1,88 @@
+<!doctype html><html><head><meta charset="utf-8"><title>M07 · Palavra troca</title>
+<link rel="stylesheet" href="../motor/motor3d.css">
+<style>
+#blk{position:absolute;left:-540px;top:-300px;width:1080px;height:600px;transform-style:preserve-3d}
+#fx{position:absolute;left:0;top:0;width:1080px;text-align:center;white-space:nowrap}
+#fx span{display:inline-block;font-size:150px;font-weight:800;letter-spacing:-.055em;line-height:1;color:var(--ink);transform-origin:50% 60%}
+#slot{position:absolute;left:0;top:150px;width:1080px;height:260px;perspective:900px;
+  -webkit-mask-image:linear-gradient(transparent 0%,#000 26%,#000 74%,transparent 100%);mask-image:linear-gradient(transparent 0%,#000 26%,#000 74%,transparent 100%)}
+.w{position:absolute;left:0;top:0;width:1080px;height:260px;display:flex;align-items:center;justify-content:center;backface-visibility:hidden}
+.w span{display:inline-block;white-space:nowrap;font-size:150px;font-weight:800;letter-spacing:-.055em;line-height:1.2;color:var(--ink)}
+.w.fim span{font-family:S,serif;font-style:italic;font-weight:400;font-size:200px;letter-spacing:-.01em;line-height:1.2;color:var(--ac);padding:0 .12em}
+#und{position:absolute;left:0;top:388px;width:1080px;height:70px;overflow:visible}
+#und path{fill:none;stroke:var(--ac);stroke-width:12;stroke-linecap:round}
+#pips{position:absolute;left:0;top:500px;width:1080px;display:flex;justify-content:center;gap:16px}
+#pips i{display:block;height:14px;width:14px;border-radius:7px;background:var(--sub);opacity:.35}
+#pips i.on{background:var(--ac);opacity:1;box-shadow:0 0 18px var(--acglow)}
+#flare{position:absolute;left:40px;top:260px;width:1000px;height:120px;pointer-events:none;opacity:0;
+  background:radial-gradient(ellipse 9% 40% at 50% 50%,rgba(255,255,255,.95),transparent 70%),linear-gradient(90deg,transparent 4%,var(--ac2) 50%,transparent 96%);
+  -webkit-mask-image:linear-gradient(transparent 46%,#000 49%,#000 51%,transparent 54%),radial-gradient(ellipse 10% 46% at 50% 50%,#000,transparent 70%);mask-image:linear-gradient(transparent 46%,#000 49%,#000 51%,transparent 54%),radial-gradient(ellipse 10% 46% at 50% 50%,#000,transparent 70%);mix-blend-mode:screen}
+#echo{position:absolute;left:-600px;top:40px;width:2280px;height:460px;transform:translateZ(-1100px);transform-style:preserve-3d}
+#echo b{position:absolute;left:0;top:0;width:2280px;text-align:center;white-space:nowrap;font-size:420px;font-weight:800;letter-spacing:-.06em;line-height:1;color:transparent;-webkit-text-stroke:3px var(--ac);opacity:0}
+#halo{position:absolute;left:190px;top:160px;width:700px;height:260px;border-radius:50%;background:var(--acglow);filter:blur(70px);opacity:0}
+</style></head><body>
+<div id="stage"><div id="cena">
+  <div id="world"><div class="obj" id="o"><div id="blk">
+    <div id="echo"></div><div id="halo"></div>
+    <div id="fx"><span id="fxs"></span></div>
+    <div id="slot"></div>
+    <div id="flare"></div>
+    <svg id="und" viewBox="0 0 1080 70"><path id="undp" d=""/></svg>
+    <div id="pips"></div>
+  </div></div></div>
+</div></div>
+<script src="../motor/temas3d.js"></script>
+<script src="../motor/motor3d.js"></script>
+<script>
+// Conteúdo trocável: frase fixa + 3 a 4 palavras que rolam (a última fica em destaque)
+const PADRAO={tema:'claro-laranja',dur:6,
+  fixo:'Mais',
+  palavras:['clientes','vendas','tempo','liberdade']};
+let WS=[],N=0,TS=[];
+Studio.iniciar(PADRAO,C=>{
+  WS=(C.palavras||[]).slice(0,5);N=WS.length;
+  $('fxs').textContent=C.fixo;
+  $('slot').innerHTML=WS.map((w,i)=>`<div class="w${i===N-1?' fim':''}" id="w${i}"><span>${w}</span></div>`).join('');
+  $('echo').innerHTML=WS.map((w,i)=>`<b id="e${i}">${w}</b>`).join('');
+  $('pips').innerHTML=WS.map((w,i)=>`<i id="p${i}"></i>`).join('');
+  // tempos de troca: a 1ª entra em .35 s; as outras a cada ~0,95 s; a última chega por volta de 3,4 s
+  TS=[.35];const passo=Math.min(1.0,2.0/Math.max(1,N-1));for(let k=1;k<N;k++)TS.push(1.2+(k-1)*passo);
+},(t,C)=>{
+  const D=C.dur;
+  const pos=x=>{let p=-1;for(const s of TS)p+=sp(x-s,24,.6);return p;};
+  const p=pos(t),vel=(p-pos(t-1/60))*60,tl=TS[N-1],out=cl((t-(D-.38))/.3);
+  // câmera: entra inclinada, empurra a cada troca, punch na última, recua no fim
+  const P=K([[0,[0,90,-480,24,-20,-5,.9]],[.75,[0,0,0,9,-11,-1.5,1]],[tl-.25,[0,0,110,7,9,1,1]],[tl+.12,[0,-6,230,2,1,0,1]],[tl+1.4,[0,-4,190,-3,-9,-1,1]],[D,[0,-20,60,6,12,1.5,.97]]]);
+  const v=P(t);v[1]+=Math.sin(t*2.1)*4;$('o').style.transform=TR(v);
+  // frase fixa
+  rise($('fxs'),t,.12,60,null,14);
+  const fit=(el,max)=>{const w=el.offsetWidth;return w>max?max/w:1;};
+  $('fxs').style.transform+=` scale(${fit($('fxs'),780).toFixed(3)})`;
+  // palavras num tambor 3D dentro da máscara
+  const bl=Math.min(9,Math.abs(vel)*2.4);
+  for(let i=0;i<N;i++){const el=$('w'+i),d=i-p,s=el.firstChild,R=300;
+    const o=cl(1.25-Math.abs(d)*1.15);show(el,o*(1-out));
+    const sc=fit(s,i===N-1?720:780)*(i===N-1?1+.07*Math.exp(-6*Math.max(0,t-tl-.05))*Math.sin(Math.max(0,t-tl-.05)*18)*(t>tl?1:0):1);
+    el.style.transform=`translateZ(${-R}px) rotateX(${(-d*40).toFixed(2)}deg) translateZ(${R}px) scale(${sc.toFixed(4)})`;
+    el.style.filter=bl>.2?`blur(${bl.toFixed(2)}px)`:'none';}
+  // a última palavra: glow, flare e sublinhado
+  const g=cl((t-tl)/.3);const fim=$('w'+(N-1)).firstChild;
+  fim.style.textShadow=`0 0 ${(20+40*g).toFixed(0)}px var(--acglow)`;
+  $('halo').style.opacity=(g*(.55+.12*Math.sin(t*5))*(1-out)).toFixed(3);
+  const fl=t>tl?Math.exp(-(t-tl-.08)*4)*cl((t-tl)/.08):0;$('flare').style.opacity=(fl*(1-out)).toFixed(3);
+  $('flare').style.transform=`scaleX(${(.5+.8*eo((t-tl)/.6)).toFixed(3)})`;
+  const fw=Math.min(960,fim.offsetWidth*fit(fim,720))*.86,x0=540-fw/2;
+  $('undp').setAttribute('d',`M${x0.toFixed(0)} 40 C ${(x0+fw*.3).toFixed(0)} 18, ${(x0+fw*.7).toFixed(0)} 14, ${(x0+fw).toFixed(0)} 30`);
+  const L=fw*1.05,u=e5(cl((t-tl-.15)/.45));$('undp').style.strokeDasharray=L;$('undp').style.strokeDashoffset=(L*(1-u)).toFixed(1);
+  show($('und'),(u>0?1:0)*(1-out));
+  // eco gigante em profundidade (contorno, atrás do bloco)
+  for(let i=0;i<N;i++){const d=i-p,e=$('e'+i);e.style.opacity=(cl(1-Math.abs(d)*1.6)*(.16)*(1-out)).toFixed(3);e.style.transform=`translateY(${(d*300).toFixed(1)}px)`;}
+  // marcadores
+  const ia=Math.round(cl(p,0,N-1));for(let i=0;i<N;i++){const e=$('p'+i);e.className=i===ia&&t>.4?'on':'';e.style.width=(i===ia&&t>.4?44:14)+'px';}
+  show($('pips'),cl((t-.5)/.2)*(1-out));
+  $('fxs').style.opacity=(+$('fxs').style.opacity*(1-out)).toFixed(3);
+  $('blk').style.filter=out>0?`blur(${(out*12).toFixed(1)}px)`:'none';
+  flash(t,tl+.04,.08,.2);
+  fundo(t,{dof:cl((t-tl)/.3)*.5*(1-out)});
+},6);
+</script></body></html>

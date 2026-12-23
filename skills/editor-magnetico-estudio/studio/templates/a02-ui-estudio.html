@@ -1,0 +1,133 @@
+<!doctype html><html><head><meta charset="utf-8"><title>A02 · UI do Estúdio em motion (Cortes → leque de cortes → editor → banco → render)</title>
+<link rel="stylesheet" href="../motor/motor3d.css">
+<style>
+@font-face{font-family:Inter;src:url(../../assets/fonts/Inter.ttf);font-weight:100 900}
+#stage,#stage *{font-family:Inter,Arial,Helvetica,sans-serif;box-sizing:border-box}
+.glass{position:absolute;border-radius:40px;background:rgba(19,23,21,.72);backdrop-filter:blur(22px);-webkit-backdrop-filter:blur(22px);border:2px solid rgba(231,233,236,.12);box-shadow:0 50px 120px rgba(0,0,0,.55)}
+.chip{display:inline-block;padding:10px 20px;border-radius:999px;background:rgba(206,250,32,.14);color:#CEFA20;font-size:24px;font-weight:800;letter-spacing:.14em}
+.h1{font-size:54px;font-weight:900;letter-spacing:-.04em;color:#E7E9EC;line-height:1}
+.muted{color:#A4AAB2}
+/* A · cortes */
+#A{left:90px;top:470px;width:860px;padding:44px}
+#url{margin-top:30px;height:96px;border-radius:24px;border:3px solid #2A2F2C;background:#090B0A;display:flex;align-items:center;gap:18px;padding:0 26px;font-size:32px;font-weight:600;color:#E7E9EC;white-space:nowrap;overflow:hidden}
+#url i{flex:none;width:46px;height:32px;border-radius:9px;background:#FF3B30;position:relative}
+#url i:after{content:'';position:absolute;left:18px;top:8px;border-left:14px solid #fff;border-top:8px solid transparent;border-bottom:8px solid transparent}
+.car{display:inline-block;width:3px;height:38px;background:#CEFA20;margin-left:3px;vertical-align:middle}
+#btnA{margin-top:26px;height:96px;border-radius:999px;background:#CEFA20;color:#090B0A;display:flex;align-items:center;justify-content:center;font-size:32px;font-weight:900}
+#wave{margin-top:34px;position:relative;height:120px;border-radius:20px;background:#090B0A;overflow:hidden}
+#wave b{position:absolute;bottom:20px;width:6px;border-radius:3px;background:#3A403C}
+#wave em{position:absolute;top:10px;bottom:10px;border-radius:12px;background:rgba(206,250,32,.28);border:3px solid #CEFA20;transform-origin:0 50%}
+#waveT{margin-top:14px;display:flex;justify-content:space-between;font-size:24px;font-weight:700}
+/* B · leque de cortes */
+.ct{position:absolute;left:390px;top:560px;width:300px;height:533px;border-radius:30px;overflow:hidden;border:4px solid #1A1E1C;box-shadow:0 40px 90px rgba(0,0,0,.6);background:#000;transform-origin:50% 120%}
+.ct img{width:100%;height:100%;object-fit:cover;display:block}
+.ct span{position:absolute;left:14px;top:14px;padding:6px 12px;border-radius:999px;background:rgba(9,11,10,.8);color:#CEFA20;font-size:18px;font-weight:800;letter-spacing:.08em}
+.ct u{position:absolute;right:14px;bottom:14px;padding:5px 10px;border-radius:8px;background:rgba(9,11,10,.8);color:#E7E9EC;font-size:18px;font-weight:700;text-decoration:none}
+#Bt{position:absolute;left:0;width:1080px;top:300px;text-align:center}
+/* C/D/E · editor */
+#E{position:absolute;inset:0}
+#pvw{position:absolute;left:390px;top:250px;width:300px;height:533px;border-radius:30px;overflow:hidden;border:6px solid #1A1E1C;box-shadow:0 0 0 2px rgba(231,233,236,.12),0 30px 80px rgba(206,250,32,.22)}
+#pvw img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+#tl{left:60px;top:830px;width:880px;padding:30px 30px 34px}
+#ruler{position:relative;height:30px;margin-left:150px;font-size:20px;font-weight:700;color:#7E848C}
+#ruler span{position:absolute;top:0}
+.tr{display:flex;align-items:center;gap:14px;margin-top:14px}
+.tr b{flex:0 0 136px;font-size:22px;font-weight:800;color:#E7E9EC}
+.lane{position:relative;flex:1;height:70px;border-radius:16px;background:#0E1110;border:1px solid rgba(231,233,236,.08);overflow:hidden}
+.bk{position:absolute;top:8px;bottom:8px;border-radius:12px;display:flex;align-items:center;gap:8px;padding:0 8px;font-size:18px;font-weight:800;white-space:nowrap;overflow:hidden}
+.bk img{flex:none;width:36px;height:48px;border-radius:7px;object-fit:cover}
+.bv{background:#2A2F2C;color:#A4AAB2}
+.bm{background:rgba(206,250,32,.16);border:2px solid rgba(206,250,32,.7);color:#E7E9EC}
+.bl{background:rgba(231,233,236,.1);border:2px solid rgba(231,233,236,.45);color:#E7E9EC}
+.dz{position:absolute;top:18px;width:30px;height:30px;margin-left:-15px;background:#CEFA20;transform:rotate(45deg) scale(.7);border-radius:5px}
+#play{position:absolute;top:0;bottom:0;width:4px;background:#E7E9EC;box-shadow:0 0 16px rgba(231,233,236,.8)}
+#sheet{left:60px;top:1010px;width:880px;padding:30px}
+#sheet .tabs{display:flex;gap:12px;margin-top:18px}
+#sheet .tabs span{padding:12px 22px;border-radius:999px;font-size:22px;font-weight:800;border:2px solid rgba(231,233,236,.2);color:#E7E9EC}
+#sheet .tabs span.on{background:#CEFA20;border-color:#CEFA20;color:#090B0A}
+#grid{margin-top:22px;display:grid;grid-template-columns:repeat(4,1fr);gap:16px}
+#grid div{aspect-ratio:9/16;border-radius:16px;overflow:hidden;border:3px solid transparent;position:relative}
+#grid img{width:100%;height:100%;object-fit:cover;display:block}
+#btnR{position:absolute;left:160px;top:1360px;width:680px;height:110px;border-radius:999px;background:#CEFA20;color:#090B0A;display:flex;align-items:center;justify-content:center;font-size:36px;font-weight:900;overflow:hidden;box-shadow:0 20px 60px rgba(206,250,32,.4)}
+#btnR em{position:absolute;left:0;top:0;bottom:0;background:#090B0A;opacity:.18}
+#btnR span{position:relative}
+#cur{position:absolute;left:0;top:0;width:64px;height:64px;z-index:80;filter:drop-shadow(0 6px 14px rgba(0,0,0,.6))}
+#rip{position:absolute;width:120px;height:120px;margin:-60px 0 0 -60px;border-radius:50%;border:4px solid #CEFA20;z-index:79;opacity:0}
+</style></head><body>
+<div id="stage"><div id="cena">
+  <div class="glass" id="A"><span class="chip">ABA CORTES</span><div class="h1" style="margin-top:22px">Vídeo longo vira cortes</div>
+    <div id="url"><i></i><span id="urlT"></span></div><div id="btnA">Achar os melhores cortes</div>
+    <div id="wave"></div><div id="waveT"><span class="muted">podcast-ep42.mp4</span><span class="muted">1:04:12</span></div></div>
+  <div id="Bt"><span class="chip">5 CORTES PRONTOS · 9:16</span></div>
+  <div id="cts"></div>
+  <div id="E">
+    <div id="pvw"><img id="pv1"><img id="pv2"></div>
+    <div class="glass" id="tl"><div id="ruler"></div><div id="tracks"></div></div>
+    <div class="glass" id="sheet"><div class="h1" style="font-size:40px">Trocar este motion</div><div class="tabs"><span class="on">Do banco</span><span>Enviar referência</span></div><div id="grid"></div></div>
+    <div id="btnR"><em id="bar"></em><span id="btnRT">Está tudo certo · Renderizar</span></div>
+  </div>
+  <div id="rip"></div>
+  <svg id="cur" viewBox="0 0 24 24"><path d="M4 2l16 9-7 2-3 7z" fill="#E7E9EC" stroke="#090B0A" stroke-width="1.4" stroke-linejoin="round"/></svg>
+</div></div>
+<script src="../motor/temas3d.js"></script>
+<script src="../motor/motor3d.js"></script>
+<script>
+// t local: A 0–3.6 · B 3.6–7.6 · C 7.6–10.8 · D 10.8–14 · E 14–17.4
+const PADRAO={tema:'marca-estudio',dur:17.4,url:'youtube.com/watch?v=podcast-ep42',cortes:[],banco:[],prev:['',''],
+  marcas:{A:0,B:3.6,C:7.6,D:10.8,E:14}};
+const D=17.4,LD=16;
+const MB=[[0,3.6,'Celular 3D',0],[5.2,8.4,'Gráfico',5],[10.5,14,'Notificações',2]];
+Studio.iniciar(PADRAO,C=>{
+  $('wave').innerHTML=Array.from({length:110},(_,i)=>`<b style="left:${10+i*7.5}px;height:${(18+Math.abs(Math.sin(i*.7)*50+Math.sin(i*.23)*30)).toFixed(0)}px"></b>`).join('')
+    +[[.12,.1],[.33,.08],[.52,.12],[.71,.07],[.86,.09]].map(([a,w],i)=>`<em id="m${i}" style="left:${a*100}%;width:${w*100}%"></em>`).join('');
+  $('cts').innerHTML=C.cortes.map((s,i)=>`<div class="ct" id="ct${i}"><img src="${s}"><span>CORTE ${i+1}</span><u>0:${[42,38,51,29,47][i]}</u></div>`).join('');
+  $('pv1').src=C.prev[0];$('pv2').src=C.prev[1];
+  $('ruler').innerHTML=[0,4,8,12,16].map(s=>`<span style="left:${s/LD*100}%;transform:translateX(${s?'-50%':'0'})">0:${String(s).padStart(2,'0')}</span>`).join('');
+  const L=(a,b)=>`left:${a/LD*100}%;width:${(b-a)/LD*100}%`;
+  $('tracks').innerHTML=
+    `<div class="tr"><b>Vídeo</b><div class="lane">${[[0,4.6],[5,9.8],[10.2,16]].map(([a,b])=>`<div class="bk bv" style="${L(a,b)}">você</div>`).join('')}<div id="play"></div></div></div>`
+   +`<div class="tr"><b>Motion</b><div class="lane">${MB.map(([a,b,n,k],i)=>`<div class="bk bm" id="mb${i}" style="${L(a,b)}"><img id="mbi${i}" src="${C.banco[k]}"><span id="mbn${i}">${n}</span></div>`).join('')}</div></div>`
+   +`<div class="tr"><b>Letreiros</b><div class="lane">${[[0.2,3,'ESTÚDIO · atrás'],[6,8.6,'PREMIUM · frente'],[12,15.6,'ADQUIRIR · frente']].map(([a,b,n])=>`<div class="bk bl" style="${L(a,b)}">${n}</div>`).join('')}</div></div>`
+   +`<div class="tr"><b>Zoom</b><div class="lane">${[0.4,5.2,9,12.4].map(a=>`<div class="dz" style="left:${a/LD*100}%"></div>`).join('')}</div></div>`;
+  $('grid').innerHTML=C.banco.slice(0,4).map((s,i)=>`<div id="g${i}"><img src="${s}"></div>`).join('');
+},(t,C)=>{
+  const M=C.marcas,u=(a,b)=>cl((t-a)/(b-a));
+  // A · link digitado, botão, trechos marcados na onda
+  const aIn=sp(t,15,.75),aOut=e3(u(M.B-.35,M.B+.05));
+  $('A').style.transform=`perspective(1800px) rotateX(${((1-Math.min(1,aIn))*18+aOut*-10).toFixed(2)}deg) translateY(${((1-aIn)*160+aOut*-260).toFixed(1)}px) scale(${(1-aOut*.2).toFixed(3)})`;
+  show($('A'),cl(t/.2)*(1-aOut));
+  $('urlT').innerHTML=typedC(C.url,t,.35,1.6)+caret(t,t<1.6);
+  const pr=sp(t-1.75,26,.5);$('btnA').style.transform=`scale(${(1-.06*Math.sin(Math.PI*u(1.7,1.95))).toFixed(3)})`;
+  for(let i=0;i<5;i++){const k=e3(u(2.05+i*.22,2.4+i*.22));$('m'+i).style.transform=`scaleX(${k.toFixed(3)})`;$('m'+i).style.opacity=k.toFixed(3);}
+  // B · leque de cortes
+  const bOn=t>M.B-.1&&t<M.C+.3;$('cts').style.visibility=$('Bt').style.visibility=bOn?'visible':'hidden';
+  pop($('Bt'),t,M.B+.2);show($('Bt'),cl((t-M.B-.2)/.2)*(1-u(M.C-.3,M.C)));
+  C.cortes.forEach((_,i)=>{const k=sp(t-M.B-i*.09,15,.7),o=e3(u(M.C-.35+i*.03,M.C+.05+i*.03)),ang=(i-2)*10*Math.min(1.1,k),dx=(i-2)*118*Math.min(1.1,k);
+    $('ct'+i).style.transform=`translateX(${dx.toFixed(1)}px) translateY(${((1-k)*700+Math.abs(i-2)*36*k+o*-900).toFixed(1)}px) rotate(${ang.toFixed(2)}deg) scale(${(.7+.12*Math.min(1,k)).toFixed(3)})`;
+    $('ct'+i).style.zIndex=10-Math.abs(i-2);show($('ct'+i),cl((t-M.B-i*.09)/.15)*(1-o));});
+  // C/D/E · editor
+  const eIn=sp(t-M.C,14,.75);show($('E'),cl((t-M.C)/.25));$('E').style.visibility=t<M.C-.05?'hidden':'visible';
+  $('pvw').style.transform=`translateY(${((1-eIn)*-300).toFixed(1)}px) scale(${(.8+.2*Math.min(1,eIn)).toFixed(3)})`;
+  const sw=e3(u(12.75,13.2));$('pv2').style.opacity=sw.toFixed(3);
+  const tlIn=sp(t-M.C-.12,14,.75),shUp=sp(t-M.D,15,.78),shDn=e3(u(M.E-.25,M.E+.15)),sh=Math.max(0,Math.min(1,shUp))*(1-shDn);
+  $('tl').style.transform=`perspective(1800px) rotateX(${((1-Math.min(1,tlIn))*20).toFixed(2)}deg) translateY(${((1-tlIn)*500+sh*-170).toFixed(1)}px) scale(${(1-sh*.06).toFixed(3)})`;
+  $('play').style.left=(cl((t-M.C)/(D-M.C))*100).toFixed(2)+'%';
+  $('sheet').style.transform=`translateY(${((1-sh)*900).toFixed(1)}px)`;show($('sheet'),sh>0.01?1:0);
+  C.banco.slice(0,4).forEach((_,i)=>{const k=sp(t-M.D-.15-i*.05,18,.7);$('g'+i).style.transform=`scale(${Math.max(0,Math.min(1.2,k)).toFixed(3)})`;$('g'+i).style.borderColor=(i===3&&t>12.6)?'#CEFA20':'transparent';});
+  // bloco selecionado vira lima; troca a miniatura
+  const sel=t>9.45&&t<M.E;$('mb1').style.background=sel?'#CEFA20':'';$('mb1').style.color=sel?'#090B0A':'';
+  if(t>12.7){$('mbi1').src=C.banco[3];$('mbn1').textContent='Palavras 3D';}else{$('mbi1').src=C.banco[5];$('mbn1').textContent='Gráfico';}
+  $('mb1').style.transform=`scale(${(1+.08*Math.sin(Math.PI*u(12.7,13.05))).toFixed(3)})`;
+  // E · render
+  const rIn=sp(t-M.E,16,.7);$('btnR').style.transform=`translateY(${((1-rIn)*300).toFixed(1)}px) scale(${(1-.05*Math.sin(Math.PI*u(14.75,15))).toFixed(3)})`;show($('btnR'),cl((t-M.E)/.2));
+  const pg=e3(u(15,16.6));$('bar').style.width=(pg*100).toFixed(1)+'%';
+  $('btnRT').textContent=t<15?'Está tudo certo · Renderizar':t<16.6?'Renderizando… '+Math.round(pg*100)+'%':'Pronto ✓';
+  $('btnR').style.boxShadow=t>16.6?`0 0 ${(40+40*sp(t-16.6,14,.5)).toFixed(0)}px rgba(206,250,32,.9)`:'0 20px 60px rgba(206,250,32,.4)';
+  // cursor: caminho por keyframes + clique
+  const P=K([[M.C,[980,1700],e3],[8.9,[980,1700],e3],[9.4,[505,1035],e3],[11.9,[505,1035],e3],[12.55,[790,1300],e3],[13.6,[790,1300],e3],[14.6,[520,1430],e3],[17.4,[600,1600],e3]])(t);
+  $('cur').style.transform=`translate(${P[0].toFixed(1)}px,${P[1].toFixed(1)}px)`;show($('cur'),cl((t-M.C-.6)/.3)*(1-u(16.4,16.8)));
+  const clicks=[9.45,12.6,14.8];let ci=-1;clicks.forEach((c,i)=>{if(t>=c&&t<c+.45)ci=i;});
+  if(ci>=0){const d=(t-clicks[ci])/.45;$('rip').style.opacity=(1-d).toFixed(3);$('rip').style.transform=`translate(${(P[0]+6).toFixed(1)}px,${(P[1]+6).toFixed(1)}px) scale(${(.3+d).toFixed(3)})`;$('rip').style.left='0';$('rip').style.top='0';}else $('rip').style.opacity=0;
+  fundo(t,{dof:0,glow:.6});
+},D);
+</script></body></html>

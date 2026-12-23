@@ -1,0 +1,90 @@
+<!doctype html><html><head><meta charset="utf-8"><title>M05 · Celular no cenário</title>
+<link rel="stylesheet" href="../motor/motor3d.css">
+<style>
+/* cenário atmosférico feito só com as cores do tema */
+#ceu{position:absolute;left:-500px;top:-500px;width:2080px;height:2920px;
+  background:linear-gradient(180deg,color-mix(in srgb,var(--bg2) 70%,var(--glowA)) 0%,color-mix(in srgb,var(--bg2) 62%,var(--glowA)) 40%,color-mix(in srgb,var(--glowA) 55%,var(--bg2)) 60%,color-mix(in srgb,var(--bg) 75%,var(--glowA)) 100%)}
+.sol{position:absolute;left:540px;top:1100px;width:1000px;height:1000px;border-radius:50%;background:radial-gradient(closest-side,color-mix(in srgb,var(--ac2) 70%,#fff) 0%,color-mix(in srgb,var(--ac) 45%,transparent) 38%,transparent 72%);filter:blur(30px)}
+.nv{position:absolute;border-radius:50%;background:radial-gradient(closest-side,color-mix(in srgb,var(--bg2) 70%,var(--glowB)) 0%,color-mix(in srgb,var(--bg2) 40%,transparent) 60%,transparent 100%);filter:blur(34px);opacity:.85}
+.pt{position:absolute;width:10px;height:10px;margin:-5px;border-radius:50%;background:color-mix(in srgb,var(--ac2) 55%,#fff);box-shadow:0 0 14px 3px var(--acglow)}
+#nvB{position:absolute;left:500px;top:500px}
+#stage.claro #ceu{background:linear-gradient(180deg,color-mix(in srgb,var(--glowA) 40%,var(--bg2)) 0%,color-mix(in srgb,var(--glowA) 78%,var(--bg2)) 46%,color-mix(in srgb,var(--glowA) 70%,var(--ac2)) 62%,color-mix(in srgb,var(--glowA) 45%,var(--bg2)) 100%)}
+#stage.claro .nv{background:radial-gradient(closest-side,var(--bg2) 0%,color-mix(in srgb,var(--bg2) 60%,transparent) 55%,transparent 100%);opacity:.95}
+#nvF{position:absolute;left:-300px;top:1280px;width:1680px;height:900px;pointer-events:none;z-index:60}
+#stage.f-transparente #ceu,#stage.f-transparente #nvF,#stage.f-transparente #pts{display:none}
+/* tela de bloqueio */
+.lk{position:absolute;inset:0;background:linear-gradient(170deg,color-mix(in srgb,var(--ac) 55%,#1a0f2e) 0%,color-mix(in srgb,var(--ac2) 40%,#2b1640) 55%,#120a1c 100%);color:#fff;text-align:center}
+.lk .d{margin-top:150px;font-size:28px;font-weight:700;opacity:.85}
+.lk .h{font-size:170px;font-weight:700;letter-spacing:-.05em;line-height:1}
+.lk .mn{position:absolute;left:50%;top:420px;width:200px;height:200px;margin-left:-100px}
+.ln{position:absolute;left:22px;right:22px;top:640px;display:flex;align-items:center;gap:16px;padding:18px;border-radius:30px;background:rgba(255,255,255,.22);backdrop-filter:blur(20px);text-align:left;color:#fff}
+.ln .icon{position:relative;width:62px;height:62px;flex:none}
+.ln b{display:block;font-size:22px}.ln span{font-size:19px;opacity:.85}
+.lk .fl{position:absolute;left:0;right:0;bottom:40px;display:flex;justify-content:space-between;padding:0 60px}
+.lk .fl i{width:84px;height:84px;border-radius:50%;background:rgba(255,255,255,.18)}
+/* notificação flutuante */
+.nt{position:absolute;left:-400px;top:-110px;width:800px;display:flex;align-items:center;gap:24px;padding:26px 30px;border-radius:44px;background:var(--card);border:1px solid var(--cardline);box-shadow:var(--cardsh),0 0 70px var(--acglow);color:var(--ink)}
+.nt .icon{position:relative;width:110px;height:110px;flex:none}
+.nt .a{font-size:24px;font-weight:700;color:var(--sub);display:flex;justify-content:space-between}
+.nt b{display:block;font-size:36px;letter-spacing:-.03em;line-height:1.12;margin:4px 0 2px}
+.nt .s{font-size:25px;font-weight:600;color:var(--sub)}
+#ntw{position:absolute;left:0;top:0;transform-style:preserve-3d}
+</style></head><body>
+<div id="stage"><div id="cena">
+  <div id="ceu"><div class="sol" id="sol"></div><div id="nvB"></div></div>
+  <div id="pts" class="abs" style="inset:0"></div>
+  <div class="kt" id="tit" style="top:235px;font-size:84px;font-weight:800;letter-spacing:-.045em;line-height:1.02"></div>
+  <div class="kt" id="tit2" style="top:322px;font-size:100px;line-height:1.02"></div>
+  <div id="world"><div class="obj" id="o"></div></div>
+  <div id="nvF"></div>
+</div></div>
+<script src="../motor/temas3d.js"></script>
+<script src="../motor/motor3d.js"></script>
+<script>
+const PADRAO={tema:'claro-laranja',dur:6.5,
+  titulo:'Venda até',destaque:'enquanto você dorme',
+  hora:'02:14',data:'sexta-feira, 5 de dezembro',
+  notificacao:{icone:'bag',app:'Doce Lar Confeitaria',quando:'agora',texto:'Novo pedido: 2 bolos de pote',sub:'Pix recebido · R$ 38,00'}};
+// números pseudoaleatórios fixos (determinísticos)
+const hs=i=>{const x=Math.sin(i*127.1+311.7)*43758.5453;return x-Math.floor(x);};
+const NV=[ // nuvens: [x,y,largura,altura,profundidade]
+  [-300,1160,1300,380,.3],[500,1220,1300,420,.35],[100,1420,1500,480,.5],[-400,1600,1400,480,.6],[600,1580,1300,440,.65],[-200,940,1100,260,.15],[620,980,1000,240,.2],[100,620,1200,220,.1]];
+const NF=[[-120,250,900,420],[620,300,1000,460],[220,500,1300,520]];
+const NP=40;
+Studio.iniciar(PADRAO,C=>{
+  const N=C.notificacao;
+  $('nvB').innerHTML=NV.map((v,i)=>`<div class="nv" id="nb${i}" style="width:${v[2]}px;height:${v[3]}px"></div>`).join('');
+  $('nvF').innerHTML=NF.map((v,i)=>`<div class="nv" id="nf${i}" style="left:${v[0]}px;top:${v[1]}px;width:${v[2]}px;height:${v[3]}px;filter:blur(26px)"></div>`).join('');
+  $('pts').innerHTML=Array.from({length:NP},(_,i)=>`<div class="pt" id="p${i}"></div>`).join('');
+  const tela=`<div class="view lk"><div class="d">${C.data}</div><div class="h">${C.hora}</div>${icone('moon','left:50%;top:420px;width:190px;height:190px;margin-left:-95px')}
+    <div class="ln" id="ln">${icone(N.icone)}<div><b>${N.texto}</b><span>${N.sub}</span></div></div><div class="fl"><i></i><i></i></div></div>`;
+  $('o').innerHTML=celular('ph',tela,C.hora)+`<div id="ntw"><div class="nt" id="nt">${icone(N.icone)}<div style="flex:1"><div class="a"><span>${N.app}</span><span>${N.quando}</span></div><b>${N.texto}</b><div class="s">${N.sub}</div></div></div></div>`;
+},(t,C)=>{
+  const D=C.dur;
+  // órbita lenta-mas-firme: quadros-chave com mola, sem flutuar à toa
+  const P=K([[0,[0,900,-260,34,-40,-10,.6]],[.85,[0,200,0,8,-20,-3,.68]],[2.2,[0,195,30,6,14,2,.69]],[3.7,[0,190,50,8,-12,-1,.69]],[5.2,[0,190,30,6,12,1,.685]],[D,[0,190,0,7,4,0,.68]]]);
+  const p=P(t),bob=Math.sin(t*1.9)*10;p[1]+=bob;
+  $('o').style.transform=TR(p);
+  const ry=p[4];
+  // parallax do cenário conforme a câmera gira
+  $('sol').style.transform=`translate(${(-ry*2).toFixed(1)}px,${(-30*cl(t/2)).toFixed(1)}px)`;
+  NV.forEach((v,i)=>{const dx=-ry*v[4]*14+Math.sin(t*.6+i)*20*v[4]+t*(8+12*v[4])*(i%2?1:-1);
+    $('nb'+i).style.transform=`translate(${(v[0]+dx).toFixed(1)}px,${(v[1]-120*cl(1-t/1.2)*v[4]).toFixed(1)}px)`;});
+  NF.forEach((v,i)=>{$('nf'+i).style.transform=`translate(${(-ry*22+t*(i%2?14:-14)).toFixed(1)}px,${(300*(1-eo(t/1.1))).toFixed(1)}px)`;});
+  // partículas de luz: subida lenta, brilho piscando, parallax pela profundidade
+  for(let i=0;i<NP;i++){const z=.3+hs(i+7)*.9,x0=hs(i)*1180-50,y0=hs(i+50)*1500+250,v=18+40*z;
+    let y=y0-t*v;y=((y-200)%1500+1500)%1500+200;const x=x0-ry*z*10+Math.sin(t*(.7+z)+i)*14*z;
+    const tw=.45+.55*Math.abs(Math.sin(t*(1.3+hs(i+90)*2)+i*1.7));
+    const e=$('p'+i);e.style.transform=`translate(${x.toFixed(1)}px,${y.toFixed(1)}px) scale(${(.5+z*.9).toFixed(3)})`;e.style.opacity=(tw*cl(t/.4)*(.5+.5*z)).toFixed(3);}
+  // notificação: cai de cima com mola e fica acima do celular, mais perto da câmera
+  const nk=sp(t-1.25,17,.6);
+  $('ntw').style.transform=`translate3d(0px,${(-690-180*(1-nk)+Math.sin(t*2.3)*6).toFixed(1)}px,${(170*nk).toFixed(1)}px) rotateX(${(-30*(1-cl(nk))).toFixed(2)}deg)`;
+  $('nt').style.opacity=cl(nk*1.8).toFixed(3);$('nt').style.transform=`scale(${(.7+.3*cl(nk)).toFixed(4)})`;
+  // espelho na tela de bloqueio
+  const lk=sp(t-1.45,20,.7);$('ln').style.transform=`translateY(${(-40*(1-lk)).toFixed(1)}px) scale(${(.9+.1*cl(lk)).toFixed(3)})`;$('ln').style.opacity=cl(lk*2).toFixed(3);
+  specSweep($('phS'),t,20,.35);
+  words($('tit'),spread(C.titulo,.2,.45),t,D-.35,18);words($('tit2'),[[`<span class="se ac">${C.destaque}</span>`,.6]],t,D-.35,18);
+  fundo(t,{dof:.35*cl((t-.8)/.4)});
+  flash(t,1.3,.12,.2);
+},6.5);
+</script></body></html>

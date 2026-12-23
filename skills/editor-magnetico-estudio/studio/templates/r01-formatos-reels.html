@@ -1,0 +1,191 @@
+<!doctype html><html><head><meta charset="utf-8"><title>R01 · Formatos de Reels com pessoa (React, Comparativo, Dor e solução)</title>
+<link rel="stylesheet" href="../motor/motor3d.css">
+<style>
+@font-face{font-family:Inter;src:url(../../assets/fonts/Inter.ttf);font-weight:100 900}
+#stage,#stage *{font-family:Inter,Arial,Helvetica,sans-serif}
+video{position:absolute;object-fit:cover;display:block}
+.cam{position:absolute;inset:0;transform-origin:50% 40%}
+/* pessoa: vídeo inteiro, letreiro de trás, recorte da pessoa por cima, letreiro da frente */
+#pv{position:absolute;overflow:hidden}
+#pv video{left:0;top:0;width:100%;height:100%}
+.let{position:absolute;left:0;width:1080px;text-align:center;white-space:nowrap;line-height:.9;pointer-events:none}
+.let span{display:inline-block;transform-origin:50% 80%}
+.let.atras{font-weight:900;letter-spacing:-.05em;color:#E7E9EC}
+.let.corpo{font-weight:900;letter-spacing:-.06em;color:#E7E9EC}
+.let.frente{font-weight:800;letter-spacing:-.03em;color:#E7E9EC}
+.let.frente em{font-style:normal;display:inline-block;padding:.18em .45em .22em;border-radius:.4em;background:rgba(9,11,10,.82);box-shadow:0 14px 40px rgba(0,0,0,.35)}
+.let .ac{color:#CEFA20}
+/* referência do React */
+#ref{position:absolute;overflow:hidden;background:#111}
+#ref video,#ref .img{left:0;top:0;width:100%;height:100%}
+#ref .img{position:absolute;background-size:cover;background-position:center}
+#refTag{position:absolute;padding:12px 22px;border-radius:999px;background:rgba(9,11,10,.7);border:2px solid rgba(206,250,32,.6);font-size:24px;font-weight:800;letter-spacing:.14em;color:#CEFA20}
+#div{position:absolute;left:0;width:1080px;height:6px;background:#CEFA20;box-shadow:0 0 40px rgba(206,250,32,.8)}
+#sq{position:absolute;border-radius:56px;background:linear-gradient(160deg,#1A2010 0%,#0E120B 55%,#090B0A 100%);box-shadow:0 0 0 3px rgba(206,250,32,.55) inset,0 50px 120px rgba(0,0,0,.6)}
+#sqg{position:absolute;inset:0;border-radius:56px;background:radial-gradient(circle at 50% 30%,rgba(206,250,32,.35),transparent 60%)}
+/* comparativo */
+.cc{position:absolute;top:300px;width:440px;padding:30px 30px 26px;box-sizing:border-box;border-radius:36px;background:rgba(14,16,15,.62);backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px);border:2px solid rgba(231,233,236,.16);box-shadow:0 40px 90px rgba(0,0,0,.45)}
+.cc .h{font-size:26px;font-weight:800;letter-spacing:.16em;color:#A4AAB2}
+.cc .v{margin-top:10px;font-size:76px;font-weight:900;letter-spacing:-.04em;line-height:1;color:#E7E9EC}
+.cc .it{margin-top:16px;display:flex;gap:14px;align-items:center;font-size:30px;font-weight:700;color:#E7E9EC;line-height:1.15}
+.cc .it i{flex:none;width:38px;height:38px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-style:normal;font-size:24px;font-weight:900}
+.cc.a .it i{background:rgba(255,90,90,.18);color:#FF6B6B}
+.cc.b{border-color:rgba(206,250,32,.6)}
+.cc.b .h{color:#CEFA20}.cc.b .it i{background:#CEFA20;color:#090B0A}
+.cc .veil{position:absolute;inset:0;border-radius:36px;background:rgba(9,11,10,.55);backdrop-filter:blur(22px);-webkit-backdrop-filter:blur(22px);display:flex;align-items:center;justify-content:center;font-size:120px;font-weight:900;color:rgba(231,233,236,.5)}
+#vs{position:absolute;left:490px;top:470px;width:100px;height:100px;border-radius:50%;background:#CEFA20;color:#090B0A;font-size:38px;font-weight:900;display:flex;align-items:center;justify-content:center;box-shadow:0 0 50px rgba(206,250,32,.7)}
+/* dor e solução */
+#hk{position:absolute;left:0;width:1080px;top:250px;text-align:center}
+#hkc{display:inline-block;padding:12px 26px;border-radius:999px;background:#CEFA20;color:#090B0A;font-size:26px;font-weight:800;letter-spacing:.14em}
+.ds{position:absolute;left:110px;width:860px;top:300px;padding:30px 36px;box-sizing:border-box;border-radius:34px;display:flex;gap:24px;align-items:center;background:rgba(14,16,15,.66);backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px);border:2px solid rgba(231,233,236,.14)}
+.ds b{flex:none;width:76px;height:76px;border-radius:22px;display:flex;align-items:center;justify-content:center;font-size:46px;font-weight:900}
+.ds .t{font-size:40px;font-weight:800;line-height:1.12;color:#E7E9EC;letter-spacing:-.02em}
+.ds .k{font-size:22px;font-weight:800;letter-spacing:.16em;margin-bottom:6px}
+#dor b{background:rgba(255,90,90,.18);color:#FF6B6B}#dor .k{color:#FF6B6B}
+#sol{border-color:rgba(206,250,32,.6)}#sol b{background:#CEFA20;color:#090B0A}#sol .k{color:#CEFA20}
+#ring3{position:absolute;left:340px;top:330px;width:400px;height:400px}
+#ring3 circle{fill:none;stroke-width:16}
+/* inserções de motion (tela cheia ou cartão 3D) */
+.ins{position:absolute;overflow:hidden;background:#090B0A;visibility:hidden}
+.ins video{left:0;top:0;width:100%;height:100%}
+.ins.cheia{left:0;top:0;width:1080px;height:1920px}
+.ins.card{left:160px;top:150px;width:760px;height:520px;border-radius:44px;box-shadow:0 60px 120px rgba(0,0,0,.6),0 0 0 3px rgba(231,233,236,.18)}
+.ins.card video{top:-290px;height:1351px}
+/* cartões de vidro com número */
+.nc{position:absolute;width:640px;padding:30px 36px;box-sizing:border-box;border-radius:40px;background:rgba(14,16,15,.6);backdrop-filter:blur(20px);-webkit-backdrop-filter:blur(20px);border:2px solid rgba(231,233,236,.18);box-shadow:0 40px 100px rgba(0,0,0,.45);visibility:hidden}
+.nc .k{font-size:24px;font-weight:800;letter-spacing:.16em;color:#CEFA20}
+.nc .n{margin-top:6px;font-size:110px;font-weight:900;letter-spacing:-.05em;line-height:1;color:#E7E9EC}
+.nc .n small{font-size:36px;font-weight:700;color:#A4AAB2;letter-spacing:-.01em}
+.nc .bars{margin-top:18px;height:90px;display:flex;align-items:flex-end;gap:12px}
+.nc .bars i{flex:1;border-radius:10px 10px 4px 4px;background:linear-gradient(#CEFA20,rgba(206,250,32,.25));transform-origin:50% 100%}
+/* legenda cinética da marca */
+#lg{position:absolute;left:70px;width:940px;text-align:center;z-index:60}
+#lg span{display:inline-block;margin:0 9px;font-size:58px;font-weight:900;letter-spacing:-.03em;color:#fff;text-transform:uppercase;-webkit-text-stroke:2px rgba(0,0,0,.35);paint-order:stroke fill;text-shadow:0 6px 24px rgba(0,0,0,.55)}
+#lg span.on{color:#CEFA20}
+</style></head><body>
+<div id="stage"><div id="cena">
+  <div id="sq"><div id="sqg"></div></div>
+  <div id="ref"><div class="img" id="refi"></div><video id="refv" muted playsinline preload="auto"></video></div>
+  <div id="pv"><div class="cam" id="cam">
+    <video id="vb" muted playsinline preload="auto"></video>
+    <div id="atr"></div>
+    <video id="vp" muted playsinline preload="auto"></video>
+  </div></div>
+  <div id="div"></div><div id="refTag">REACT</div>
+  <div id="frt"></div>
+  <div id="comp"><div class="cc a" id="ca"></div><div class="cc b" id="cb"></div><div id="vs">VS</div></div>
+  <div id="dsw"><svg id="ring3" viewBox="0 0 400 400"><circle cx="200" cy="200" r="180" stroke="rgba(231,233,236,.15)"/><circle id="r3" cx="200" cy="200" r="180" stroke="#CEFA20" stroke-linecap="round" transform="rotate(-90 200 200)"/></svg>
+    <div id="hk"><span id="hkc"></span></div>
+    <div class="ds" id="dor"><b>✕</b><div><div class="k">DOR</div><div class="t" id="dort"></div></div></div>
+    <div class="ds" id="sol"><b>✓</b><div><div class="k">SOLUÇÃO</div><div class="t" id="solt"></div></div></div></div>
+  <div id="insw"></div><div id="ncw"></div>
+  <div id="lg"></div>
+</div></div>
+<script src="../motor/temas3d.js"></script>
+<script src="../motor/motor3d.js"></script>
+<script src="../motor/textanim.js"></script>
+<script>
+// formato: 'react-dividida' | 'react-janela' | 'comparativo' | 'dor-solucao'
+// video: a pessoa (webm VP9). pessoa: recorte com alfa (webm VP9 yuva420p), mesmo tempo. ref: vídeo (webm) ou imagem do React.
+// palavras: [[ini,fim,'palavra'],...] (legenda). letras: [{ini,fim,texto,camada:'atras'|'frente',y,tam,ani?}] (ani = uma das 20 animações de motor/textanim.js) (*palavra* = destaque lima).
+// camera: [[t,escala,dx,dy],...] keyframes suaves de zoom na pessoa.
+const PADRAO={tema:'marca-estudio',dur:8,formato:'comparativo',video:'',pessoa:'',ref:'',refTipo:'imagem',refRotulo:'REACT',
+  palavras:[],legenda:true,ins:[],num:[],off:0,legY:1270,letras:[],camera:[[0,1,0,0]],
+  comp:{a:{h:'ALUGUEL',v:'$2.800',itens:[]},b:{h:'COMPRA',v:'$2.900',itens:[]},ini:1,revelaA:2,revelaB:3,ate:99},
+  ds:{chip:'',dor:'',sol:'',iniDor:3,iniSol:5,ate:99,anel:[0,3]}};
+const esc=s=>String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;');
+const rich=s=>String(s).split(/(\*[^*]+\*)/).map(p=>p.startsWith('*')?`<span class="ac">${esc(p.slice(1,-1))}</span>`:esc(p)).join('');
+let VIDS=[],LAY={};
+Studio.iniciar(PADRAO,C=>{
+  const F=C.formato;
+  $('vb').src=C.video;$('vp').src=C.pessoa;
+  if(C.refTipo==='video'){$('refv').src=C.ref;$('refi').style.display='none';}else{$('refi').style.backgroundImage=`url(${C.ref})`;$('refv').style.display='none';}
+  $('refTag').textContent=C.refRotulo||'REACT';
+  $('insw').innerHTML=C.ins.map((I,i)=>`<div class="ins ${I.modo||'cheia'}" id="I${i}"><video id="Iv${i}" muted playsinline preload="auto" src="${I.src}"></video></div>`).join('');
+  $('ncw').innerHTML=C.num.map((N,i)=>`<div class="nc" id="N${i}" style="left:${N.x??220}px;top:${N.y??230}px"><div class="k">${esc(N.rot)}</div><div class="n"><span id="Nn${i}"></span><small>${esc(N.suf||'')}</small></div>`+(N.barras?`<div class="bars">${N.barras.map(b=>`<i data-h="${b}"></i>`).join('')}</div>`:'')+`</div>`).join('');
+  VIDS=[...document.querySelectorAll('video')].filter(v=>v.getAttribute('src'));
+  // layout de cada formato
+  const pv=$('pv'),rf=$('ref');
+  if(F==='react-dividida'){LAY={pv:[0,960,1080,960],ref:[0,0,1080,960],div:957,tag:[40,880]};}
+  else if(F==='react-janela'){LAY={pv:[110,930,860,990],ref:[110,230,860,640],sq:[150,1090,780,700],tag:[140,250]};}
+  else if(F==='verde'){LAY={pv:[0,0,1080,1920],ref:[0,0,1080,1920]};}
+  else LAY={pv:[0,0,1080,1920]};
+  const[px,py,pw,ph]=LAY.pv;Object.assign(pv.style,{left:px+'px',top:py+'px',width:pw+'px',height:ph+'px'});
+  // dentro do recorte, o vídeo mantém 1080×1920 e é enquadrado no rosto
+  for(const id of['vb','vp'])Object.assign($(id).style,F==='react-dividida'?{left:'0',top:'-330px',width:'1080px',height:'1920px'}:F==='react-janela'?{left:'-110px',top:'-420px',width:'1080px',height:'1920px'}:{left:'0',top:'0',width:'1080px',height:'1920px'});
+  if(F==='react-janela'){pv.style.overflow='visible';$('vb').style.display='none';}
+  if(F==='verde')$('vb').style.display='none';
+  if(LAY.ref){const[a,b,c,d]=LAY.ref;Object.assign(rf.style,{left:a+'px',top:b+'px',width:c+'px',height:d+'px'});if(F==='react-janela')rf.style.borderRadius='40px';}else rf.style.display='none';
+  if(LAY.sq){const[a,b,c,d]=LAY.sq;Object.assign($('sq').style,{left:a+'px',top:b+'px',width:c+'px',height:d+'px'});}else $('sq').style.display='none';
+  if(LAY.div!=null)$('div').style.top=LAY.div+'px';else $('div').style.display='none';
+  if(LAY.tag){$('refTag').style.left=LAY.tag[0]+'px';$('refTag').style.top=LAY.tag[1]+'px';}else $('refTag').style.display='none';
+  if(F!=='comparativo')$('comp').style.display='none';
+  if(F!=='dor-solucao')$('dsw').style.display='none';
+  // letreiros
+  const mk=(L,i)=>`<div class="let ${L.camada}" id="L${i}" style="top:${L.y}px;font-size:${L.tam}px;${L.cor?'color:'+L.cor:''}">`+(L.camada==='frente'?'<em>':'')+String(L.texto).split(/(\*[^*]+\*)/).map(p=>{const ac=p.startsWith('*'),tx=ac?p.slice(1,-1):p;return[...tx].map(c=>`<span${ac?' class="ac"':''}>${c===' '?'&nbsp;':esc(c)}</span>`).join('');}).join('')+(L.camada==='frente'?'</em>':'')+`</div>`;
+  $('atr').innerHTML=C.letras.map((L,i)=>L.camada!=='frente'?mk(L,i):'').join('');
+  $('frt').innerHTML=C.letras.map((L,i)=>L.camada==='frente'?mk(L,i):'').join('');
+  C.letras.forEach((L,i)=>{if(L.ani&&window.TXA)TXA.montar($('L'+i),L);});
+  // comparativo
+  const card=(c,lado)=>`<div class="h">${esc(c.h)}</div><div class="v">${esc(c.v)}</div>`+c.itens.map((it,j)=>`<div class="it" id="i${lado}${j}"><i>${lado==='a'?'✕':'✓'}</i><span>${esc(it[0])}</span></div>`).join('')+`<div class="veil" id="veil${lado}">?</div>`;
+  $('ca').innerHTML=card(C.comp.a,'a');$('cb').innerHTML=card(C.comp.b,'b');$('ca').style.left='60px';$('cb').style.left='580px';
+  $('hkc').textContent=C.ds.chip;$('dort').innerHTML=rich(C.ds.dor);$('solt').innerHTML=rich(C.ds.sol);
+  window.esperar=()=>Promise.all(VIDS.map(v=>(v.seeking||v.readyState<2)?new Promise(r=>{const h=()=>{v.removeEventListener('seeked',h);v.removeEventListener('loadeddata',h);r();};v.addEventListener('seeked',h);v.addEventListener('loadeddata',h);setTimeout(r,4000);}):0)).then(()=>new Promise(r=>requestAnimationFrame(()=>requestAnimationFrame(r))));
+},(t,C)=>{
+  const D=C.dur,F=C.formato;
+  for(const v of VIDS){const dv=v.duration||999,ii=v.id.startsWith('Iv')?C.ins[+v.id.slice(2)]:null,tt=v.id==='refv'?(t%(dv-.05)):ii?Math.min(Math.max(0,t-ii.ini+(ii.de||0)),dv-.04):Math.min(t+(C.off||0),dv-.04);if(Math.abs(v.currentTime-tt)>.001)v.currentTime=tt;}
+  // câmera: keyframes suaves (zoom in / zoom out) na pessoa
+  const cam=K(C.camera.map(([a,s,x,y])=>[a,[s,x,y],e3]))(t);
+  $('cam').style.transform=`translate(${cam[1].toFixed(1)}px,${cam[2].toFixed(1)}px) scale(${cam[0].toFixed(4)})`;
+  // letreiros: atrás da cabeça (grandes, sobem letra a letra, respiram) e na frente (pop)
+  C.letras.forEach((L,i)=>{const el=$('L'+i);if(!el)return;
+    if(L.ani&&window.TXA){const on=t>=L.ini-.05&&t<L.fim+.6;el.style.visibility=on?'visible':'hidden';if(on)TXA.quadro(el,L,t);return;}
+    const on=t>=L.ini-.05&&t<L.fim+.3;el.style.visibility=on?'visible':'hidden';if(!on)return;
+    const out=cl((t-L.fim)/.25);let j=0;
+    el.querySelectorAll('span').forEach(s=>{const a=L.ini+j*(L.camada==='atras'?.035:.025),k=sp(t-a,L.camada==='atras'?18:24,.7);
+      s.style.transform=L.camada!=='frente'?`translateY(${((1-k)*(L.camada==='corpo'?320:140)+out*-80).toFixed(1)}px) scale(${(1+(1-Math.min(1,k))*.25).toFixed(3)})`:`scale(${Math.max(0,k).toFixed(3)}) translateY(${(out*-40).toFixed(1)}px)`;
+      s.style.opacity=(cl((t-a)/.12)*(1-out)).toFixed(3);s.style.filter=`blur(${((1-cl((t-a)/.22))*10+out*12).toFixed(1)}px)`;j++;});
+    const br=1+.04*cl((t-L.ini)/Math.max(.5,L.fim-L.ini));el.style.transform=`scale(${br.toFixed(4)})`;});
+  // React: referência com Ken Burns (imagem) ou vídeo; divisória; janela em 3D flutuando
+  if(F==='verde'&&C.refTipo!=='video')$('refi').style.transform=`scale(${(1.12-.08*cl(t/D)).toFixed(4)})`;
+  if(F.startsWith('react')){const k=sp(t-.05,16,.75);
+    if(C.refTipo!=='video')$('refi').style.transform=`scale(${(1.18-.12*cl(t/D)).toFixed(4)}) translateX(${(-30+60*cl(t/D)).toFixed(1)}px)`;
+    if(F==='react-dividida'){$('ref').style.transform=`translateY(${((1-k)*-960).toFixed(1)}px)`;$('div').style.transform=`scaleX(${cl((t-.25)/.4).toFixed(3)})`;}
+    else{$('ref').style.transform=`perspective(1600px) rotateX(${(6-6*Math.min(1,k)+Math.sin(t*.6)*1.5).toFixed(2)}deg) rotateY(${(Math.sin(t*.45)*3).toFixed(2)}deg) translateY(${((1-k)*-500).toFixed(1)}px)`;
+      $('ref').style.boxShadow='0 60px 120px rgba(0,0,0,.6),0 0 0 3px rgba(231,233,236,.18)';
+      const q=sp(t-.25,16,.7);$('sq').style.transform=`scale(${Math.max(0,q).toFixed(3)})`;$('pv').style.transform=`translateY(${((1-Math.min(1,q))*300).toFixed(1)}px)`;}
+    pop($('refTag'),t,.6);}
+  // Comparativo: cartões entram, ficam escondidos e se revelam no tempo da fala
+  if(F==='comparativo'){const c=C.comp,ka=sp(t-c.ini,18,.7),kb=sp(t-c.ini-.12,18,.7),out=cl((t-c.ate)/.35);
+    $('ca').style.transform=`translateX(${((1-ka)*-560).toFixed(1)}px) rotate(${((1-Math.min(1,ka))*-6).toFixed(2)}deg)`;$('cb').style.transform=`translateX(${((1-kb)*560).toFixed(1)}px) rotate(${((1-Math.min(1,kb))*6).toFixed(2)}deg)`;
+    show($('comp'),cl((t-c.ini)/.15)*(1-out));
+    for(const[l,tr]of[['a',c.revelaA],['b',c.revelaB]]){const u=e3(cl((t-tr)/.45));$('veil'+l).style.opacity=(1-u).toFixed(3);$('veil'+l).style.transform=`scale(${(1+u*.1).toFixed(3)})`;
+      (l==='a'?c.a:c.b).itens.forEach((it,j)=>{const el=$('i'+l+j),k2=sp(t-it[1],22,.7);el.style.transform=`translateX(${((1-k2)*40).toFixed(1)}px)`;el.style.opacity=cl((t-it[1])/.12).toFixed(3);});}
+    pop($('vs'),t,c.ini+.35);}
+  // Dor e solução: gancho forte com anel de contagem, depois dor e solução no tempo da fala
+  if(F==='dor-solucao'){const d=C.ds,out=cl((t-d.ate)/.3);
+    pop($('hk'),t,.15);$('hk').style.opacity=(1-cl((t-d.iniDor+.2)/.2)).toFixed(3);
+    const[a0,a1]=d.anel,L=2*Math.PI*180,u=cl((t-a0)/(a1-a0));$('r3').style.strokeDasharray=L;$('r3').style.strokeDashoffset=(L*u).toFixed(1);
+    show($('ring3'),cl((t-a0)/.2)*(1-cl((t-a1)/.3)));$('ring3').style.transform=`rotate(${(t*20).toFixed(1)}deg) scale(${(.9+.1*sp(t-a0,16,.6)).toFixed(3)})`;
+    const kd=sp(t-d.iniDor,20,.7),ks=sp(t-d.iniSol,20,.7),sw=e3(cl((t-d.iniSol)/.4));
+    $('dor').style.transform=`translateY(${((1-kd)*-200+sw*-40).toFixed(1)}px) scale(${(1-sw*.1).toFixed(3)})`;show($('dor'),cl((t-d.iniDor)/.12)*(1-sw*.75)*(1-out));
+    $('sol').style.transform=`translateY(${((1-ks)*200+sw*170).toFixed(1)}px)`;show($('sol'),cl((t-d.iniSol)/.12)*(1-out));}
+  // inserções de motion: tela cheia abre em círculo; cartão desce flutuando em 3D
+  C.ins.forEach((I,i)=>{const el=$('I'+i),on=t>=I.ini&&t<I.fim+.4;el.style.visibility=on?'visible':'hidden';if(!on)return;
+    const ki=e5(cl((t-I.ini)/.5)),ko=e3(cl((t-I.fim)/.4));
+    if((I.modo||'cheia')==='cheia'){el.style.clipPath=`circle(${(ki*120*(1-ko)).toFixed(2)}% at 50% 45%)`;el.querySelector('video').style.transform=`scale(${(1.25-.25*ki+ko*.1).toFixed(4)})`;}
+    else{const k=sp(t-I.ini,16,.72);el.style.transform=`perspective(1600px) rotateX(${(8*(1-Math.min(1,k))+Math.sin(t*.7)*1.6).toFixed(2)}deg) rotateY(${(Math.sin(t*.5)*3).toFixed(2)}deg) translateY(${((1-k)*-420+ko*-500).toFixed(1)}px) scale(${(1-ko*.15).toFixed(3)})`;el.style.opacity=(1-ko).toFixed(3);}});
+  // cartões de vidro: número conta até o valor, barras sobem
+  C.num.forEach((N,i)=>{const el=$('N'+i),on=t>=N.ini-.05&&t<N.fim+.35;el.style.visibility=on?'visible':'hidden';if(!on)return;
+    const k=sp(t-N.ini,17,.7),ko=e3(cl((t-N.fim)/.35)),u=e3(cl((t-N.ini-.15)/.9));
+    el.style.transform=`perspective(1400px) rotateX(${((1-Math.min(1,k))*24).toFixed(2)}deg) translateY(${((1-k)*120+ko*-80).toFixed(1)}px) scale(${(.92+.08*Math.min(1,k)).toFixed(3)})`;el.style.opacity=(cl((t-N.ini)/.15)*(1-ko)).toFixed(3);
+    $('Nn'+i).textContent=(N.pre||'')+Math.round(N.valor*u).toLocaleString('pt-BR').replace(/,/g,'.');
+    el.querySelectorAll('.bars i').forEach((b,j)=>{const kb=sp(t-N.ini-.25-j*.07,18,.7);b.style.height=(+b.dataset.h*Math.max(0,kb)).toFixed(1)+'px';});});
+  // legenda cinética (palavra atual em lima), 3 palavras por vez
+  if(C.legenda&&C.palavras.length){const P=C.palavras;let i=P.findIndex(w=>t<w[1]);if(i<0)i=P.length-1;const g0=Math.floor(i/3)*3,grp=P.slice(g0,g0+3);
+    const vis=t>=grp[0][0]-.05&&t<=grp[grp.length-1][1]+.25;
+    $('lg').innerHTML=vis?grp.map((w,j)=>{const k=sp(t-w[0],26,.7),on=t>=w[0]&&t<w[1];return`<span class="${on?'on':''}" style="transform:translateY(${((1-k)*24).toFixed(1)}px) scale(${(on?1.06:1).toFixed(3)});opacity:${cl((t-w[0]+.05)/.08).toFixed(3)}">${esc(w[2])}</span>`;}).join(''):'';
+    $('lg').style.top=C.legY+'px';}
+  fundo(t,{dof:0,glow:F==='react-janela'?.5:.2});
+},8);
+</script></body></html>

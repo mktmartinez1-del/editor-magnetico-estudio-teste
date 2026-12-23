@@ -1,0 +1,1198 @@
+{
+ "_sobre": "Banco de motion do Editor Magnético Studio. 'gatilhos' = o que a pessoa fala que pede esse motion. 'modos' = formatos recomendados. 'campos' = o que preencher em window.CONTEUDO. Templates em studio/templates/<arquivo>.",
+ "modos": {
+  "dividido": "motion em cima, pessoa embaixo",
+  "cheia": "só o motion, depois volta para a pessoa",
+  "transparente": "por cima da pessoa, sem fundo"
+ },
+ "temas": [
+  "marca-estudio",
+  "claro-laranja",
+  "areia-dourado",
+  "escuro-laranja",
+  "neon-azul",
+  "cinema-vermelho",
+  "monocromatico",
+  "aurora-roxo"
+ ],
+ "motions": [
+  {
+   "id": "m01",
+   "arquivo": "m01-celular-3d.html",
+   "nome": "Celular 3D · tour do app",
+   "familia": "dispositivos",
+   "tecnicas": [
+    "DISP-CEL",
+    "TAP",
+    "TELA-PUSH",
+    "DOF"
+   ],
+   "gatilhos": [
+    "mostrar o app",
+    "como funciona o agendamento",
+    "passo a passo no celular"
+   ],
+   "modos": [
+    "dividido",
+    "cheia"
+   ],
+   "dur": 6.5,
+   "campos": [
+    "titulo",
+    "destaque",
+    "tela1{titulo,sub,itens}",
+    "tela2{img}",
+    "tela3{titulo,sub}",
+    "toques[2]"
+   ]
+  },
+  {
+   "id": "m02",
+   "arquivo": "m02-celular-macro.html",
+   "nome": "Celular macro · detalhe que acende",
+   "familia": "dispositivos",
+   "tecnicas": [
+    "DOLLY-MACRO",
+    "DOF",
+    "CONTADOR",
+    "DISP-CEL"
+   ],
+   "gatilhos": [
+    "olha esse resultado no painel",
+    "quanto vendeu hoje",
+    "um detalhe do sistema"
+   ],
+   "modos": [
+    "cheia",
+    "dividido"
+   ],
+   "dur": 6.5,
+   "campos": [
+    "titulo",
+    "destaque",
+    "tela{...}",
+    "detalhe{rotulo,prefixo,valor,casas,selo}",
+    "icone"
+   ]
+  },
+  {
+   "id": "m03",
+   "arquivo": "m03-notebook-mergulho.html",
+   "nome": "Notebook · mergulho no site",
+   "familia": "dispositivos",
+   "tecnicas": [
+    "DISP-NOTE",
+    "DOLLY-MACRO",
+    "ORBITA",
+    "PROMPT"
+   ],
+   "gatilhos": [
+    "meu site",
+    "entra no link",
+    "página de vendas",
+    "loja online"
+   ],
+   "modos": [
+    "cheia",
+    "dividido"
+   ],
+   "dur": 6.5,
+   "campos": [
+    "titulo",
+    "destaque",
+    "url",
+    "img",
+    "site{...}"
+   ]
+  },
+  {
+   "id": "m04",
+   "arquivo": "m04-celulares-leque.html",
+   "nome": "Celulares em leque · portfólio",
+   "familia": "dispositivos",
+   "tecnicas": [
+    "CLONES",
+    "CARTOES-LEQUE",
+    "ORBITA",
+    "LUZ-BRILHO"
+   ],
+   "gatilhos": [
+    "meus trabalhos",
+    "portfólio",
+    "resultados de clientes",
+    "vários exemplos"
+   ],
+   "modos": [
+    "dividido",
+    "cheia"
+   ],
+   "dur": 6,
+   "campos": [
+    "imagens[3]",
+    "titulo",
+    "destaque",
+    "selo{icone,texto}"
+   ]
+  },
+  {
+   "id": "m05",
+   "arquivo": "m05-celular-cenario.html",
+   "nome": "Celular no céu · notificação",
+   "familia": "dispositivos",
+   "tecnicas": [
+    "CENARIO-CEU",
+    "PARTICULAS",
+    "ORBITA",
+    "NOTIFICACOES"
+   ],
+   "gatilhos": [
+    "enquanto você dorme",
+    "chega pedido sozinho",
+    "venda automática"
+   ],
+   "modos": [
+    "cheia"
+   ],
+   "dur": 6.5,
+   "campos": [
+    "titulo",
+    "destaque",
+    "hora",
+    "data",
+    "notificacao{icone,app,quando,texto,sub}"
+   ]
+  },
+  {
+   "id": "m06",
+   "arquivo": "m06-tela-divisor.html",
+   "nome": "Cartão vira celular · fluxo do pedido",
+   "familia": "dispositivos",
+   "tecnicas": [
+    "MORPH",
+    "TAP",
+    "TELA-PUSH"
+   ],
+   "gatilhos": [
+    "o cliente pede e já recebe",
+    "fluxo do pedido",
+    "da compra à entrega"
+   ],
+   "modos": [
+    "cheia",
+    "dividido"
+   ],
+   "dur": 6.5,
+   "campos": [
+    "titulo",
+    "destaque",
+    "cartao{...}",
+    "tela1{...}",
+    "tela2{...}"
+   ]
+  },
+  {
+   "id": "m07",
+   "arquivo": "m07-palavra-troca.html",
+   "nome": "Palavra que troca",
+   "familia": "tipografia",
+   "tecnicas": [
+    "TIPO-TROCA",
+    "ZOOM-PUNCH",
+    "LUZ-BRILHO"
+   ],
+   "gatilhos": [
+    "mais clientes, mais vendas",
+    "benefícios em sequência",
+    "isso te dá…"
+   ],
+   "modos": [
+    "dividido",
+    "cheia",
+    "transparente"
+   ],
+   "dur": 6,
+   "campos": [
+    "fixo",
+    "palavras[3-5]"
+   ]
+  },
+  {
+   "id": "m08",
+   "arquivo": "m08-texto-luz.html",
+   "nome": "Texto revelado pela luz",
+   "familia": "tipografia",
+   "tecnicas": [
+    "TIPO-MASCARA",
+    "LUZ-BRILHO",
+    "PARTICULAS"
+   ],
+   "gatilhos": [
+    "frase de impacto",
+    "a verdade é",
+    "virada da história"
+   ],
+   "modos": [
+    "cheia",
+    "transparente"
+   ],
+   "dur": 6,
+   "campos": [
+    "linha1",
+    "linha2",
+    "destaque"
+   ]
+  },
+  {
+   "id": "m09",
+   "arquivo": "m09-palavras-3d.html",
+   "nome": "Palavras 3D · câmera atravessa",
+   "familia": "tipografia",
+   "tecnicas": [
+    "TIPO-3D",
+    "PARALLAX",
+    "DOF",
+    "DOLLY-MACRO"
+   ],
+   "gatilhos": [
+    "três palavras-chave",
+    "sequência de ideias",
+    "abertura forte"
+   ],
+   "modos": [
+    "cheia"
+   ],
+   "dur": 6,
+   "campos": [
+    "palavras[3-5]"
+   ]
+  },
+  {
+   "id": "m10",
+   "arquivo": "m10-manchete.html",
+   "nome": "Manchete editorial",
+   "familia": "tipografia",
+   "tecnicas": [
+    "TIPO-CINETICA",
+    "LINHAS",
+    "ZOOM-PUNCH",
+    "CONTADOR"
+   ],
+   "gatilhos": [
+    "notícia",
+    "dado importante",
+    "promessa principal",
+    "gancho do vídeo"
+   ],
+   "modos": [
+    "dividido",
+    "cheia",
+    "transparente"
+   ],
+   "dur": 6,
+   "campos": [
+    "eyebrow",
+    "frase",
+    "destaque",
+    "pilula",
+    "icone"
+   ]
+  },
+  {
+   "id": "m11",
+   "arquivo": "m11-lista-passos.html",
+   "nome": "Lista de passos com check",
+   "familia": "tipografia",
+   "tecnicas": [
+    "CARTOES-PILHA",
+    "TAP",
+    "TIPO-CINETICA"
+   ],
+   "gatilhos": [
+    "3 passos",
+    "primeiro, segundo, terceiro",
+    "checklist",
+    "como fazer"
+   ],
+   "modos": [
+    "dividido",
+    "cheia"
+   ],
+   "dur": 6.5,
+   "campos": [
+    "titulo (*destaque*)",
+    "passos[3-4]"
+   ]
+  },
+  {
+   "id": "m12",
+   "arquivo": "m12-contador-anel.html",
+   "nome": "Contador com anel",
+   "familia": "numeros",
+   "tecnicas": [
+    "CONTADOR",
+    "DOF",
+    "DOLLY-MACRO",
+    "VIDRO"
+   ],
+   "gatilhos": [
+    "número de clientes",
+    "+1.000",
+    "resultado em número",
+    "faturamento"
+   ],
+   "modos": [
+    "dividido",
+    "cheia",
+    "transparente"
+   ],
+   "dur": 6,
+   "campos": [
+    "prefixo",
+    "valor",
+    "sufixo",
+    "rotulo",
+    "variacao",
+    "meta",
+    "icone"
+   ]
+  },
+  {
+   "id": "m13",
+   "arquivo": "m13-grafico-sobe.html",
+   "nome": "Gráfico que sobe",
+   "familia": "numeros",
+   "tecnicas": [
+    "GRAFICO",
+    "CONTADOR",
+    "ORBITA",
+    "VIDRO"
+   ],
+   "gatilhos": [
+    "cresceu",
+    "em 6 meses",
+    "evolução",
+    "faturamento subiu"
+   ],
+   "modos": [
+    "dividido",
+    "cheia"
+   ],
+   "dur": 6,
+   "campos": [
+    "titulo",
+    "valores[]",
+    "rotulo_final",
+    "periodo",
+    "meses[]",
+    "prefixo",
+    "sufixo"
+   ]
+  },
+  {
+   "id": "m14",
+   "arquivo": "m14-antes-depois.html",
+   "nome": "Antes e depois · cartão que gira",
+   "familia": "numeros",
+   "tecnicas": [
+    "CARTAO-FLIP",
+    "CONTADOR",
+    "LINHAS"
+   ],
+   "gatilhos": [
+    "antes eu…, hoje",
+    "era assim, ficou assim",
+    "de X para Y"
+   ],
+   "modos": [
+    "dividido",
+    "cheia"
+   ],
+   "dur": 6,
+   "campos": [
+    "antes{titulo,valor}",
+    "depois{titulo,valor}",
+    "tag",
+    "sub"
+   ]
+  },
+  {
+   "id": "m15",
+   "arquivo": "m15-prompt-ia.html",
+   "nome": "Prompt de IA vira resultado",
+   "familia": "ia",
+   "tecnicas": [
+    "PROMPT",
+    "TAP",
+    "MORPH",
+    "LUZ-BRILHO"
+   ],
+   "gatilhos": [
+    "é só escrever",
+    "a IA faz",
+    "digita o que quer"
+   ],
+   "modos": [
+    "cheia",
+    "dividido"
+   ],
+   "dur": 6.5,
+   "campos": [
+    "frase",
+    "resultado_titulo",
+    "img",
+    "marca",
+    "chips[]",
+    "selo"
+   ]
+  },
+  {
+   "id": "m16",
+   "arquivo": "m16-chat-ia.html",
+   "nome": "Chat com IA",
+   "familia": "ia",
+   "tecnicas": [
+    "CHAT",
+    "DISP-CEL",
+    "TAP"
+   ],
+   "gatilhos": [
+    "atendimento automático",
+    "responde o cliente sozinho",
+    "WhatsApp/DM"
+   ],
+   "modos": [
+    "dividido",
+    "cheia"
+   ],
+   "dur": 6.5,
+   "campos": [
+    "pergunta",
+    "resposta",
+    "anexo{img,titulo,sub,botao,ok}",
+    "nome",
+    "status"
+   ]
+  },
+  {
+   "id": "m17",
+   "arquivo": "m17-notificacoes.html",
+   "nome": "Notificações em cascata",
+   "familia": "social",
+   "tecnicas": [
+    "NOTIFICACOES",
+    "DISP-CEL",
+    "ORBITA",
+    "CONTADOR"
+   ],
+   "gatilhos": [
+    "chovendo pedido",
+    "várias vendas",
+    "agenda lotada",
+    "Pix caindo"
+   ],
+   "modos": [
+    "dividido",
+    "cheia"
+   ],
+   "dur": 6.2,
+   "campos": [
+    "titulo",
+    "destaque",
+    "app",
+    "hora",
+    "data",
+    "notificacoes[≤5]{icone,titulo,texto}"
+   ]
+  },
+  {
+   "id": "m18",
+   "arquivo": "m18-depoimentos.html",
+   "nome": "Depoimentos em leque",
+   "familia": "social",
+   "tecnicas": [
+    "CARTOES-LEQUE",
+    "DOLLY-MACRO",
+    "LUZ-BRILHO"
+   ],
+   "gatilhos": [
+    "o que os clientes dizem",
+    "prova social",
+    "avaliações"
+   ],
+   "modos": [
+    "dividido",
+    "cheia"
+   ],
+   "dur": 6.2,
+   "campos": [
+    "titulo",
+    "destaque",
+    "depoimentos[3]{nome,texto,info}",
+    "nota",
+    "notaTexto"
+   ]
+  },
+  {
+   "id": "m19",
+   "arquivo": "m19-grade-fotos.html",
+   "nome": "Grade de fotos · mergulho",
+   "familia": "social",
+   "tecnicas": [
+    "GRADE-MOSAICO",
+    "DOLLY-MACRO",
+    "DOF"
+   ],
+   "gatilhos": [
+    "galeria de trabalhos",
+    "antes de tudo, veja",
+    "um entre muitos"
+   ],
+   "modos": [
+    "cheia",
+    "dividido"
+   ],
+   "dur": 6.4,
+   "campos": [
+    "titulo",
+    "destaque",
+    "imagens[]",
+    "legenda",
+    "legendaDestaque",
+    "cartoes[]"
+   ]
+  },
+  {
+   "id": "m20",
+   "arquivo": "m20-logo-marca.html",
+   "nome": "Logo · revelação da marca",
+   "familia": "marca",
+   "tecnicas": [
+    "LOGO-REVEAL",
+    "LUZ-BRILHO",
+    "PARTICULAS",
+    "ORBITA"
+   ],
+   "gatilhos": [
+    "abertura",
+    "apresento a marca",
+    "fechamento com assinatura"
+   ],
+   "modos": [
+    "cheia"
+   ],
+   "dur": 5.8,
+   "campos": [
+    "nome",
+    "slogan",
+    "logo",
+    "inicial",
+    "assinatura"
+   ]
+  },
+  {
+   "id": "m21",
+   "arquivo": "m21-cta-seguir.html",
+   "nome": "Perfil · Seguir + comente",
+   "familia": "marca",
+   "tecnicas": [
+    "TAP",
+    "CONTADOR",
+    "LUZ-BRILHO"
+   ],
+   "gatilhos": [
+    "me segue",
+    "comenta QUERO",
+    "CTA final"
+   ],
+   "modos": [
+    "cheia",
+    "dividido"
+   ],
+   "dur": 6.2,
+   "campos": [
+    "titulo",
+    "destaque",
+    "usuario",
+    "nome",
+    "bio",
+    "foto",
+    "numeros[]",
+    "seguir",
+    "seguindo",
+    "acao",
+    "palavra"
+   ]
+  },
+  {
+   "id": "m22",
+   "arquivo": "m22-forma-interface.html",
+   "nome": "Interface que se transforma",
+   "familia": "dispositivos",
+   "tecnicas": [
+    "UI-MORPH",
+    "TAP",
+    "CONTADOR",
+    "GRAFICO"
+   ],
+   "gatilhos": [
+    "como funciona o app",
+    "resultado no painel",
+    "notificação de venda"
+   ],
+   "modos": [
+    "cheia",
+    "dividido"
+   ],
+   "dur": 6.6,
+   "campos": [
+    "titulo",
+    "botao",
+    "card{titulo,sub,icone}",
+    "slider{rotulo,valor,sufixo}",
+    "painel{abas[],rotulo,prefixo,valor,sufixo}"
+   ]
+  },
+  {
+   "id": "m23",
+   "arquivo": "m23-tipo-decodifica.html",
+   "nome": "Tipografia que decodifica",
+   "familia": "tipografia",
+   "tecnicas": [
+    "DECODE",
+    "RGB-SPLIT",
+    "HUD-REGUA",
+    "FATIAS"
+   ],
+   "gatilhos": [
+    "frase de impacto",
+    "abertura forte",
+    "virada de chave"
+   ],
+   "modos": [
+    "cheia",
+    "dividido",
+    "transparente"
+   ],
+   "dur": 6.4,
+   "campos": [
+    "frases[]{a,b}",
+    "hud"
+   ]
+  },
+  {
+   "id": "m24",
+   "arquivo": "m24-luz-fatias.html",
+   "nome": "Luz, pontos e fatias",
+   "familia": "marca",
+   "tecnicas": [
+    "DOT-MATRIX",
+    "FATIAS",
+    "FORMAS-3D",
+    "LUZ-BRILHO"
+   ],
+   "gatilhos": [
+    "os 3 pilares",
+    "método",
+    "abertura de vitrine"
+   ],
+   "modos": [
+    "cheia",
+    "dividido"
+   ],
+   "dur": 6.6,
+   "campos": [
+    "palavra1",
+    "palavra2",
+    "titulo",
+    "pilares[3]"
+   ]
+  },
+  {
+   "id": "m25",
+   "arquivo": "m25-morph-fotos.html",
+   "nome": "Fotos em um só plano (bento)",
+   "familia": "social",
+   "tecnicas": [
+    "UI-MORPH",
+    "BENTO",
+    "TAP"
+   ],
+   "gatilhos": [
+    "portfólio",
+    "antes e depois",
+    "resultados de clientes"
+   ],
+   "modos": [
+    "cheia"
+   ],
+   "dur": 6.6,
+   "campos": [
+    "palavra",
+    "sub",
+    "botao",
+    "imagens[]",
+    "destaque",
+    "titulo"
+   ]
+  },
+  {
+   "id": "m26",
+   "arquivo": "m26-passo-ilustrado.html",
+   "nome": "Passo a passo ilustrado",
+   "familia": "tipografia",
+   "tecnicas": [
+    "ILUSTRADO-TRACO",
+    "STEPPER",
+    "POP"
+   ],
+   "gatilhos": [
+    "passo a passo",
+    "como fazer",
+    "em 3 passos"
+   ],
+   "modos": [
+    "cheia",
+    "dividido"
+   ],
+   "dur": 7.0,
+   "campos": [
+    "titulo",
+    "sub",
+    "desenho(caixa|casa|celular)",
+    "passos[]{rotulo,titulo,detalhe,icone}"
+   ]
+  },
+  {
+   "id": "m27",
+   "arquivo": "m27-gravura-editorial.html",
+   "nome": "Gravura editorial",
+   "familia": "marca",
+   "tecnicas": [
+    "GRAVURA",
+    "TRACO",
+    "PALAVRA-EVOLUI"
+   ],
+   "gatilhos": [
+    "do rascunho ao resultado",
+    "minha história",
+    "antes de tudo"
+   ],
+   "modos": [
+    "cheia",
+    "dividido"
+   ],
+   "dur": 6.8,
+   "campos": [
+    "palavras[3-4]",
+    "imagem",
+    "legenda"
+   ]
+  },
+  {
+   "id": "m28",
+   "arquivo": "m28-bola-guia.html",
+   "nome": "Bola-guia pelo app",
+   "familia": "dispositivos",
+   "tecnicas": [
+    "BOLA-GUIA",
+    "UI-MORPH",
+    "CAMERA-TRILHO"
+   ],
+   "gatilhos": [
+    "notificações chegando",
+    "responder no direct",
+    "alcance subindo"
+   ],
+   "modos": [
+    "cheia",
+    "dividido"
+   ],
+   "dur": 7.4,
+   "campos": [
+    "slider{rotulo,valor,sufixo}",
+    "notificacoes[3]{titulo,texto,icone}",
+    "resposta"
+   ]
+  },
+  {
+   "id": "m29",
+   "arquivo": "m29-assinatura-marca.html",
+   "nome": "Assinatura da marca (Estúdio)",
+   "familia": "marca",
+   "tecnicas": [
+    "LOGO-ANIMADO",
+    "POP"
+   ],
+   "gatilhos": [
+    "anúncio do Editor Magnético Estúdio",
+    "assinatura da marca",
+    "Adquirir agora"
+   ],
+   "modos": [
+    "cheia"
+   ],
+   "dur": 3.4,
+   "campos": [
+    "botao",
+    "reduzido"
+   ]
+  },
+  {
+   "id": "m30",
+   "arquivo": "m30-conceito-cartao.html",
+   "nome": "Conceito em cartão · direção de arte",
+   "familia": "explicador",
+   "tecnicas": [
+    "EASING",
+    "MOTION-BLUR",
+    "PULLBACK",
+    "PARALLAX",
+    "MASK-REVEAL",
+    "SPLIT-TEXT",
+    "GRAIN",
+    "GLOW"
+   ],
+   "gatilhos": [
+    "explicar um termo ou conceito",
+    "dica técnica",
+    "aprenda esses termos",
+    "o que é",
+    "passo de um método"
+   ],
+   "modos": [
+    "cheia",
+    "dividido"
+   ],
+   "dur": 5.0,
+   "campos": [
+    "selo",
+    "titulo",
+    "circulo",
+    "frase",
+    "destaque",
+    "demo(timeline|curva|barras|contador|mascara|ondas)",
+    "valores",
+    "destaque_barra",
+    "kpis",
+    "linhas",
+    "rotulos",
+    "de",
+    "ate",
+    "sufixo",
+    "rotulo",
+    "mascara",
+    "chips",
+    "palavras",
+    "tempos"
+   ]
+  },
+  {
+   "id": "m31",
+   "arquivo": "m31-celular-real-3d.html",
+   "nome": "Celular 3D real · painel de resultado",
+   "familia": "dispositivos",
+   "motor": "three",
+   "tecnicas": [
+    "3D-REAL",
+    "METAL-PBR",
+    "LUZ-RECORTE",
+    "DOLLY-MACRO",
+    "CONTADOR"
+   ],
+   "gatilhos": [
+    "olha o resultado",
+    "quanto eu faturei",
+    "painel de vendas",
+    "chegou venda",
+    "mostrar no celular"
+   ],
+   "modos": [
+    "cheia",
+    "dividido"
+   ],
+   "dur": 6.5,
+   "campos": [
+    "titulo",
+    "destaque",
+    "tela{sub,titulo,rotulo,prefixo,valor,casas,selo,serie[]}",
+    "avisos[[titulo,sub]x3]",
+    "tempos{conta[2],avisos[3]}"
+   ]
+  },
+  {
+   "id": "m32",
+   "arquivo": "m32-grafico-vidro-3d.html",
+   "nome": "Gráfico de vidro 3D · barras que crescem",
+   "familia": "dados",
+   "motor": "three",
+   "tecnicas": [
+    "3D-REAL",
+    "VIDRO",
+    "SOMBRA",
+    "ORBITA",
+    "CONTADOR"
+   ],
+   "gatilhos": [
+    "cresceu",
+    "em 5 meses",
+    "faturamento subiu",
+    "comparando os meses",
+    "de tanto para tanto"
+   ],
+   "modos": [
+    "cheia",
+    "dividido"
+   ],
+   "dur": 6.5,
+   "campos": [
+    "titulo",
+    "destaque",
+    "prefixo",
+    "sufixo",
+    "casas",
+    "barras[[rotulo,valor]] (a última acende)",
+    "inicio",
+    "passo"
+   ]
+  },
+  {
+   "id": "m33",
+   "arquivo": "m33-posts-orbita-3d.html",
+   "nome": "Posts em órbita 3D · o post que explodiu",
+   "familia": "prova-social",
+   "motor": "three",
+   "tecnicas": [
+    "3D-REAL",
+    "ANEL",
+    "MOLA",
+    "FOCO",
+    "CONTADOR"
+   ],
+   "gatilhos": [
+    "mostra os bastidores",
+    "esse post explodiu",
+    "bateu 20 mil visualizações",
+    "meus trabalhos",
+    "portfólio"
+   ],
+   "modos": [
+    "cheia",
+    "dividido"
+   ],
+   "dur": 6.5,
+   "campos": [
+    "titulo",
+    "destaque",
+    "perfil",
+    "posts[{img,legenda}] (o 1º vem para a frente)",
+    "destaque_post{rotulo,valor,casas}",
+    "pousa"
+   ]
+  },
+  {
+   "id": "m34",
+   "arquivo": "m34-tv-intervalo-3d.html",
+   "nome": "TV de tubo 3D · intervalo comercial",
+   "familia": "conceito",
+   "motor": "three",
+   "tecnicas": [
+    "3D-REAL",
+    "CHIADO",
+    "TROCA-DE-CANAL"
+   ],
+   "gatilhos": [
+    "lembra da TV",
+    "novela",
+    "intervalo comercial",
+    "propaganda que interrompe",
+    "antes era assim"
+   ],
+   "modos": [
+    "cheia",
+    "dividido"
+   ],
+   "dur": 7.4,
+   "campos": [
+    "titulo1",
+    "destaque1",
+    "titulo2",
+    "destaque2",
+    "programa{sub,titulo,hora}",
+    "intervalo{l1,l2,sub}",
+    "troca"
+   ]
+  },
+  {
+   "id": "m35",
+   "arquivo": "m35-comentario-vira-dm.html",
+   "nome": "Comentário vira DM · palavra-chave",
+   "familia": "cta",
+   "motor": "gsap",
+   "tecnicas": [
+    "DIGITA",
+    "SETA-DESENHA",
+    "VOO",
+    "TOQUE"
+   ],
+   "gatilhos": [
+    "comenta ESTÚDIO que eu te mando",
+    "te mando o link",
+    "link na DM",
+    "comente a palavra"
+   ],
+   "modos": [
+    "cheia",
+    "dividido"
+   ],
+   "dur": 5.2,
+   "campos": [
+    "titulo",
+    "destaque",
+    "palavra (a palavra que a pessoa pede no comentário)",
+    "seguidor",
+    "usuario",
+    "nome",
+    "resposta",
+    "link{titulo,url}",
+    "tDigita",
+    "tVoa",
+    "tLink",
+    "tToque"
+   ]
+  },
+  {
+   "id": "m36",
+   "arquivo": "m36-cartao-criador-3d.html",
+   "nome": "Cartão do criador 3D · conquista",
+   "familia": "prova-social",
+   "motor": "gsap",
+   "tecnicas": [
+    "3D-CSS",
+    "INCLINA",
+    "BRILHO",
+    "CONTADOR"
+   ],
+   "gatilhos": [
+    "bati 100 mil seguidores",
+    "mil seguidores",
+    "minha conquista",
+    "cheguei a"
+   ],
+   "modos": [
+    "cheia",
+    "dividido"
+   ],
+   "dur": 5,
+   "campos": [
+    "titulo",
+    "destaque",
+    "marca",
+    "valor",
+    "casas",
+    "prefixo",
+    "sufixo (K, mil, mi)",
+    "rotulo",
+    "usuario",
+    "rodape",
+    "tConta"
+   ]
+  },
+  {
+   "id": "m37",
+   "arquivo": "m37-terminal-claude.html",
+   "nome": "Terminal do Claude · comando que executa",
+   "familia": "ia",
+   "motor": "gsap",
+   "tecnicas": [
+    "DIGITA",
+    "CHECK",
+    "PROGRESSO"
+   ],
+   "gatilhos": [
+    "usei o Claude",
+    "automatizei",
+    "com código",
+    "no terminal",
+    "automação"
+   ],
+   "modos": [
+    "cheia",
+    "dividido"
+   ],
+   "dur": 5.4,
+   "campos": [
+    "titulo",
+    "destaque",
+    "pasta",
+    "cabecalho",
+    "sub",
+    "comando (da fala)",
+    "linhas[até 5]",
+    "final",
+    "tDigita",
+    "tLinhas",
+    "passo"
+   ]
+  },
+  {
+   "id": "m38",
+   "arquivo": "m38-painel-numeros.html",
+   "nome": "Painel de números · bento",
+   "familia": "dados",
+   "motor": "gsap",
+   "tecnicas": [
+    "BENTO",
+    "CONTADOR",
+    "LINHA-DESENHA"
+   ],
+   "gatilhos": [
+    "resultado do mês",
+    "as métricas",
+    "visualizações e seguidores",
+    "faturei X e vendi Y"
+   ],
+   "modos": [
+    "cheia",
+    "dividido"
+   ],
+   "dur": 5.4,
+   "campos": [
+    "titulo",
+    "destaque",
+    "principal{rotulo,valor,casas,prefixo ('R$' só se for dinheiro),sufixo,selo}",
+    "serie[]",
+    "blocos[3]{rotulo,valor,casas,prefixo,sufixo}",
+    "tConta"
+   ]
+  },
+  {
+   "id": "m39",
+   "arquivo": "m39-etiqueta-nome.html",
+   "nome": "Etiqueta de nome · vidro",
+   "familia": "apresentacao",
+   "motor": "gsap",
+   "tecnicas": [
+    "VIDRO",
+    "DESLIZA",
+    "MASCARA"
+   ],
+   "gatilhos": [
+    "eu sou o Rafael",
+    "meu nome é",
+    "prazer, sou"
+   ],
+   "modos": [
+    "transparente",
+    "cheia"
+   ],
+   "dur": 5,
+   "campos": [
+    "nome",
+    "funcao",
+    "foto (opcional)",
+    "y (altura, padrão 1190)",
+    "tSai"
+   ]
+  }
+ ]
+}

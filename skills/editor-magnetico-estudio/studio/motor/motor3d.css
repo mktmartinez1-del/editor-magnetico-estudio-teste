@@ -1,0 +1,64 @@
+/* Editor Magnético Studio · motor 3D (estilo câmera + dispositivos 3D + profundidade)
+   Cores vêm do tema (variáveis CSS que motor3d.js aplica a partir de temas3d.json). */
+@font-face{font-family:M;src:url(../../assets/fonts/Manrope.ttf);font-weight:200 800}
+@font-face{font-family:S;src:url(../../assets/fonts/InstrumentSerif-Italic.ttf);font-style:italic}
+@font-face{font-family:Inter;src:url(../../assets/fonts/Inter.ttf);font-weight:100 900}
+html,body{margin:0;background:#000;overflow:hidden}
+*{box-sizing:border-box}
+#stage{position:relative;width:1080px;height:1920px;overflow:hidden;background:var(--bg);font-family:M,system-ui,sans-serif;color:var(--ink);-webkit-font-smoothing:antialiased}
+.abs{position:absolute}
+.se{font-family:S,serif;font-style:italic;font-weight:400;letter-spacing:-.01em}
+/* fonte:'uma' no CONTEUDO: o destaque fica na mesma fonte do resto, sem serifa itálica */
+#stage.umafonte .se{font-family:inherit!important;font-style:normal!important;font-weight:800!important;letter-spacing:-.04em;font-size:108%!important}
+#stage.umafonte .fim span,#stage.umafonte #fr .d,#stage.umafonte .fc.mono b,#stage.umafonte #wd{font-style:normal!important;font-weight:800!important;letter-spacing:-.04em}
+.ac{color:var(--ac)}
+.sub{color:var(--sub)}
+/* fundo */
+#bg2{position:absolute;inset:0;background:radial-gradient(ellipse 90% 70% at 50% 40%,var(--bg2) 0%,var(--bg) 75%)}
+#dots{position:absolute;inset:-200px;background-image:radial-gradient(var(--dot) 2px,transparent 2.5px);background-size:44px 44px}
+.glow{position:absolute;border-radius:50%;filter:blur(120px);pointer-events:none}
+#vig{position:absolute;inset:0;background:radial-gradient(ellipse 78% 62% at 50% 46%,transparent 42%,var(--vig) 100%);pointer-events:none;z-index:80}
+#dofT,#dofB{position:absolute;left:0;width:1080px;backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);pointer-events:none;z-index:79;opacity:0}
+#dofT{top:0;height:720px;-webkit-mask-image:linear-gradient(#000 0%,#000 25%,transparent 100%)}
+#dofB{top:1200px;height:720px;-webkit-mask-image:linear-gradient(transparent 0%,#000 75%,#000 100%)}
+/* mundo 3D */
+#world{position:absolute;inset:0;perspective:2300px;perspective-origin:540px 930px}
+.obj{position:absolute;left:540px;top:930px;transform-style:preserve-3d;width:0;height:0}
+/* celular */
+.ph{position:absolute;left:-270px;top:-556px;width:540px;height:1112px;transform-style:preserve-3d}
+.bez{position:absolute;inset:0;border-radius:92px;background:var(--bez);box-shadow:var(--devsh),0 0 0 2px var(--bezline) inset}
+.scr{position:absolute;left:24px;top:24px;width:492px;height:1064px;border-radius:72px;overflow:hidden;background:var(--scr)}
+.isl{position:absolute;left:186px;top:20px;width:120px;height:36px;border-radius:18px;background:#070707;z-index:20}
+.sb{position:absolute;left:52px;top:24px;font-size:24px;font-weight:800;z-index:19;color:var(--scrInk)}
+.sbr{position:absolute;right:46px;top:30px;width:70px;height:18px;z-index:19;background:linear-gradient(90deg,var(--scrInk) 0 40px,transparent 40px 46px,var(--scrInk) 46px 70px);border-radius:4px}
+.spec{position:absolute;inset:0;z-index:30;mix-blend-mode:screen;pointer-events:none}
+.view{position:absolute;inset:0;color:var(--scrInk)}
+/* notebook */
+.lap{position:absolute;transform-style:preserve-3d}
+.lid{position:absolute;left:-470px;top:-600px;width:940px;height:600px;transform-origin:50% 100%;transform-style:preserve-3d}
+.lidb{position:absolute;inset:0;border-radius:34px;background:var(--bez);box-shadow:0 0 0 2px var(--bezline) inset}
+.lscr{position:absolute;left:18px;top:18px;right:18px;bottom:30px;border-radius:18px;overflow:hidden;background:var(--scr);color:var(--scrInk)}
+.base{position:absolute;left:-520px;top:-4px;width:1040px;height:620px;transform:rotateX(90deg);transform-origin:50% 0;border-radius:0 0 40px 40px;background:var(--bez);box-shadow:0 0 0 2px var(--bezline) inset}
+.base:before{content:'';position:absolute;left:70px;top:46px;right:70px;height:300px;border-radius:14px;background:repeating-linear-gradient(90deg,rgba(255,255,255,.10) 0 52px,transparent 52px 60px),repeating-linear-gradient(0deg,rgba(0,0,0,.25) 0 6px,transparent 6px 60px);opacity:.6}
+.base:after{content:'';position:absolute;left:330px;top:400px;width:380px;height:190px;border-radius:16px;background:rgba(255,255,255,.06);box-shadow:0 0 0 2px rgba(255,255,255,.08) inset}
+.lscr{backface-visibility:hidden;transform:translateZ(1px)}
+/* cartões e UI */
+.card{position:absolute;border-radius:40px;background:var(--card);box-shadow:var(--cardsh);border:1px solid var(--cardline)}
+.dot{width:22px;height:22px;border-radius:7px;background:linear-gradient(135deg,var(--ac2),var(--ac));box-shadow:0 4px 14px var(--acglow)}
+.btn{display:flex;align-items:center;justify-content:center;gap:18px;border-radius:999px;background:var(--ac);color:var(--onac);font-weight:800;letter-spacing:-.02em;box-shadow:0 22px 60px var(--acglow)}
+.chip{display:inline-block;padding:10px 20px;border-radius:22px;background:var(--chip);font-size:22px;font-weight:700;color:var(--sub)}
+.car{display:inline-block;width:5px;height:.95em;background:var(--ac);vertical-align:-.12em;margin-left:4px;border-radius:2px}
+.tap{position:absolute;width:100px;height:100px;margin:-50px 0 0 -50px;border-radius:50%;background:var(--tap);z-index:40;pointer-events:none}
+.ring{position:absolute;width:100px;height:100px;margin:-50px 0 0 -50px;border-radius:50%;border:5px solid var(--ac);z-index:40;pointer-events:none}
+.kt{position:absolute;left:60px;width:960px;text-align:center;z-index:82}
+.kt span{display:inline-block}
+.icon{position:absolute;background-size:contain;background-repeat:no-repeat;background-position:center}
+#cap{position:absolute;left:60px;width:960px;top:1450px;text-align:center;z-index:85}
+#cap span{display:inline-block;padding:16px 30px;border-radius:26px;background:var(--capbg);box-shadow:0 14px 36px rgba(0,0,0,.16);font-size:40px;font-weight:800;letter-spacing:-.025em;color:var(--capink)}
+#flash{position:absolute;inset:0;background:radial-gradient(ellipse 75% 55% at 50% 45%,rgba(255,255,255,.95),color-mix(in srgb,var(--ac2) 60%,transparent) 45%,transparent 85%);mix-blend-mode:screen;pointer-events:none;z-index:95;opacity:0}
+
+#cena{position:absolute;left:0;top:0;width:1080px;height:1920px}
+#stage.f-transparente{background:transparent}
+#stage.f-transparente #bg2,#stage.f-transparente #dots,#stage.f-transparente .glow,#stage.f-transparente #vig,#stage.f-transparente #dofT,#stage.f-transparente #dofB{display:none}
+#stage.f-metade #dofT{height:360px}#stage.f-metade #dofB{top:600px;height:360px}
+html.alpha,html.alpha body{background:transparent}

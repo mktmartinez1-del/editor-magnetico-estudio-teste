@@ -1,0 +1,7 @@
+{
+  "name": "editor-magnetico-estudio",
+  "version": "1.4.0-teste",
+  "description": "Editor Magnético Estúdio (Método Constancy): tudo do Editor Magnético mais 29 motions 3D, formatos de Reels e cortes automáticos de vídeo longo. Edita no seu computador.",
+  "author": { "name": "Rafael Martinez · Método Constancy" },
+  "keywords": ["video", "reels", "motion", "cortes", "copy-magnetica", "constancy"]
+}

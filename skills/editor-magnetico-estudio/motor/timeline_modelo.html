@@ -1,0 +1,832 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Editor Magnético Estúdio · Ajustes</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet">
+<style>
+/* Editor Magnético Estúdio · página de aprovação no estilo de mesa de edição (ANTES × DEPOIS + linha do tempo em faixas) */
+:root{
+  --bg:#090B0A; --fundo2:#0c0f0c; --painel:#111411; --painel2:#171b17; --linha:#232823; --linha2:#2e342e;
+  --texto:#E7E9EC; --suave:#A4AAB2; --fraco:#6b786b; --mono:ui-monospace,"SF Mono",Menlo,Consolas,monospace;
+  --lima:#CEFA20; --ouro:#CEFA20; --ouro2:#b4e012; --ok:#CEFA20; --alerta:#ff7a6b; --novo:#CEFA20; --depois:#CEFA20; --azul:#CEFA20;
+  --clip:#E7E9EC; --clip2:#cad1ca; --clipT:#090B0A; --cinza:#dadfda; --cinza2:#b4bfb4;
+  --c-f:#CEFA20; --c-m:#E7E9EC; --c-r:#ff7a6b; --c-p:#A4AAB2; --c-b:#8fd3c0;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{background:var(--bg);color:var(--texto);font-family:Inter,Arial,system-ui,sans-serif}
+body{min-height:100vh;background:radial-gradient(1200px 500px at 50% -260px,#242a23 0%,transparent 70%),var(--bg)}
+button{font:inherit;color:inherit;cursor:pointer;border:0;background:none}
+input,textarea{font:inherit;color:var(--texto)}
+.serif{font-family:"Instrument Serif",serif;font-weight:400}
+.mono{font-family:var(--mono);font-variant-numeric:tabular-nums}
+
+/* ---------- barra do estúdio ---------- */
+.barra{display:flex;align-items:center;gap:22px;padding:12px 20px;border-bottom:1px solid var(--linha);background:rgba(9,11,10,.85);backdrop-filter:blur(10px);position:sticky;top:0;z-index:8}
+.logo{display:flex;align-items:center;gap:10px;font-size:19px;font-weight:800;letter-spacing:-.01em;white-space:nowrap}
+.logo svg.marca{height:44px;width:auto;display:block}
+.logo span{color:var(--suave);font-weight:500}
+.chips{display:flex;gap:6px;flex-wrap:wrap}
+.chip{font-size:12px;font-weight:600;padding:5px 10px;border-radius:8px;color:var(--suave);white-space:nowrap}
+.chip b{color:var(--texto);font-weight:700}
+.projeto{flex:1;text-align:center;font-size:15px;font-weight:700;color:#d4dad4;min-width:160px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.status{display:inline-flex;align-items:center;gap:7px;padding:7px 13px;border-radius:10px;font-size:13px;font-weight:800;color:var(--ok);border:1.5px solid color-mix(in srgb,var(--ok) 55%,transparent);background:color-mix(in srgb,var(--ok) 8%,transparent);white-space:nowrap}
+.status.pend{color:var(--ouro);border-color:color-mix(in srgb,var(--ouro) 55%,transparent);background:color-mix(in srgb,var(--ouro) 8%,transparent)}
+
+/* ---------- mesa ---------- */
+.mesa{display:grid;grid-template-columns:400px minmax(0,1fr);gap:12px;padding:12px 16px 0;height:max(520px,calc(100vh - 470px))}
+.pn{background:var(--painel);border:1px solid var(--linha);border-radius:14px;display:flex;flex-direction:column;min-width:0;overflow:hidden}
+.pn-topo{display:flex;align-items:center;gap:10px;padding:11px 14px;border-bottom:1px solid var(--linha);font-size:13px;font-weight:800;letter-spacing:.04em;text-transform:uppercase}
+.pn-topo .dir{margin-left:auto;font-weight:600;text-transform:none;letter-spacing:0;color:var(--suave)}
+.pn-topo .vivo{color:var(--depois)}
+.pn-topo .vivo::before{content:"●";margin:0 6px 0 2px;font-size:10px;vertical-align:1px;animation:pisca 1.4s infinite}
+@keyframes pisca{50%{opacity:.25}}
+.esq{display:flex;flex-direction:column;gap:12px;min-width:0;min-height:0}
+.esq>.pn:first-child{flex:1;min-height:0}
+.balao{margin:10px 14px 2px;align-self:flex-end;max-width:92%;font-size:13px;color:#dae0da;background:var(--painel2);border:1px solid var(--linha);border-radius:12px;padding:9px 12px;display:flex;gap:8px;align-items:center}
+.balao i{font-style:normal;font-family:var(--mono);font-size:11px;padding:3px 7px;border-radius:6px;background:#0e110e;color:var(--suave)}
+.feito{display:flex;gap:8px;align-items:flex-start;margin:8px 14px 0;font-size:13px;line-height:1.5}
+.feito .ok{display:inline-block;font-size:11px;font-weight:800;padding:2px 7px;border-radius:6px;color:var(--ok);border:1px solid color-mix(in srgb,var(--ok) 50%,transparent);margin-left:4px;white-space:nowrap}
+.feito p{color:var(--suave);font-size:12.5px}
+.lista{overflow:auto;display:flex;flex-direction:column;gap:8px;padding:10px 14px 14px;flex:1;min-height:0}
+.lista::-webkit-scrollbar{width:8px}.lista::-webkit-scrollbar-thumb{background:#30382f;border-radius:8px}
+
+.fonte{position:relative;display:flex;justify-content:center;padding:10px;background:#0d0f0d}
+.fonte video{height:150px;aspect-ratio:9/16;object-fit:cover;border-radius:6px;background:#000;filter:grayscale(1) contrast(1.05) brightness(.9)}
+.tag-a,.tag-d{position:absolute;font-size:11px;font-weight:800;letter-spacing:.08em;padding:4px 9px;border-radius:6px}
+.tag-a{background:rgba(9,11,10,.85);color:#eceeec;border:1px solid #3f493f}
+.tag-d{background:var(--depois);color:#090B0A}
+
+.prog{min-height:0}
+.palco{position:relative;flex:1;min-height:0;display:flex;align-items:center;justify-content:center;padding:12px;background:#0d0f0d}
+.tela{position:relative;height:100%;max-height:900px;aspect-ratio:9/16}
+.tela video{width:100%;height:100%;object-fit:cover;border-radius:8px;background:#000;display:block;box-shadow:0 30px 80px rgba(0,0,0,.55)}
+.tela .tag-d{top:12px;left:12px}
+.zona{position:absolute;inset:0;border-radius:8px;pointer-events:none;opacity:0;transition:opacity .2s}
+.zona.on{opacity:1}
+.zona::before,.zona::after{content:"";position:absolute;left:0;right:0;background:repeating-linear-gradient(45deg,rgba(255,122,107,.22) 0 6px,transparent 6px 12px)}
+.zona::before{top:0;height:13%}
+.zona::after{bottom:0;height:22%}
+.zona span{position:absolute;right:0;top:52%;bottom:22%;width:15%;background:repeating-linear-gradient(45deg,rgba(255,122,107,.22) 0 6px,transparent 6px 12px)}
+.selo{position:absolute;bottom:12px;left:12px;font-size:11px;font-weight:700;padding:5px 9px;border-radius:6px;background:rgba(0,0,0,.65);backdrop-filter:blur(6px);color:var(--clip);opacity:0;transition:opacity .2s;max-width:calc(100% - 24px);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.selo.on{opacity:1}
+.comandos{display:flex;align-items:center;gap:8px;padding:8px 14px;border-top:1px solid var(--linha);flex-wrap:wrap}
+.bt{display:inline-flex;align-items:center;gap:7px;padding:8px 12px;border-radius:10px;background:var(--painel2);border:1px solid var(--linha);font-size:12.5px;font-weight:700;transition:border-color .15s,background .15s,color .15s;white-space:nowrap}
+.bt:hover{border-color:#424d42}
+.bt.play{width:40px;height:40px;justify-content:center;padding:0;border-radius:50%;background:var(--texto);color:#000;font-size:14px}
+.bt.mini{padding:6px 10px;font-size:12px}
+.bt.on{border-color:var(--alerta);color:var(--alerta)}
+.bt.add{border-color:color-mix(in srgb,var(--novo) 50%,transparent);color:var(--novo)}
+.bt.add:hover{background:color-mix(in srgb,var(--novo) 10%,transparent)}
+.comandos .esp{flex:1}
+
+/* cartões de motion (painel da esquerda) */
+.mo{display:grid;grid-template-columns:44px 1fr;gap:12px;padding:10px;border-radius:12px;background:var(--painel2);border:1px solid var(--linha);cursor:pointer;transition:border-color .15s,background .15s,opacity .15s}
+.mo:hover{border-color:#3d473d}
+.mo.ativa{border-color:var(--clip);background:linear-gradient(90deg,#242b24,var(--painel2))}
+.mo.removido{opacity:.55}
+.mo.removido h3{text-decoration:line-through}
+.mo img,.mo .sem{width:44px;height:78px;object-fit:cover;border-radius:7px;background:#000;display:block}
+.mo .sem{display:flex;align-items:center;justify-content:center;font-size:20px;color:var(--novo);background:color-mix(in srgb,var(--novo) 10%,#000);border:1px dashed color-mix(in srgb,var(--novo) 50%,transparent)}
+.mo .t{display:flex;align-items:center;gap:8px;font-size:11.5px;color:var(--suave);font-weight:600;margin-bottom:4px;flex-wrap:wrap;font-family:var(--mono)}
+.mo .tag{font-family:Inter,Arial,sans-serif;color:var(--cor);border:1px solid color-mix(in srgb,var(--cor) 45%,transparent);padding:1px 7px;border-radius:999px;font-size:10.5px}
+.mo h3{font-size:14.5px;font-weight:700;margin-bottom:2px;line-height:1.25}
+.mo .d{font-size:12.5px;color:var(--suave);line-height:1.4}
+.acoes{display:flex;gap:5px;flex-wrap:wrap;margin-top:8px}
+.acoes .bt.sel{border-color:var(--ouro);color:var(--ouro);background:color-mix(in srgb,var(--ouro) 8%,transparent)}
+.acoes .bt.rem.sel{border-color:var(--alerta);color:var(--alerta);background:color-mix(in srgb,var(--alerta) 8%,transparent)}
+.estado{display:none;margin-top:8px;font-size:12.5px;font-weight:700;padding:7px 9px;border-radius:9px;background:#111311;border:1px solid var(--linha)}
+.estado.on{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.estado .x{margin-left:auto;font-size:12px;color:var(--suave);text-decoration:underline}
+.campo{display:none;margin-top:8px}
+.campo.on{display:block}
+.campo input,.campo textarea{width:100%;background:#0e110e;border:1px solid var(--linha);border-radius:9px;font-size:13px;padding:9px;outline:none}
+.campo input:focus,.campo textarea:focus{border-color:#4c594c}
+.campo textarea{min-height:58px;resize:vertical}
+.secao{font-size:11px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:var(--fraco);margin:8px 0 0}
+.nota-geral{display:grid;grid-template-columns:auto 1fr auto;gap:10px;align-items:center;padding:9px 11px;border-radius:10px;background:var(--painel2);border:1px dashed #404b3f;font-size:13px}
+.nota-geral b{color:var(--alerta);font-family:var(--mono);font-size:12px}
+.nota-geral input{background:transparent;border:0;outline:none;width:100%}
+.mo.leg{--cor:#fff}
+.mo.leg .sem,.mo.leg video.thumb{width:44px;height:44px;border-radius:8px;object-fit:cover}
+.mo video.thumb{width:44px;height:78px;object-fit:cover;border-radius:7px;background:#000;display:block}
+
+/* referência arrastada */
+.solta-ref{border:1.5px dashed color-mix(in srgb,var(--novo) 55%,transparent);border-radius:10px;padding:9px;background:color-mix(in srgb,var(--novo) 6%,transparent);transition:background .15s,border-color .15s}
+.solta-ref.sobre{background:color-mix(in srgb,var(--novo) 16%,transparent);border-color:var(--novo)}
+.solta-ref .linha{display:flex;gap:8px;align-items:center}
+.solta-ref input{flex:1;background:#0e110e;border:1px solid var(--linha);border-radius:9px;font-size:13px;padding:9px;outline:none}
+.solta-ref .dica{font-size:12px;color:var(--suave);margin-top:6px}
+.solta-ref .dica b{color:var(--novo)}
+.refprev{display:none;align-items:center;gap:10px;margin-top:8px;font-size:12px;color:var(--suave)}
+.refprev.on{display:flex}
+.refprev img,.refprev video{width:44px;height:60px;object-fit:cover;border-radius:8px;background:#000}
+.refprev .x{margin-left:auto;text-decoration:underline}
+
+/* ---------- linha do tempo em faixas ---------- */
+.tl{margin:12px 16px 0;background:var(--painel);border:1px solid var(--linha);border-radius:14px;overflow:hidden}
+.tl-abas{display:flex;align-items:center;gap:16px;padding:10px 16px;border-bottom:1px solid var(--linha);font-size:13px}
+.tl-abas b{font-weight:800}
+.tl-abas .x{color:var(--fraco)}
+.tl-abas .sq{color:var(--suave)}
+.tl-abas .dir{margin-left:auto;display:flex;align-items:center;gap:12px;color:var(--suave);font-size:12px;flex-wrap:wrap}
+.tl-abas input[type=range]{accent-color:var(--azul);width:110px}
+.leg{display:flex;gap:10px;flex-wrap:wrap}
+.leg span{display:inline-flex;align-items:center;gap:5px}
+.leg i{width:10px;height:10px;border-radius:3px;background:var(--c)}
+.grade-tl{display:grid;grid-template-columns:164px 1fr}
+.cab{display:flex;flex-direction:column}
+.tc{height:28px;display:flex;align-items:center;padding-left:14px;font-family:var(--mono);font-size:15px;color:var(--azul);border-bottom:1px solid var(--linha);letter-spacing:.02em}
+.rot{display:flex;align-items:center;gap:6px;padding:0 8px 0 12px;border-bottom:1px solid #1b201b;font-size:12px;font-weight:700;color:var(--suave);height:var(--h)}
+.rot .cd{font-family:var(--mono);font-size:11px;font-weight:700;color:#d3d9d3;min-width:22px}
+.rot .cd.on{background:#CEFA20;color:#090B0A;border-radius:5px;padding:2px 5px}
+.rot svg{width:12px;height:12px;opacity:.55;flex:none}
+.rot .nm{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.rot.rl{cursor:pointer}.rot.rl:hover .nm{color:var(--ouro)}
+.rolar{overflow-x:auto;overflow-y:hidden;position:relative}
+.rolar::-webkit-scrollbar{height:9px}.rolar::-webkit-scrollbar-thumb{background:#30382f;border-radius:8px}
+.trilhos{position:relative;min-width:100%;cursor:pointer;user-select:none}
+.regua{height:28px;position:relative;border-bottom:1px solid var(--linha)}
+.regua span{position:absolute;top:8px;font-size:10px;color:var(--fraco);font-family:var(--mono);padding-left:5px;white-space:nowrap}
+.regua i{position:absolute;bottom:0;width:1px;height:6px;background:#374137}
+.regua i.g{height:28px;background:#293029}
+.pista{height:var(--h);position:relative;border-bottom:1px solid #1b201b}
+.clip{position:absolute;top:4px;bottom:4px;border-radius:5px;padding:0 7px;font-size:11.5px;font-weight:700;display:flex;align-items:flex-start;padding-top:4px;gap:5px;overflow:hidden;white-space:nowrap;color:var(--clipT);background:linear-gradient(180deg,var(--clip),var(--clip2));border:1px solid rgba(255,255,255,.35);transition:filter .15s,box-shadow .15s,background .15s}
+#pMotion .clip{min-width:92px}#pMotion .clip:hover,#pTxt .clip:hover{z-index:4;overflow:visible}
+.clip span{overflow:hidden;text-overflow:ellipsis}
+.clip:hover{filter:brightness(1.08)}
+.clip.cz{background:linear-gradient(180deg,var(--cinza),var(--cinza2))}
+.clip.az{background:linear-gradient(180deg,#b1bdb1,#7e917e);color:#fff;border-color:rgba(255,255,255,.25)}
+.clip.ativa{background:#fff;color:#0e110e;box-shadow:0 0 0 2px #fff,0 0 18px rgba(255,255,255,.35)}
+.clip .k{width:6px;height:6px;border-radius:2px;background:var(--cor);margin-top:4px;flex:none}
+.clip.rem{background:repeating-linear-gradient(45deg,#2d352d 0 6px,#242a23 6px 12px);color:var(--alerta);border:1px solid color-mix(in srgb,var(--alerta) 50%,transparent)}
+.clip.troca{box-shadow:inset 0 0 0 2px var(--ouro)}
+.clip.novo{background:color-mix(in srgb,var(--novo) 18%,#121511);color:var(--novo);border:1.5px dashed var(--novo)}
+.frase{position:absolute;top:6px;bottom:6px;border-radius:4px;background:#212721;border:1px solid #333b33;font-size:10px;color:#c9d1c8;padding:0 5px;display:flex;align-items:center;overflow:hidden;white-space:nowrap}
+.frase.ativa{background:#fff;border-color:#fff;color:#0e110e}
+.pista.muda .frase{border-color:var(--ouro);background:#1d2309}
+.v1{position:absolute;top:4px;bottom:4px;left:0;right:0;border-radius:5px;border:1.5px solid #eef0ee;background:#111311;overflow:hidden}
+.v1 .rot1{position:absolute;top:0;left:0;right:0;height:15px;font-size:10px;font-weight:800;color:#CEFA20;background:#151a12;padding:1px 6px;font-family:var(--mono);z-index:1}
+.v1 .img{position:absolute;top:15px;bottom:0;left:0;right:0;background-size:100% 100%;opacity:.95}
+.corte{position:absolute;top:15px;bottom:0;width:2px;background:var(--alerta);z-index:2}
+.a1{position:absolute;top:4px;bottom:4px;left:0;right:0;border-radius:5px;background:linear-gradient(180deg,#637463,#515f51);overflow:hidden}
+.a1 .rot1{position:absolute;top:1px;left:6px;font-size:10px;font-weight:800;color:#f3f5f3;font-family:var(--mono);z-index:1}
+.a1 canvas{position:absolute;inset:0;width:100%;height:100%}
+.som{position:absolute;top:6px;bottom:6px;min-width:10px;border-radius:4px;background:linear-gradient(180deg,#d1d7d1,#a2afa2);color:#0e110e;font-size:9.5px;font-weight:800;padding:2px 4px;overflow:hidden;white-space:nowrap}
+.musica{position:absolute;top:6px;bottom:6px;left:0;right:0;border-radius:5px;background:repeating-linear-gradient(90deg,#323b32 0 3px,transparent 3px 6px);font-size:11px;color:var(--suave);display:flex;align-items:center;padding-left:8px}
+.vazio{position:absolute;top:6px;bottom:6px;left:0;right:0;font-size:11px;color:var(--fraco);display:flex;align-items:center;padding-left:8px}
+.cabeca{position:absolute;top:0;bottom:0;width:2px;margin-left:-1px;background:var(--azul);pointer-events:none;box-shadow:0 0 10px rgba(206,250,32,.55);z-index:5}
+.cabeca::before{content:"";position:absolute;top:0;left:-7px;width:16px;height:12px;background:var(--azul);clip-path:polygon(0 0,100% 0,100% 45%,50% 100%,0 45%)}
+.pino{position:absolute;top:2px;width:14px;height:14px;margin-left:-7px;border-radius:50% 50% 50% 0;transform:rotate(-45deg);background:var(--alerta);z-index:4}
+
+/* cardápio */
+#card{width:min(980px,95vw);max-height:88vh;padding:0;overflow:hidden}
+#card[open]{display:flex;flex-direction:column}
+.card-topo{padding:20px 22px 12px;border-bottom:1px solid var(--linha)}
+.card-topo h3{font-size:26px}
+.card-topo p{color:var(--suave);font-size:13px;margin:4px 0 12px}
+.busca{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.busca input{flex:1;min-width:200px;background:#0e110e;border:1px solid var(--linha);border-radius:10px;padding:10px 12px;font-size:14px;outline:none}
+.filtros{display:flex;gap:6px;flex-wrap:wrap;margin-top:10px}
+.filtros button{font-size:12px;font-weight:700;padding:6px 10px;border-radius:999px;border:1px solid var(--linha);color:var(--suave)}
+.filtros button.sel{border-color:var(--ouro);color:var(--ouro)}
+.grade{overflow:auto;padding:16px 22px;display:grid;grid-template-columns:repeat(auto-fill,minmax(168px,1fr));gap:12px}
+.grade.qd{grid-template-columns:repeat(auto-fill,minmax(200px,1fr))}
+.item{text-align:left;padding:8px 8px 12px;border-radius:14px;background:var(--painel2);border:1px solid var(--linha);display:flex;flex-direction:column;gap:5px;transition:border-color .15s,transform .15s;position:relative}
+.item video,.item .sv{width:100%;aspect-ratio:9/16;object-fit:cover;border-radius:10px;background:#000;display:block;margin-bottom:4px}
+.grade.qd .item video,.grade.qd .item .sv{aspect-ratio:1/1}
+.item .g,.item b,.item span{padding:0 4px}
+.item.atual{border-color:var(--ouro)}
+.item.atual::after{content:"atual";position:absolute;margin:10px;font-size:11px;font-weight:800;padding:3px 8px;border-radius:999px;background:var(--ouro);color:#000}
+.item.ref-card{grid-column:1/-1;padding:12px}
+.item:hover{border-color:var(--ouro);transform:translateY(-1px)}
+.item .g{font-size:11px;font-weight:700;color:var(--cor)}
+.item b{font-size:14px;line-height:1.25}
+.item span{font-size:12px;color:var(--suave);line-height:1.4}
+.card-pe{padding:12px 22px;border-top:1px solid var(--linha);display:flex;justify-content:space-between;align-items:center;gap:10px;font-size:12px;color:var(--fraco)}
+
+/* barra de aprovação */
+.aprovar{position:sticky;bottom:0;margin-top:12px;display:flex;align-items:center;gap:14px;padding:12px 20px;background:rgba(9,11,10,.92);backdrop-filter:blur(10px);border-top:1px solid var(--linha);flex-wrap:wrap;z-index:6}
+.aprovar .info{flex:1;font-size:14px;color:var(--suave)}
+.aprovar .info b{color:var(--texto)}
+.bt.grande{padding:12px 18px;border-radius:12px;font-size:14px}
+.bt.ouro{background:linear-gradient(135deg,var(--ouro),var(--ouro2));color:#090B0A;border:0}
+.bt.ouro:hover{filter:brightness(1.07)}
+.toast{position:fixed;left:50%;bottom:90px;transform:translateX(-50%) translateY(20px);background:var(--texto);color:#000;font-weight:700;font-size:14px;padding:12px 18px;border-radius:12px;opacity:0;transition:all .25s;pointer-events:none;z-index:20}
+.toast.on{opacity:1;transform:translateX(-50%)}
+dialog{margin:auto;background:var(--painel);color:var(--texto);border:1px solid var(--linha);border-radius:16px;padding:22px;width:min(560px,92vw)}
+dialog::backdrop{background:rgba(0,0,0,.65);backdrop-filter:blur(2px)}
+#dlg h3{font-size:22px;margin-bottom:6px}
+#dlg p{color:var(--suave);font-size:13px;margin-bottom:12px}
+#dlg textarea{width:100%;min-height:220px;background:#0e110e;border:1px solid var(--linha);border-radius:12px;padding:12px;font:13px/1.5 Manrope,sans-serif}
+#dlg .fim{display:flex;gap:10px;justify-content:flex-end;margin-top:12px}
+
+@media (max-width:1100px){
+  .mesa{grid-template-columns:1fr}
+  .lista{max-height:none;overflow:visible}
+  .tela{height:min(70vh,640px)}
+  .mesa{height:auto}
+  .esq>.pn:first-child{flex:none}
+  .lista{max-height:420px}
+  .chips{display:none}
+}
+@media (max-width:700px){
+  .grade-tl{grid-template-columns:96px 1fr}
+  .rot svg{display:none}
+  .barra{gap:10px;flex-wrap:wrap}
+  .projeto{text-align:left;order:3;flex-basis:100%}
+}
+.passos{display:flex;gap:14px;margin-left:18px;font-size:12.5px;font-weight:600;color:var(--suave)}
+.passos span{display:flex;align-items:center;gap:6px;white-space:nowrap}
+.passos b{display:inline-grid;place-items:center;width:19px;height:19px;border-radius:50%;background:var(--lima);color:#090B0A;font-size:11px;font-weight:800}
+.bt.ouro{background:var(--lima)!important;color:#090B0A!important}
+@media (max-width:1280px){.passos span:nth-child(2){display:none}}
+</style>
+</head>
+<body>
+<div class="barra">
+  <div class="logo"><svg xmlns="http://www.w3.org/2000/svg" viewBox="70 60 1170 300" class="marca" role="img" aria-label="Editor Magnético Estúdio"><g transform="translate(80 75) scale(.6)" fill="#CEFA20"><g id="ima"><path d="M352 0H224a224 224 0 0 0 0 448H352V345H244a121 121 0 0 1 0-242H352Z"/><rect x="371" width="93" height="103" rx="2"/><rect x="371" y="345" width="93" height="103" rx="2"/></g><path id="play" d="M297 151 Q297 135 311 143 L432 216 Q445 224 432 232 L311 305 Q297 313 297 297Z"/></g><g id="nome" transform="translate(812 121)" fill-rule="evenodd"><path fill="#E7E9EC" d="M-280.84 -0.17L-284.17 1.36L-286.49 4.05L-287.57 8.00L-287.12 11.78L-285.52 14.97L-282.79 17.20L-279.00 18.34L-275.06 18.23L-271.53 16.98L-268.76 14.77L-266.97 10.67L-267.06 6.70L-268.54 3.11L-271.21 0.77L-275.00 -0.48L-280.00 -0.37ZM284.17 -0.18L280.19 1.67L278.02 4.53L277.21 8.00L277.65 12.00L279.38 15.11L282.18 17.26L285.00 18.25L289.91 18.19L293.46 16.98L296.56 14.01L297.73 11.00L297.41 6.00L295.71 2.79L292.95 0.52L289.00 -0.58L285.00 -0.38ZM-311.00 1.58L-311.74 1.87L-312.09 3.02L-312.32 25.89L-313.62 26.08L-316.09 24.58L-321.06 22.70L-329.00 22.06L-333.00 22.49L-336.96 23.61L-343.35 27.10L-348.86 32.71L-352.07 39.30L-353.44 46.00L-353.19 55.95L-350.84 63.23L-346.89 69.36L-341.50 74.00L-334.82 77.19L-328.00 78.25L-321.00 77.52L-316.63 75.94L-312.08 72.71L-311.64 73.11L-311.54 76.00L-310.77 77.08L-295.01 77.19L-293.89 76.74L-293.56 75.00L-293.64 3.00L-294.21 1.78L-295.00 1.59L-310.00 1.48ZM206.07 1.56L204.98 2.45L200.68 10.15L197.97 15.45L197.74 16.82L199.00 17.30L209.85 17.25L211.45 15.93L221.98 3.48L222.16 2.23L207.00 1.40ZM-76.01 6.00L-91.00 6.14L-92.70 7.02L-92.86 75.00L-92.40 76.81L-91.83 77.16L-76.00 77.13L-74.83 76.76L-74.45 75.00L-74.38 41.00L-73.84 39.68L-72.86 40.24L-56.78 64.29L-55.00 64.92L-48.15 65.02L-45.93 63.62L-30.99 41.54L-29.10 39.63L-28.57 41.00L-28.21 76.78L-27.00 77.20L-11.20 77.10L-10.29 76.00L-9.95 67.00L-10.36 7.03L-12.00 6.11L-18.00 6.08L-27.00 6.13L-28.59 6.93L-50.84 40.76L-51.81 41.12L-73.93 7.38L-75.74 6.05ZM-411.98 6.36L-412.87 8.00L-412.89 12.00L-412.89 75.00L-412.42 76.80L-411.00 77.17L-356.35 77.03L-355.56 75.00L-355.53 63.00L-356.12 61.40L-392.00 61.11L-393.20 60.76L-393.59 59.00L-393.50 50.00L-392.82 48.81L-361.17 48.36L-360.60 47.00L-360.54 44.00L-360.62 36.00L-361.05 34.42L-362.15 33.91L-392.00 33.75L-393.45 32.93L-393.60 27.00L-393.42 23.11L-392.00 22.41L-356.20 22.18L-355.50 20.00L-355.56 8.00L-356.12 6.44L-411.00 6.17ZM-239.82 8.93L-254.33 10.20L-254.77 12.00L-254.95 22.71L-256.01 23.26L-262.00 23.46L-263.28 24.16L-263.36 36.00L-262.80 37.20L-256.00 37.54L-254.88 38.20L-254.48 64.00L-253.17 68.78L-250.97 72.46L-247.79 75.23L-242.97 77.28L-236.00 78.13L-228.00 77.46L-223.07 76.32L-221.69 74.95L-223.56 63.00L-224.19 61.80L-229.00 62.55L-233.00 62.54L-234.49 62.00L-236.01 60.53L-237.01 56.71L-237.03 38.24L-235.00 37.50L-224.00 37.49L-222.51 36.88L-222.40 25.00L-222.57 24.11L-224.00 23.42L-235.00 23.35L-236.66 22.95L-237.04 21.88L-237.23 10.00L-237.56 9.18L-239.00 8.82ZM252.01 8.86L243.00 9.46L241.45 10.13L240.93 22.37L239.91 23.25L234.00 23.41L232.35 24.10L232.11 36.00L233.07 37.32L240.00 37.58L241.08 38.22L241.56 65.00L242.66 68.90L244.96 72.56L248.16 75.35L253.00 77.34L259.19 78.01L267.00 77.46L272.88 76.35L273.43 75.85L273.46 73.00L272.04 63.28L271.00 61.99L267.00 62.57L262.19 62.20L259.60 59.88L258.80 57.00L258.81 38.17L260.00 37.51L271.00 37.53L272.74 37.12L273.15 35.00L273.03 24.24L271.00 23.42L259.22 23.15L258.78 22.00L258.52 9.08L257.00 8.44L253.00 8.75ZM78.11 21.96L72.14 22.79L66.49 24.98L60.71 29.21L57.07 33.62L54.88 38.22L53.40 44.00L53.01 50.41L53.95 56.66L55.91 61.69L59.18 66.30L63.39 70.07L67.16 72.28L74.00 74.33L82.00 74.56L87.84 73.25L93.98 69.97L94.29 73.00L93.92 76.25L92.61 79.12L90.65 81.09L88.00 82.38L84.00 83.29L78.00 83.30L73.00 82.34L64.04 78.81L62.17 80.74L56.39 90.00L57.15 91.35L61.06 93.45L69.00 96.37L75.00 97.50L85.00 97.76L94.00 96.44L100.41 93.97L103.41 91.93L106.44 88.92L108.94 85.39L110.12 82.77L111.93 74.00L112.02 24.24L110.00 23.33L96.00 23.42L94.79 24.17L94.72 26.00L94.06 27.18L88.00 23.45L85.00 22.51L79.00 21.93ZM330.06 21.97L324.00 22.52L319.13 23.73L313.11 26.54L308.56 30.06L305.72 33.21L302.92 38.28L301.38 43.00L300.53 50.00L300.91 54.81L302.64 60.96L304.94 65.60L308.51 69.98L313.68 73.90L319.02 76.39L323.00 77.54L330.00 78.21L338.00 77.44L341.86 76.28L348.84 72.41L352.21 68.99L342.81 57.68L341.31 57.87L337.40 60.94L334.79 62.16L329.00 62.73L326.23 62.14L323.15 60.42L321.09 58.38L319.65 55.92L318.68 52.00L318.82 47.04L320.31 42.87L322.56 40.07L327.12 37.75L333.00 37.50L336.82 38.76L341.98 42.21L346.84 37.32L352.19 30.80L351.91 29.59L350.33 28.13L344.80 24.80L338.00 22.62L331.00 21.97ZM-197.90 22.78L-203.94 24.60L-208.51 26.98L-213.41 31.11L-216.92 35.65L-219.29 40.13L-220.44 44.00L-221.00 49.99L-220.12 57.78L-218.19 62.78L-215.48 66.94L-211.61 71.08L-206.86 74.33L-199.76 77.09L-193.92 78.13L-189.00 78.23L-183.00 77.37L-177.07 75.37L-172.53 72.99L-168.07 69.44L-164.95 65.56L-162.63 60.94L-160.66 53.00L-160.59 48.00L-161.43 43.00L-162.69 39.12L-165.51 34.06L-170.42 28.93L-174.58 26.03L-180.10 23.72L-185.00 22.52L-191.00 22.11L-197.00 22.61ZM-126.77 22.90L-132.43 25.03L-138.80 30.34L-139.17 25.00L-140.03 23.38L-155.00 23.29L-156.35 24.10L-156.18 76.78L-155.00 77.22L-139.21 77.14L-138.42 75.00L-138.36 52.00L-136.95 46.58L-134.37 43.13L-130.83 40.73L-128.00 39.64L-121.00 38.60L-119.79 37.82L-119.43 23.08L-121.00 22.33L-126.00 22.71ZM13.17 22.85L4.17 25.74L1.56 27.01L0.48 28.09L0.85 29.72L5.77 38.79L6.99 39.32L14.13 36.79L18.29 35.97L21.94 35.90L25.00 36.46L27.77 37.79L29.73 39.79L30.63 42.00L30.46 44.80L30.03 45.11L23.00 43.53L12.00 43.53L6.24 44.88L1.06 47.51L-1.55 49.96L-3.09 52.34L-5.02 58.42L-4.96 63.29L-4.21 66.83L-3.00 69.50L-0.40 72.90L3.09 75.46L7.12 77.25L11.29 78.03L17.00 78.17L22.00 77.38L26.95 75.46L31.03 72.55L31.57 73.02L31.76 75.91L33.16 77.12L47.87 77.16L49.11 75.84L49.19 44.00L48.35 38.02L46.03 32.47L43.95 29.56L41.30 27.15L38.91 25.54L34.81 23.82L30.00 22.64L25.00 22.12L14.00 22.67ZM145.16 22.79L141.09 24.56L136.05 28.08L135.42 24.13L134.88 23.61L120.00 23.36L118.34 24.09L118.10 75.00L118.57 76.81L120.00 77.22L127.00 77.24L135.20 76.76L135.69 75.00L136.06 44.73L137.20 41.78L139.17 39.61L142.31 37.93L145.00 37.50L147.85 37.80L150.51 39.00L152.49 41.06L153.36 43.00L153.94 47.00L154.22 76.31L155.07 77.02L170.82 77.13L172.01 75.97L172.05 45.00L171.39 38.00L170.28 34.13L166.95 28.57L164.40 26.07L161.95 24.51L157.83 22.81L155.00 22.27L151.00 22.02L146.00 22.58ZM197.06 22.75L191.10 24.65L186.69 27.12L182.93 30.42L179.97 34.46L176.66 42.01L175.78 47.00L175.68 52.00L176.71 57.93L178.59 62.91L182.15 68.30L185.19 71.35L190.04 74.48L197.07 77.25L202.36 78.02L208.00 78.16L214.00 77.34L221.91 74.43L225.58 72.06L227.66 69.96L227.58 69.04L225.93 66.62L221.28 61.22L219.99 59.99L212.00 63.39L207.00 64.10L202.00 63.57L199.08 62.45L196.77 60.75L194.68 57.87L193.85 55.20L195.00 54.69L229.95 54.40L230.94 53.23L231.20 50.00L231.12 46.00L230.20 40.15L228.19 35.23L225.39 31.17L222.43 28.06L218.90 25.58L214.89 23.70L210.00 22.45L204.00 22.08L198.00 22.56ZM375.25 22.93L369.24 24.85L364.22 27.75L359.98 31.48L356.98 35.49L354.65 40.09L353.30 45.00L352.73 51.00L353.69 57.96L355.56 62.92L358.79 67.75L361.72 70.81L367.05 74.50L374.05 77.25L380.00 78.20L385.00 78.28L391.00 77.36L396.94 75.41L401.37 72.92L405.71 69.20L408.87 65.29L411.21 60.82L413.23 53.00L413.34 48.00L412.26 42.11L409.85 36.76L407.46 33.08L403.49 29.00L398.77 25.81L393.87 23.74L389.00 22.51L382.00 22.17L376.00 22.74ZM-285.76 23.81L-286.19 33.00L-286.11 75.84L-284.86 77.15L-269.13 77.16L-267.90 75.85L-267.93 24.22L-270.00 23.32L-285.00 23.51ZM279.05 23.50L278.19 25.00L278.25 76.00L279.18 77.12L294.90 77.13L296.01 76.65L296.41 75.00L296.28 24.15L295.00 23.43L280.00 23.32ZM201.16 35.79L198.53 37.02L195.92 39.36L194.11 42.75L194.20 44.23L213.87 44.36L214.33 43.87L213.91 41.71L212.46 39.11L210.88 37.55L207.00 35.66L202.00 35.60ZM-326.99 37.67L-331.36 40.15L-333.78 43.83L-335.13 49.00L-334.54 54.00L-332.18 58.76L-329.58 61.04L-326.00 62.49L-320.00 62.43L-316.05 60.48L-312.95 56.60L-311.36 51.00L-311.78 46.06L-313.54 42.10L-316.67 39.10L-320.00 37.59L-326.00 37.45ZM-194.77 37.88L-197.37 39.07L-199.64 40.89L-201.99 44.51L-203.00 49.46L-202.25 54.86L-200.04 58.57L-196.81 61.24L-193.00 62.56L-187.15 62.24L-182.76 59.76L-180.10 56.30L-178.62 52.00L-178.76 47.07L-180.79 42.23L-184.40 38.95L-189.00 37.42L-194.00 37.66ZM79.10 37.72L74.73 40.22L72.64 43.08L71.51 47.00L71.92 52.75L74.09 56.41L77.58 58.96L81.24 60.05L85.28 59.94L87.83 59.23L90.24 57.79L93.03 54.56L94.46 50.00L94.14 45.17L92.22 41.24L88.89 38.64L85.00 37.41L80.00 37.50ZM379.13 37.77L374.70 40.17L372.06 43.64L370.66 49.00L371.27 54.01L373.73 58.79L377.05 61.49L381.00 62.64L385.98 62.30L390.57 60.05L393.27 56.82L394.21 54.84L395.06 50.83L394.45 46.00L392.95 42.58L389.37 39.08L385.00 37.47L380.00 37.58ZM17.21 54.84L14.73 56.24L13.55 58.00L13.26 61.00L14.07 63.44L16.30 65.09L19.68 65.97L25.86 65.26L28.38 63.91L30.19 61.78L30.86 59.00L30.50 56.11L28.69 54.93L25.00 54.21L22.00 54.07L18.00 54.63Z"/><path fill="#A4AAB2" d="M-0.79 115.83L-6.00 123.50L-6.29 124.83L-5.00 125.31L0.86 125.26L8.82 117.31L9.21 116.18L8.84 115.80L0.00 115.72ZM-164.90 128.84L-168.75 129.90L-171.21 131.24L-175.16 135.25L-176.22 137.18L-177.08 141.09L-176.97 144.33L-176.10 147.72L-174.06 150.59L-170.70 153.11L-153.21 158.79L-151.38 161.00L-151.24 164.00L-152.03 165.50L-154.37 167.05L-161.00 167.71L-166.87 166.26L-172.43 162.96L-173.78 162.82L-178.07 168.41L-178.42 169.90L-175.77 172.18L-168.97 175.27L-162.00 176.42L-154.13 176.15L-147.66 173.91L-145.24 172.22L-142.94 169.59L-141.63 166.95L-140.79 163.00L-140.75 160.00L-141.48 157.00L-143.36 153.86L-147.24 150.86L-152.15 148.81L-161.91 146.27L-164.59 145.06L-166.31 142.94L-166.18 140.20L-163.81 137.79L-160.77 136.97L-158.00 136.88L-153.17 137.83L-147.97 140.57L-147.01 140.65L-145.85 139.72L-143.03 135.45L-142.68 134.13L-145.29 131.89L-150.07 129.75L-157.00 128.46L-164.00 128.68ZM223.23 128.93L218.00 130.47L214.14 132.59L210.37 135.87L207.72 139.18L205.68 143.10L204.49 147.00L203.88 152.00L204.67 159.00L206.62 163.89L208.52 166.94L211.91 170.60L215.28 173.13L220.09 175.28L224.03 176.18L229.00 176.54L233.92 176.18L238.55 175.02L243.32 172.89L247.33 169.84L251.04 165.54L253.14 161.76L254.52 157.00L254.42 147.00L253.29 143.13L250.85 138.71L246.46 134.04L242.92 131.54L238.90 129.75L234.00 128.66L229.00 128.37L224.00 128.77ZM-253.91 129.39L-254.66 131.00L-254.49 174.94L-253.00 175.77L-220.00 175.56L-218.98 174.69L-218.90 168.11L-219.38 167.02L-220.06 166.73L-242.00 166.79L-243.82 166.43L-244.26 165.00L-244.25 159.00L-243.79 156.75L-223.14 156.23L-222.28 155.00L-222.12 150.00L-222.47 148.17L-223.11 147.76L-242.00 147.76L-243.81 147.37L-244.26 146.00L-244.29 140.00L-243.81 138.68L-242.00 138.36L-220.13 138.25L-219.22 137.00L-219.38 130.04L-221.00 129.19L-253.00 129.19ZM-101.89 129.39L-102.56 131.00L-102.44 137.00L-101.80 138.20L-90.00 138.52L-88.67 139.15L-88.29 174.85L-87.00 175.62L-79.00 175.63L-78.21 175.30L-77.82 174.00L-77.97 139.73L-76.97 138.50L-76.00 138.37L-64.13 138.35L-63.36 137.00L-63.53 130.07L-65.00 129.24L-101.00 129.13ZM-21.86 129.49L-22.46 131.00L-22.40 158.00L-21.33 163.96L-19.54 168.02L-15.86 172.40L-10.81 175.17L-3.00 176.52L2.00 176.31L5.00 175.66L10.76 173.18L13.96 170.46L16.38 166.89L18.20 161.87L18.79 156.00L18.57 130.05L17.00 129.24L10.00 129.29L8.67 130.10L8.23 159.91L6.85 163.28L4.83 165.37L1.32 166.95L-2.00 167.38L-4.78 167.09L-8.08 165.58L-10.05 163.60L-11.31 160.94L-11.98 153.00L-11.91 130.22L-14.00 129.27L-21.00 129.25ZM63.23 129.76L62.87 140.00L63.24 175.22L65.00 175.70L85.00 175.56L88.66 175.04L93.90 173.35L98.20 170.69L101.37 167.82L104.11 163.72L106.00 158.50L106.62 154.00L106.33 148.00L105.10 143.26L102.76 138.79L99.95 135.53L96.55 132.97L92.65 130.94L89.42 130.02L83.00 129.32L64.00 129.42ZM151.03 129.41L150.09 131.00L150.06 174.00L151.03 175.57L159.00 175.70L159.89 175.51L160.61 174.00L160.66 131.00L159.90 129.44L159.00 129.22L152.00 129.24ZM225.15 137.84L222.43 138.97L219.48 140.99L216.01 145.52L214.68 152.00L215.57 158.00L218.06 162.44L222.64 165.92L227.00 167.23L232.56 167.01L235.56 166.02L238.04 164.54L242.12 159.74L243.31 156.94L243.79 154.00L243.27 147.08L240.91 142.61L236.48 139.02L232.00 137.57L226.00 137.66ZM74.07 138.45L73.22 140.00L73.48 165.92L75.00 166.70L85.91 166.21L91.23 163.75L93.25 161.78L94.84 159.21L96.11 153.00L95.98 149.64L95.15 146.22L91.89 141.58L87.35 139.06L83.00 138.32L75.00 138.25Z"/></g></svg></div>
+  <div class="chips" id="chips"></div>
+  <div class="projeto mono" id="titulo"></div>
+  <div class="status" id="status">✓ edição concluída</div>
+</div>
+
+<div class="mesa">
+  <div class="esq">
+    <section class="pn">
+      <div class="pn-topo"><svg xmlns="http://www.w3.org/2000/svg" viewBox="70 80 500 480" width="15" height="15" aria-hidden="true"><g transform="translate(88 96)" fill="#CEFA20"><g id="ima"><path d="M352 0H224a224 224 0 0 0 0 448H352V345H244a121 121 0 0 1 0-242H352Z"/><rect x="371" width="93" height="103" rx="2"/><rect x="371" y="345" width="93" height="103" rx="2"/></g><path id="play" d="M297 151 Q297 135 311 143 L432 216 Q445 224 432 232 L311 305 Q297 313 297 297Z"/></g></svg>Edição · Pedidos<span class="dir" id="nMotions"></span></div>
+      <div class="balao"><i id="nomeOrig">fala.mp4</i><span>Edita o meu vídeo</span></div>
+      <div class="feito"><svg style="flex:none;margin-top:3px" xmlns="http://www.w3.org/2000/svg" viewBox="70 80 500 480" width="15" height="15" aria-hidden="true"><g transform="translate(88 96)" fill="#CEFA20"><g id="ima"><path d="M352 0H224a224 224 0 0 0 0 448H352V345H244a121 121 0 0 1 0-242H352Z"/><rect x="371" width="93" height="103" rx="2"/><rect x="371" y="345" width="93" height="103" rx="2"/></g><path id="play" d="M297 151 Q297 135 311 143 L432 216 Q445 224 432 232 L311 305 Q297 313 297 297Z"/></g></svg>
+        <div>Pronto · edição montada <span class="ok">prévia ✓</span> <span class="ok">linha do tempo ✓</span>
+        <p>Troque, remova ou mande sua referência em cada motion. Nada vai para o vídeo final antes da sua aprovação.</p></div></div>
+      <div class="lista" id="lista"></div>
+    </section>
+    <section class="pn">
+      <div class="pn-topo">Original<span class="dir mono" id="nomeOrig2">fala.mp4</span></div>
+      <div class="fonte">
+        <div style="position:relative">
+          <video id="src" muted playsinline preload="auto"></video>
+          <span class="tag-a" style="top:10px;left:10px">ANTES</span>
+        </div>
+      </div>
+    </section>
+  </div>
+
+  <section class="pn prog">
+    <div class="pn-topo">Programa <span class="vivo">AO VIVO</span><span class="dir mono" id="tcProg">00:00:00:00</span></div>
+    <div class="palco">
+      <div class="tela">
+        <video id="v" src="previa.mp4" playsinline preload="auto"></video>
+        <span class="tag-d">DEPOIS</span>
+        <div class="zona" id="zona"><span></span></div>
+        <div class="selo" id="selo"></div>
+      </div>
+    </div>
+    <div class="comandos">
+      <button class="bt mini" id="voltar" title="Voltar 2 s (←)">−2s</button>
+      <button class="bt play" id="play" title="Tocar/pausar (espaço)">▶</button>
+      <button class="bt mini" id="avancar" title="Avançar 2 s (→)">+2s</button>
+      <div class="mono" id="tempo" style="font-size:12px;color:var(--suave);min-width:110px;text-align:center">0,0 / 0,0 s</div>
+      <div class="esp"></div>
+      <button class="bt add" id="btAdd" title="Coloca um motion novo neste segundo (A)">＋ Adicionar motion aqui</button>
+      <button class="bt mini" id="btNota" title="Anota outro pedido neste segundo (N)">＋ Outro pedido</button>
+      <button class="bt mini" id="btZona" title="Mostra onde o Instagram cobre o vídeo">Zonas do Instagram</button>
+    </div>
+  </section>
+</div>
+
+<section class="tl" id="tl">
+  <div class="tl-abas"><b id="tlNome">projeto</b><span class="x">×</span><span class="sq">Sequência 01</span><div class="passos"><span><b>1</b>Toque num bloco</span><span><b>2</b>Troque, remova ou mande referência</span><span><b>3</b>Aprove o vídeo</span></div>
+    <div class="dir"><div class="leg" id="leg"></div><span>zoom</span><input type="range" id="zoom" min="1" max="6" step="0.25" value="1"></div>
+  </div>
+  <div class="grade-tl">
+    <div class="cab" id="cab"></div>
+    <div class="rolar" id="rolar">
+      <div class="trilhos" id="trilhos">
+        <div class="regua" id="regua"></div>
+        <div id="pistas"></div>
+        <div class="cabeca" id="cabeca"></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="aprovar">
+  <div class="info" id="info"></div>
+  <button class="bt grande" id="copiar">Copiar pedidos de ajuste</button>
+  <button class="bt grande ouro" id="aprovar">✓ Aprovar e gerar o final</button>
+</div>
+
+<div class="toast" id="toast"></div>
+
+<dialog id="card">
+  <div class="card-topo">
+    <h3 class="serif" id="cardT">Cardápio de motions</h3>
+    <p id="cardSub"></p>
+    <div class="busca"><input id="cardBusca" placeholder="Procurar: número, lista, gráfico, palavra…"></div>
+    <div class="filtros" id="cardFiltros"></div>
+  </div>
+  <div class="grade" id="cardGrade"></div>
+  <div class="card-pe"><span>Passe o olho nos vídeos e clique no que você quer.</span><button class="bt" id="cardFechar">Fechar</button></div>
+</dialog>
+
+<dialog id="dlg">
+  <h3 class="serif" id="dlgT"></h3>
+  <p>Cole esta mensagem no chat do Claude.</p>
+  <textarea id="dlgTxt" readonly></textarea>
+  <div class="fim"><button class="bt" id="dlgFechar">Fechar</button><button class="bt ouro" id="dlgCopiar">Copiar</button></div>
+</dialog>
+
+<script>
+const D = /*DADOS*/null;
+const CARDAPIO = D.cardapio || [], CARD_LEG = D.cardapio_legendas || [], LEG = D.legenda || {};
+const $ = s => document.querySelector(s);
+const $$ = s => [...document.querySelectorAll(s)];
+const v = $("#v"), src = $("#src");
+const COR = {f:"var(--c-f)", m:"var(--c-m)", r:"var(--c-r)", p:"var(--c-p)", b:"var(--c-b)"};
+const NOMES = {f:"Sobre o vídeo", m:"Motion (tela inteira)", r:"Pessoa sem fundo", p:"Tela dividida", b:"B-roll"};
+const COR_GRUPO = {"Pessoa sem fundo":"var(--c-r)", "Sobre o vídeo":"var(--c-f)", "Tela dividida":"var(--c-p)", "Motion (tela inteira)":"var(--c-m)"};
+const fmt = t => (Math.round(t*10)/10).toFixed(1).replace(".", ",");
+const mmss = t => { t = Math.max(0, t); const m = Math.floor(t/60), s = t - m*60; return (m ? m + ":" + (s < 10 ? "0" : "") : "") + s.toFixed(1).replace(".", ",") + (m ? "" : " s"); };
+const tc = t => { t = Math.max(0, t || 0); const f = Math.floor((t % 1) * 30), s = Math.floor(t) % 60, m = Math.floor(t / 60) % 60, h = Math.floor(t / 3600); const d = n => String(n).padStart(2, "0"); return `${d(h)}:${d(m)}:${d(s)}:${d(f)}`; };
+const esc = s => String(s ?? "").replace(/[&<>"]/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+const cap = x => x ? x.charAt(0).toUpperCase() + x.slice(1) : x;
+const DUR = () => (v.duration && isFinite(v.duration)) ? Math.min(v.duration, D.duracao || v.duration) : (D.duracao || 60);
+const ehImagem = u => /\.(jpe?g|png|webp|gif)(\?|$)/i.test(u) || /pinimg\.com/i.test(u);
+D.cenas.forEach(c => { c.nome = cap(c.motion || c.titulo); });
+
+/* pedidos salvos no navegador (por projeto e por versão da prévia) */
+const CHAVE = "aprov3:" + D.projeto + ":" + (D.versao || 0);
+let N = {mo:{}, novos:[], pontos:[], leg:{}};
+try { N = Object.assign(N, JSON.parse(localStorage.getItem(CHAVE)) || {}); } catch(e) {}
+const NOVO = () => ({acao:"", alvo:"", ref:"", obs:"", arq:""});
+N.leg = Object.assign(NOVO(), N.leg);
+const ARQS = {};   // arquivos de referência arrastados (ficam só nesta aba até a aprovação)
+const salvar = () => { try { localStorage.setItem(CHAVE, JSON.stringify(N)); } catch(e) {} atualizarInfo(); desenharMotion(); };
+const completa = o => { for (const [k, x] of Object.entries(NOVO())) if (o[k] === undefined) o[k] = x; return o; };   // completa no lugar (os campos guardam o mesmo objeto)
+const P = id => completa(N.mo[id] || (N.mo[id] = NOVO()));
+const temPedido = p => p && (p.acao || (p.ref || "").trim() || (p.obs || "").trim() || p.arq);
+
+/* topo */
+$("#titulo").textContent = D.titulo || D.projeto || "";
+$("#tlNome").textContent = D.projeto || "projeto";
+document.title = "Aprovação · " + (D.titulo || "");
+const nomeOrig = D.original_nome || "fala.mp4";
+$("#nomeOrig").textContent = nomeOrig; $("#nomeOrig2").textContent = nomeOrig;
+if (D.original) src.src = D.original; else $("#src").closest(".pn").style.display = "none";
+$("#nMotions").textContent = D.cenas.length + " motions";
+$("#chips").innerHTML = [
+  ["Duração", mmss(D.duracao)],
+  ["Música", D.musica && D.musica !== "nenhuma" ? D.musica.split("/").pop() : "sem música"],
+  D.filtro && ["Filtro", D.filtro.replace(".cube","").replace(/-/g," ")],
+  D.cortes && D.cortes.removido > 0 && ["Tirado", fmt(D.cortes.removido) + " s"],
+  D.cortes && D.cortes.velocidade && D.cortes.velocidade !== 1 && ["Velocidade", String(D.cortes.velocidade).replace(".", ",") + "×"],
+].filter(Boolean).map(([k, x]) => `<span class="chip">${k} <b>${esc(x)}</b></span>`).join("");
+
+/* ---------- zona de referência: cola o link ou arrasta imagem/vídeo/pin ---------- */
+function htmlZona(chave, valor) {
+  return `<div class="solta-ref" data-z="${esc(chave)}">
+    <div class="linha"><input value="${esc(valor || "")}" placeholder="Cole o link (Pinterest, Instagram, TikTok) ou descreva"></div>
+    <div class="dica">ou <b>arraste aqui</b> uma imagem, um vídeo ou o pin do Pinterest</div>
+    <div class="refprev"></div></div>`;
+}
+function ligarZona(box, chave, obj, depois) {
+  const inp = box.querySelector("input");
+  const prev = () => {
+    const pv = box.querySelector(".refprev"), a = ARQS[chave], link = (obj.ref || "").trim();
+    if (a) pv.innerHTML = `${a.file.type.startsWith("video") ? `<video src="${a.url}" muted autoplay loop playsinline></video>` : `<img src="${a.url}" alt="">`}<span>${esc(a.file.name)}</span><button class="x">tirar</button>`;
+    else if (obj.arq) pv.innerHTML = `<span>📎 ${esc(obj.arq)} (arraste de novo para anexar)</span><button class="x">tirar</button>`;
+    else if (link && ehImagem(link)) pv.innerHTML = `<img src="${esc(link)}" alt="" referrerpolicy="no-referrer"><span>imagem da referência</span>`;
+    else pv.innerHTML = "";
+    pv.classList.toggle("on", !!pv.innerHTML);
+    const x = pv.querySelector(".x"); if (x) x.onclick = e => { e.stopPropagation(); if (ARQS[chave]) URL.revokeObjectURL(ARQS[chave].url); delete ARQS[chave]; obj.arq = ""; salvar(); prev(); depois && depois(); };
+  };
+  inp.oninput = () => { obj.ref = inp.value; salvar(); prev(); depois && depois(); };
+  ["dragenter", "dragover"].forEach(ev => box.addEventListener(ev, e => { e.preventDefault(); box.classList.add("sobre"); }));
+  box.addEventListener("dragleave", () => box.classList.remove("sobre"));
+  box.addEventListener("drop", e => {
+    e.preventDefault(); box.classList.remove("sobre");
+    const dt = e.dataTransfer, f = dt.files && dt.files[0];
+    if (f && (f.type.startsWith("image") || f.type.startsWith("video"))) {
+      const ext = (f.name.match(/\.[a-z0-9]+$/i) || [f.type.startsWith("video") ? ".mp4" : ".jpg"])[0];
+      ARQS[chave] = {file: f, url: URL.createObjectURL(f), nome: `referencia-${chave}${ext}`};
+      obj.arq = ARQS[chave].nome;
+    } else {
+      const u = (dt.getData("text/uri-list") || dt.getData("text/plain") || "").split("\n").find(x => x.trim() && !x.startsWith("#"));
+      if (u) { obj.ref = u.trim(); inp.value = obj.ref; }
+    }
+    salvar(); prev(); depois && depois(); toast("Referência anexada");
+  });
+  prev();
+}
+
+/* ---------- lista: legenda + motions ---------- */
+function cartaoLegenda() {
+  return `
+  <div class="mo leg" data-leg="1">
+    ${LEG.previa ? `<video class="thumb" src="${LEG.previa}" muted autoplay loop playsinline></video>` : `<div class="sem">Aa</div>`}
+    <div>
+      <div class="t"><span>vídeo inteiro</span><span class="tag" style="--cor:#fff">Legenda</span></div>
+      <h3>Legenda: ${esc(LEG.nome || "do estilo")}</h3>
+      ${LEG.desc ? `<div class="d">${esc(LEG.desc)}</div>` : ""}
+      <div class="acoes">
+        <button class="bt mini troca">⇄ Trocar estilo</button>
+        <button class="bt mini ref">🔗 Minha referência</button>
+        <button class="bt mini obs">✎ Outro ajuste</button>
+      </div>
+      <div class="estado"></div>
+      <div class="campo c-ref">${htmlZona("legenda", N.leg.ref)}</div>
+      <div class="campo c-obs"><textarea placeholder="Ex.: letra maior, mais para cima, sem destaque colorido…">${esc(N.leg.obs)}</textarea></div>
+    </div>
+  </div>`;
+}
+function cartao(c, i) {
+  const p = P(c.id);
+  return `
+  <div class="mo" data-i="${i}" style="--cor:${COR[c.letra] || "var(--ouro)"}">
+    ${c.mini ? `<img src="${c.mini}" alt="" loading="lazy">` : `<div class="sem"></div>`}
+    <div>
+      <div class="t"><span>${mmss(c.inicio)} → ${mmss(c.fim)}</span><span class="tag">${esc(NOMES[c.letra] || c.tipo)}</span></div>
+      <h3>${esc(c.nome)}</h3>
+      ${c.detalhe ? `<div class="d">${esc(c.detalhe)}</div>` : ""}
+      <div class="acoes">
+        <button class="bt mini troca">⇄ Trocar</button>
+        <button class="bt mini rem">✕ Remover</button>
+        <button class="bt mini ref">🔗 Minha referência</button>
+        <button class="bt mini obs">✎ Outro ajuste</button>
+      </div>
+      <div class="estado"></div>
+      <div class="campo c-ref">${htmlZona(c.id, p.ref)}</div>
+      <div class="campo c-obs"><textarea placeholder="Ex.: entra mais cedo, texto maior, outra cor, mais rápido…">${esc(p.obs)}</textarea></div>
+    </div>
+  </div>`;
+}
+function desenharLista() {
+  $("#lista").innerHTML = cartaoLegenda() + D.cenas.map(cartao).join("") + `<div id="novos"></div><div id="pontos"></div>`;
+  ligarLegenda($(".mo[data-leg]"));
+  $$(".mo[data-i]").forEach(el => ligarCartao(el, D.cenas[+el.dataset.i]));
+  desenharNovos(); desenharPontos();
+}
+function camposComuns(el, obj, chave, ir0, est) {
+  const taObs = el.querySelector(".c-obs textarea");
+  if ((obj.ref || "").trim() || obj.arq) el.querySelector(".c-ref").classList.add("on");
+  if ((obj.obs || "").trim()) el.querySelector(".c-obs").classList.add("on");
+  el.querySelector(".ref").onclick = () => { const f = el.querySelector(".c-ref"); f.classList.toggle("on"); if (f.classList.contains("on")) { v.pause(); ir0 && ir0(); f.querySelector("input").focus(); } };
+  el.querySelector(".obs").onclick = () => { const f = el.querySelector(".c-obs"); f.classList.toggle("on"); if (f.classList.contains("on")) { v.pause(); ir0 && ir0(); taObs.focus(); } };
+  taObs.oninput = () => { obj.obs = taObs.value; salvar(); est(); };
+  ligarZona(el.querySelector(".solta-ref"), chave, obj, est);
+}
+function ligarLegenda(el) {
+  const est = () => {
+    const st = el.querySelector(".estado");
+    el.querySelector(".troca").classList.toggle("sel", N.leg.acao === "trocar");
+    el.querySelector(".ref").classList.toggle("sel", !!(N.leg.ref.trim() || N.leg.arq));
+    el.querySelector(".obs").classList.toggle("sel", !!N.leg.obs.trim());
+    st.innerHTML = N.leg.acao === "trocar" ? `<span style="color:var(--ouro)">⇄ Nova legenda:</span> ${esc(N.leg.alvo)} <button class="x">desfazer</button>` : "";
+    st.classList.toggle("on", !!N.leg.acao);
+    const x = st.querySelector(".x"); if (x) x.onclick = () => { N.leg.acao = ""; N.leg.alvo = ""; salvar(); est(); };
+  };
+  el.querySelector(".troca").onclick = () => { v.pause(); abrirCardapio({legenda: true}); };
+  camposComuns(el, N.leg, "legenda", null, est);
+  el.est = est; est();
+}
+function ligarCartao(el, c) {
+  const p = P(c.id), ir0 = () => ir(c.inicio + 0.05);
+  el.addEventListener("click", e => { if (e.target.closest("button,input,textarea,.estado,.solta-ref")) return; ir0(); });
+  el.querySelector(".troca").onclick = () => { v.pause(); ir0(); abrirCardapio({id: c.id, nome: c.nome}); };
+  el.querySelector(".rem").onclick = () => { p.acao = p.acao === "remover" ? "" : "remover"; p.alvo = ""; salvar(); estadoCartao(el, c); };
+  camposComuns(el, p, c.id, ir0, () => estadoCartao(el, c));
+  estadoCartao(el, c);
+}
+function estadoCartao(el, c) {
+  const p = P(c.id), st = el.querySelector(".estado");
+  el.classList.toggle("removido", p.acao === "remover");
+  el.querySelector(".troca").classList.toggle("sel", p.acao === "trocar");
+  el.querySelector(".rem").classList.toggle("sel", p.acao === "remover");
+  el.querySelector(".ref").classList.toggle("sel", !!(p.ref.trim() || p.arq));
+  el.querySelector(".obs").classList.toggle("sel", !!p.obs.trim());
+  if (p.acao === "trocar") st.innerHTML = `<span style="color:var(--ouro)">⇄ Trocar por:</span> ${esc(p.alvo)} <button class="x">desfazer</button>`;
+  else if (p.acao === "remover") st.innerHTML = `<span style="color:var(--alerta)">✕ Este motion sai do vídeo</span> <button class="x">desfazer</button>`;
+  else st.innerHTML = "";
+  st.classList.toggle("on", !!p.acao);
+  const x = st.querySelector(".x"); if (x) x.onclick = () => { p.acao = ""; p.alvo = ""; salvar(); estadoCartao(el, c); };
+}
+
+/* motions novos (Adicionar aqui) */
+function desenharNovos() {
+  const box = $("#novos");
+  box.innerHTML = N.novos.length ? `<div class="secao">Motions novos</div>` + N.novos.map((n, k) => {
+    const it = CARDAPIO.find(x => x.nome === n.alvo);
+    return `
+    <div class="mo" data-k="${k}" style="--cor:var(--novo);margin-top:10px">
+      ${it && it.previa ? `<video class="thumb" src="${it.previa}" muted autoplay loop playsinline></video>` : `<div class="sem">＋</div>`}
+      <div>
+        <div class="t"><span>em ${mmss(n.t)}</span><span class="tag">novo</span></div>
+        <h3>${esc(n.alvo || "Motion da sua referência")}</h3>
+        <div class="acoes"><button class="bt mini troca">⇄ Escolher outro</button><button class="bt mini ref">🔗 Minha referência</button><button class="bt mini obs">✎ Detalhes</button><button class="bt mini rem">✕ Desistir</button></div>
+        <div class="campo c-ref ${!n.alvo ? "on" : ""}">${htmlZona("novo" + k, n.ref)}</div>
+        <div class="campo c-obs"><textarea placeholder="O que deve aparecer? Ex.: o número 25% subindo">${esc(n.obs)}</textarea></div>
+      </div>
+    </div>`; }).join("") : "";
+  box.querySelectorAll(".mo").forEach(el => {
+    const k = +el.dataset.k, n = completa(N.novos[k]);
+    const est = () => { el.querySelector(".ref").classList.toggle("sel", !!(n.ref.trim() || n.arq)); el.querySelector(".obs").classList.toggle("sel", !!n.obs.trim()); };
+    el.addEventListener("click", e => { if (e.target.closest("button,input,textarea,.solta-ref")) return; ir(n.t); });
+    el.querySelector(".troca").onclick = () => abrirCardapio({novo: k});
+    el.querySelector(".rem").onclick = () => { delete ARQS["novo" + k]; N.novos.splice(k, 1); salvar(); desenharNovos(); };
+    camposComuns(el, n, "novo" + k, () => ir(n.t), est); est();
+  });
+}
+function adicionarAqui() { v.pause(); abrirCardapio({adicionar: Math.round(v.currentTime * 10) / 10}); }
+
+/* outros pedidos num segundo */
+function desenharPontos() {
+  $("#pontos").innerHTML = N.pontos.length ? `<div class="secao" style="margin-bottom:-2px">Outros pedidos</div>` + N.pontos.map((n, k) => `
+    <div class="nota-geral" style="margin-top:10px"><b>${mmss(n.t)}</b><input data-k="${k}" value="${esc(n.txt)}" placeholder="O que mudar neste segundo?"><button class="bt mini" data-x="${k}">✕</button></div>`).join("") : "";
+  $("#pontos").querySelectorAll("input").forEach(inp => {
+    inp.oninput = () => { N.pontos[+inp.dataset.k].txt = inp.value; salvar(); };
+    inp.onfocus = () => { v.pause(); ir(N.pontos[+inp.dataset.k].t); };
+  });
+  $("#pontos").querySelectorAll("[data-x]").forEach(b => b.onclick = () => { N.pontos.splice(+b.dataset.x, 1); salvar(); desenharPontos(); desenharPinos(); });
+}
+function novaNota() { v.pause(); N.pontos.push({t: Math.round(v.currentTime * 10) / 10, txt: ""}); N.pontos.sort((a, b) => a.t - b.t); salvar(); desenharPontos(); desenharPinos(); const k = N.pontos.findIndex(n => !n.txt); const inp = $(`#pontos input[data-k="${k}"]`); inp && (inp.scrollIntoView({block:"nearest"}), inp.focus()); }
+
+/* ---------- cardápio visual ---------- */
+let alvoCard = null, grupoSel = "Todos", refCard = {ref:"", arq:""};
+function abrirCardapio(alvo) {
+  alvoCard = alvo; refCard = {ref:"", arq:""}; delete ARQS["cardapio"];
+  if (alvo.legenda) { $("#cardT").textContent = "Estilo da legenda"; $("#cardSub").textContent = "Veja como cada legenda fica no vídeo e clique na que você quer."; }
+  else if (alvo.id) { $("#cardT").textContent = "Trocar motion"; $("#cardSub").textContent = `Veja os exemplos e clique no que entra no lugar de "${alvo.nome}".`; }
+  else if (alvo.adicionar !== undefined) { $("#cardT").textContent = "Adicionar motion"; $("#cardSub").textContent = `Veja os exemplos e clique no que entra em ${mmss(alvo.adicionar)}.`; }
+  else { $("#cardT").textContent = "Escolher motion"; $("#cardSub").textContent = "Veja os exemplos e clique no que você quer."; }
+  $("#cardBusca").value = ""; grupoSel = "Todos";
+  $("#cardBusca").parentElement.style.display = alvo.legenda ? "none" : "";
+  desenharCardapio();
+  $("#card").showModal(); $("#cardGrade").scrollTop = 0; if (!alvo.legenda) setTimeout(() => $("#cardBusca").focus(), 50);
+}
+function desenharCardapio() {
+  const leg = !!alvoCard.legenda, base = leg ? CARD_LEG : CARDAPIO;
+  const grupos = leg ? [] : ["Todos", ...new Set(CARDAPIO.map(x => x.grupo))];
+  $("#cardFiltros").innerHTML = grupos.map(g => `<button class="${g === grupoSel ? "sel" : ""}">${esc(g)}</button>`).join("");
+  $("#cardFiltros").querySelectorAll("button").forEach(b => b.onclick = () => { grupoSel = b.textContent; desenharCardapio(); });
+  const tira = x => x.toLowerCase().normalize("NFD").replace(/[̀-ͯ]/g, "");
+  const q = tira($("#cardBusca").value.trim());
+  const lista = base.filter(x => leg || ((grupoSel === "Todos" || x.grupo === grupoSel) && (!q || tira(x.nome + " " + x.desc + " " + x.grupo).includes(q))));
+  $("#cardGrade").className = "grade" + (leg ? " qd" : "");
+  $("#cardGrade").innerHTML = `
+    <div class="item ref-card" style="--cor:var(--novo)">
+      <span class="g" style="color:var(--novo)">Do seu jeito</span>
+      <b style="color:var(--novo)">＋ Usar minha referência</b>
+      ${htmlZona("cardapio", "")}
+      <div style="display:flex;justify-content:flex-end;margin-top:8px"><button class="bt mini add" id="usarRef">Usar esta referência</button></div>
+    </div>` +
+    lista.map(x => `<button class="item ${leg && x.id === LEG.id ? "atual" : ""}" data-id="${esc(x.id)}" style="--cor:${COR_GRUPO[x.grupo] || "var(--ouro)"}">
+      ${x.previa ? `<video src="${x.previa}" muted autoplay loop playsinline preload="auto"></video>` : `<div class="sv"></div>`}
+      ${x.grupo ? `<span class="g">${esc(x.grupo)}</span>` : ""}<b>${esc(x.nome)}</b><span>${esc(x.desc)}</span></button>`).join("") +
+    (lista.length ? "" : `<div style="color:var(--suave);font-size:13px;padding:8px">Nada com esse nome. Use "Usar minha referência".</div>`);
+  ligarZona($("#cardGrade .solta-ref"), "cardapio", refCard);
+  $("#usarRef").onclick = () => { if (!(refCard.ref.trim() || refCard.arq)) return toast("Cole um link ou arraste a referência primeiro"); escolher(null); };
+  $("#cardGrade").querySelectorAll(".item[data-id]").forEach(b => b.onclick = () => escolher(base.find(x => x.id === b.dataset.id)));
+}
+function moverRef(destChave, obj) {   // passa a referência do cardápio para o pedido
+  if (refCard.ref.trim()) obj.ref = refCard.ref.trim();
+  if (ARQS["cardapio"]) { const a = ARQS["cardapio"], ext = a.nome.match(/\.[a-z0-9]+$/i)[0]; ARQS[destChave] = Object.assign({}, a, {nome: `referencia-${destChave}${ext}`}); obj.arq = ARQS[destChave].nome; delete ARQS["cardapio"]; }
+}
+function escolher(item) {
+  const a = alvoCard; $("#card").close();
+  if (a.legenda) {
+    if (item && item.id === LEG.id) { N.leg.acao = ""; N.leg.alvo = ""; toast("Essa já é a legenda atual"); }
+    else if (item) { N.leg.acao = "trocar"; N.leg.alvo = item.nome; toast(`Nova legenda: ${item.nome}`); }
+    else { moverRef("legenda", N.leg); toast("Referência da legenda anexada"); }
+    salvar(); desenharLista();
+  } else if (a.id) {
+    const p = P(a.id);
+    if (item) { p.acao = "trocar"; p.alvo = item.nome; toast(`Trocar por: ${item.nome}`); }
+    else { p.acao = ""; p.alvo = ""; moverRef(a.id, p); toast("Referência anexada"); }
+    salvar(); desenharLista(); rolarCard(`.mo[data-i="${D.cenas.findIndex(c => c.id === a.id)}"]`);
+  } else if (a.adicionar !== undefined) {
+    const n = Object.assign(NOVO(), {t: a.adicionar, alvo: item ? item.nome : ""});
+    N.novos.push(n); N.novos.sort((x, y) => x.t - y.t);
+    const k = N.novos.indexOf(n); if (!item) moverRef("novo" + k, n);
+    salvar(); desenharNovos(); rolarCard(`#novos .mo[data-k="${k}"]`);
+    toast(item ? `Novo motion em ${mmss(a.adicionar)}: ${item.nome}` : `Novo motion em ${mmss(a.adicionar)} com a sua referência`);
+  } else if (a.novo !== undefined) {
+    const n = N.novos[a.novo]; if (item) n.alvo = item.nome; else moverRef("novo" + a.novo, n); salvar(); desenharNovos();
+  }
+}
+$("#cardBusca").oninput = desenharCardapio;
+$("#cardFechar").onclick = () => $("#card").close();
+
+/* ---------- linha do tempo em faixas ---------- */
+const pct = t => (t / DUR() * 100) + "%";
+const larg = (a, b) => `calc(${pct(Math.max(0.12, b - a))} - 2px)`;
+const ICO = `<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="11" width="14" height="9" rx="2" fill="none" stroke="#9aa4b2" stroke-width="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3" fill="none" stroke="#9aa4b2" stroke-width="2"/></svg><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 12s4-7 10-7 10 7 10 7-4 7-10 7S2 12 2 12z" fill="none" stroke="#9aa4b2" stroke-width="2"/><circle cx="12" cy="12" r="3" fill="#9aa4b2"/></svg>`;
+const TEM_TEXTOS = (D.textos || []).length > 0, TEM_ENQ = (D.enquadramento || []).length > 0;
+const FAIXAS = [
+  {id:"pMotion", cd:"V4", nm:"Animações", h:38},
+  TEM_TEXTOS && {id:"pTxt", cd:"V3", nm:"Textos na tela", h:34},
+  TEM_ENQ && {id:"pEnq", cd:"V2", nm:"Zoom", h:30},
+  {id:"pVideo", cd:"V1", nm:"Seu vídeo", h:52, on:true},
+  {id:"pLeg", cd:"L1", nm:"Legenda", h:28, rl:true},
+  {id:"pVoz", cd:"A1", nm:"Sua voz", h:44, on:true},
+  {id:"pSons", cd:"A2", nm:"Efeitos", h:28},
+  (D.musica && D.musica !== "nenhuma") && {id:"pMus", cd:"A3", nm:"Música", h:28},
+].filter(Boolean);
+$("#cab").innerHTML = `<div class="tc" id="tcTl">00:00:00:00</div>` + FAIXAS.map(f =>
+  `<div class="rot ${f.rl ? "rl" : ""}" style="--h:${f.h}px" ${f.rl ? 'title="Trocar o estilo da legenda"' : ""}><span class="nm">${f.nm}</span></div>`).join("");
+$("#pistas").innerHTML = FAIXAS.map(f => `<div class="pista" id="${f.id}" style="--h:${f.h}px"></div>`).join("");
+
+function desenharTimeline() {
+  const dur = DUR(), passo = dur > 120 ? 10 : dur > 40 ? 5 : dur > 15 ? 2 : 1;
+  let r = "";
+  for (let t = 0; t <= dur; t += 0.5) {
+    const cheio = Math.abs(t - Math.round(t)) < 1e-6;
+    r += `<i style="left:${pct(t)}" class="${cheio && Math.round(t) % passo === 0 ? "g" : ""}"></i>` + (cheio && Math.round(t) % passo === 0 ? `<span style="left:${pct(t)}">${tc(t)}</span>` : "");
+  }
+  $("#regua").innerHTML = r;
+  $("#pVideo").innerHTML = `<div class="v1"><div class="rot1">${esc(D.original_nome || "fala.mp4")} [V]</div><div class="img" style="${D.fita ? `background-image:url('${D.fita}')` : ""}"></div>` +
+    (D.cortes?.marcas || []).map(t => `<div class="corte" style="left:${pct(t)}" title="corte"></div>`).join("") + `</div>`;
+  if (TEM_TEXTOS) $("#pTxt").innerHTML = D.textos.map((x, i) => `<div class="clip cz" data-tx="${i}" title="${esc(x.nome)}" style="left:${pct(x.inicio)};width:${larg(x.inicio, x.fim)}"><span>${esc(x.nome)}</span></div>`).join("");
+  if (TEM_ENQ) $("#pEnq").innerHTML = D.enquadramento.map((x, i) => `<div class="clip cz" data-eq="${i}" style="left:${pct(x.inicio)};width:${larg(x.inicio, x.fim)}"><span>${esc(x.nome)}</span></div>`).join("");
+  $("#pLeg").innerHTML = D.legendas.map((f, i) => `<div class="frase" data-i="${i}" title="${esc(f.texto)}" style="left:${pct(f.inicio)};width:calc(${pct(Math.max(0.15, f.fim - f.inicio))} - 1px)">${esc(f.texto)}</div>`).join("");
+  $("#pVoz").innerHTML = `<div class="a1"><div class="rot1">voz</div><canvas id="onda"></canvas></div>`;
+  $("#pSons").innerHTML = (D.sons || []).map(s => `<div class="som" style="left:${pct(s.t)};width:calc(${pct(0.45)})" title="${esc(s.nome)}">${esc(s.nome)}</div>`).join("") || `<div class="vazio">sem efeitos sonoros</div>`;
+  if ($("#pMus")) $("#pMus").innerHTML = D.musica && D.musica !== "nenhuma" ? `<div class="musica">♪ ${esc(D.musica.split("/").pop())} · abaixa sozinha quando há fala</div>` : `<div class="vazio">sem música</div>`;
+  $$("#pTxt .clip,#pEnq .clip").forEach(b => b.onclick = e => { e.stopPropagation(); const x = b.dataset.tx !== undefined ? D.textos[+b.dataset.tx] : D.enquadramento[+b.dataset.eq]; ir(x.inicio + 0.05); });
+  desenharOnda(); desenharMotion(); desenharPinos();
+}
+function desenharOnda() {
+  const c = $("#onda"); if (!c) return;
+  const w = c.clientWidth, h = c.clientHeight, dpr = window.devicePixelRatio || 1;
+  c.width = Math.max(1, w * dpr); c.height = Math.max(1, h * dpr);
+  const g = c.getContext("2d"); g.scale(dpr, dpr); g.clearRect(0, 0, w, h);
+  const pk = D.picos || []; if (!pk.length) return;
+  const dur = DUR(), tot = (D.duracao || dur), meio = h / 2 + 5, barra = 3, vao = 2;
+  g.fillStyle = "#E7E9EC";
+  for (let x = 0; x < w; x += barra + vao) {
+    const t = x / w * dur, i = Math.min(pk.length - 1, Math.floor(t / tot * pk.length));
+    const a = Math.max(1, pk[i] * (h / 2 - 8));
+    g.fillRect(x, meio - a, barra, a * 2);
+  }
+}
+function desenharMotion() {
+  if (!$("#pMotion")) return;
+  $("#pMotion").innerHTML = D.cenas.map((c, i) => {
+    const p = N.mo[c.id] || {}, cls = p.acao === "remover" ? "rem" : p.acao === "trocar" ? "troca" : "";
+    const rot = p.acao === "remover" ? `✕ ${esc(c.nome)}` : p.acao === "trocar" ? `⇄ ${esc(p.alvo)}` : esc(c.nome);
+    const sinal = ((p.ref || "").trim() || p.arq) ? "🔗" : (p.obs || "").trim() ? "✎" : "";
+    return `<div class="clip ${cls}" data-i="${i}" title="${esc(c.nome)} · ${esc(NOMES[c.letra] || c.tipo)}" style="--cor:${COR[c.letra] || "var(--ouro)"};left:${pct(c.inicio)};width:${larg(c.inicio, c.fim)}"><i class="k"></i>${sinal ? `<b>${sinal}</b>` : ""}<span>${rot}</span></div>`;
+  }).join("") + N.novos.map((n, k) => `<div class="clip novo" data-k="${k}" title="motion novo" style="left:${pct(n.t)};width:${larg(n.t, Math.min(n.t + 2.5, DUR()))}"><span>＋ ${esc(n.alvo || "sua referência")}</span></div>`).join("");
+  $("#pMotion").querySelectorAll(".clip[data-i]").forEach(b => b.onclick = e => { e.stopPropagation(); const c = D.cenas[+b.dataset.i]; ir(c.inicio + 0.05); rolarCard(`.mo[data-i="${b.dataset.i}"]`); });
+  $("#pMotion").querySelectorAll(".clip[data-k]").forEach(b => b.onclick = e => { e.stopPropagation(); ir(N.novos[+b.dataset.k].t); rolarCard(`#novos .mo[data-k="${b.dataset.k}"]`); });
+  $("#pLeg").classList.toggle("muda", N.leg.acao === "trocar");
+  const n = pedidos().length;
+  $("#status").className = "status" + (n ? " pend" : "");
+  $("#status").textContent = n ? `✎ ${n} pedido${n > 1 ? "s" : ""} de ajuste` : "✓ edição concluída";
+  ultima = -2; ultT = -2; ultE = -2;
+}
+function desenharPinos() {
+  $$(".pino").forEach(p => p.remove());
+  N.pontos.forEach(n => { const p = document.createElement("div"); p.className = "pino"; p.style.left = pct(n.t); p.title = n.txt; $("#trilhos").appendChild(p); });
+}
+
+let arrastando = false;
+const tDoMouse = e => { const r = $("#trilhos").getBoundingClientRect(); return Math.max(0, Math.min(1, (e.clientX - r.left) / r.width)) * DUR(); };
+$("#trilhos").addEventListener("pointerdown", e => { if (e.target.closest(".clip")) return; arrastando = true; ir(tDoMouse(e)); $("#trilhos").setPointerCapture(e.pointerId); });
+$("#trilhos").addEventListener("pointermove", e => { if (arrastando) ir(tDoMouse(e)); });
+$("#trilhos").addEventListener("pointerup", () => arrastando = false);
+$("#zoom").oninput = e => { $("#trilhos").style.width = (e.target.value * 100) + "%"; desenharOnda(); };
+window.addEventListener("resize", desenharOnda);
+$("#leg").innerHTML = [...new Set(D.cenas.map(c => c.letra))].map(l => `<span><i style="--c:${COR[l]}"></i>${NOMES[l] || l}</span>`).join("") + `<span><i style="--c:transparent;border:1.5px dashed var(--novo)"></i>Novo</span>`;
+$(".rot.rl").onclick = () => { v.pause(); abrirCardapio({legenda: true}); };
+
+/* ---------- player (DEPOIS) + original (ANTES) sincronizados ---------- */
+function ir(t) { v.currentTime = Math.max(0, Math.min(DUR() - 0.05, t)); sincronizar(true); atualizar(); }
+function sincronizar(forca) {
+  if (!D.original || !src.duration) return;
+  const alvo = Math.min(v.currentTime, src.duration - 0.05);
+  if (forca || Math.abs(src.currentTime - alvo) > 0.2) src.currentTime = alvo;
+}
+function rolarCard(sel) { const el = $(sel); el && el.scrollIntoView({block:"nearest", behavior:"smooth"}); }
+let ultima = -1, ultT = -1, ultE = -1;
+const ativa = (lista, t) => lista.findIndex(x => t >= x.inicio && t < x.fim);
+function atualizar() {
+  const t = v.currentTime || 0;
+  $("#tempo").textContent = `${fmt(t)} / ${fmt(DUR())} s`;
+  $("#tcProg").textContent = tc(t); $("#tcTl").textContent = tc(t);
+  $("#cabeca").style.left = pct(t);
+  const i = ativa(D.cenas, t);
+  if (i !== ultima) {
+    $$(".mo.ativa,#pMotion .clip.ativa").forEach(x => x.classList.remove("ativa"));
+    if (i >= 0) {
+      $(`.mo[data-i="${i}"]`)?.classList.add("ativa");
+      $(`#pMotion .clip[data-i="${i}"]`)?.classList.add("ativa");
+      if (!v.paused) rolarCard(`.mo[data-i="${i}"]`);
+    }
+    $("#selo").textContent = i >= 0 ? "▸ " + D.cenas[i].nome : "";
+    $("#selo").classList.toggle("on", i >= 0);
+    ultima = i;
+  }
+  if (TEM_TEXTOS) { const k = ativa(D.textos, t); if (k !== ultT) { $$("#pTxt .clip.ativa").forEach(x => x.classList.remove("ativa")); k >= 0 && $(`#pTxt .clip[data-tx="${k}"]`)?.classList.add("ativa"); ultT = k; } }
+  if (TEM_ENQ) { const k = ativa(D.enquadramento, t); if (k !== ultE) { $$("#pEnq .clip.ativa").forEach(x => x.classList.remove("ativa")); k >= 0 && $(`#pEnq .clip[data-eq="${k}"]`)?.classList.add("ativa"); ultE = k; } }
+  $$(".frase.ativa").forEach(x => x.classList.remove("ativa"));
+  const f = D.legendas.findIndex(x => t >= x.inicio && t <= x.fim);
+  if (f >= 0) $(`.frase[data-i="${f}"]`)?.classList.add("ativa");
+  const rol = $("#rolar"), x = (t / DUR()) * $("#trilhos").offsetWidth;
+  if (!arrastando && (x < rol.scrollLeft + 40 || x > rol.scrollLeft + rol.clientWidth - 40)) rol.scrollLeft = x - rol.clientWidth / 3;
+}
+const loop = () => { atualizar(); sincronizar(false); if (!v.paused) requestAnimationFrame(loop); };
+v.addEventListener("play", () => { $("#play").textContent = "❚❚"; if (D.original) { sincronizar(true); src.play().catch(() => {}); } loop(); });
+v.addEventListener("pause", () => { $("#play").textContent = "▶"; src.pause(); sincronizar(true); atualizar(); });
+v.addEventListener("seeked", () => { sincronizar(true); atualizar(); });
+v.addEventListener("ratechange", () => { src.playbackRate = v.playbackRate; });
+v.addEventListener("loadedmetadata", () => { desenharTimeline(); atualizar(); });
+v.addEventListener("click", () => v.paused ? v.play() : v.pause());
+src.addEventListener("click", () => v.paused ? v.play() : v.pause());
+$("#play").onclick = () => v.paused ? v.play() : v.pause();
+$("#voltar").onclick = () => ir(v.currentTime - 2);
+$("#avancar").onclick = () => ir(v.currentTime + 2);
+$("#btZona").onclick = () => { $("#zona").classList.toggle("on"); $("#btZona").classList.toggle("on"); };
+$("#btNota").onclick = novaNota;
+$("#btAdd").onclick = adicionarAqui;
+document.addEventListener("dragover", e => e.preventDefault());   // soltar fora de uma zona não abre o arquivo no navegador
+document.addEventListener("drop", e => { if (!e.target.closest(".solta-ref")) { e.preventDefault(); toast("Solte a referência dentro de um campo de referência"); } });
+document.addEventListener("keydown", e => {
+  if (e.target.matches("input,textarea") || $("#card").open || $("#dlg").open) return;
+  if (e.code === "Space") { e.preventDefault(); v.paused ? v.play() : v.pause(); }
+  if (e.code === "ArrowLeft") ir(v.currentTime - (e.shiftKey ? 1/30 : 2));
+  if (e.code === "ArrowRight") ir(v.currentTime + (e.shiftKey ? 1/30 : 2));
+  if (e.key === "n" || e.key === "N") novaNota();
+  if (e.key === "a" || e.key === "A") adicionarAqui();
+});
+
+
+/* ---------- aprovar / copiar ---------- */
+const refTxt = (obj, chave) => {
+  const L = [];
+  if ((obj.ref || "").trim()) L.push(`REFERÊNCIA: ${obj.ref.trim()}`);
+  if (obj.arq) L.push(ARQS[chave] ? `REFERÊNCIA (arquivo): ${obj.arq}` : `REFERÊNCIA (arquivo): ${obj.arq}, vou arrastar no chat`);
+  return L;
+};
+function pedidos() {
+  const L = [];
+  if (temPedido(N.leg)) {
+    const partes = [];
+    if (N.leg.acao === "trocar") partes.push(`TROCAR o estilo para "${N.leg.alvo}"`);
+    partes.push(...refTxt(N.leg, "legenda"));
+    if (N.leg.obs.trim()) partes.push(`ajuste: ${N.leg.obs.trim()}`);
+    L.push({t: -1, txt: `• Legenda (vídeo inteiro, hoje "${LEG.nome || LEG.id}"): ${partes.join(" · ")}`});
+  }
+  D.cenas.forEach(c => {
+    const p = N.mo[c.id]; if (!temPedido(p)) return;
+    const partes = [];
+    if (p.acao === "remover") partes.push("REMOVER este motion (fica só o vídeo com a legenda)");
+    if (p.acao === "trocar") partes.push(`TROCAR por "${p.alvo}"`);
+    partes.push(...refTxt(p, c.id));
+    if (p.obs.trim()) partes.push(`ajuste: ${p.obs.trim()}`);
+    L.push({t: c.inicio, txt: `• Motion ${c.id} · ${c.nome.replace(/"/g, "")} (${mmss(c.inicio)}–${mmss(c.fim)}): ${partes.join(" · ")}`});
+  });
+  N.novos.forEach((n, k) => {
+    const partes = [n.alvo ? `"${n.alvo}"` : "motion da referência", ...refTxt(n, "novo" + k)];
+    if (n.obs.trim()) partes.push(`detalhes: ${n.obs.trim()}`);
+    L.push({t: n.t, txt: `• ADICIONAR motion em ${mmss(n.t)}: ${partes.join(" · ")}`});
+  });
+  N.pontos.forEach(p => { if (p.txt.trim()) L.push({t: p.t, txt: `• Em ${mmss(p.t)}: ${p.txt.trim()}`}); });
+  return L.sort((a, b) => a.t - b.t).map(x => x.txt);
+}
+function baixarArquivos() {   // salva as referências arrastadas na pasta Downloads, com o nome citado na mensagem
+  const lista = Object.entries(ARQS).filter(([k]) => k !== "cardapio");
+  lista.forEach(([, a], i) => setTimeout(() => { const l = document.createElement("a"); l.href = a.url; l.download = a.nome; document.body.appendChild(l); l.click(); l.remove(); }, i * 250));
+  return lista.length;
+}
+function atualizarInfo() {
+  const n = pedidos().length;
+  $("#info").innerHTML = n ? `<b>${n} pedido${n > 1 ? "s" : ""}</b> anotado${n > 1 ? "s" : ""}. Copie e cole no chat para o Claude ajustar.` :
+    `<b>${D.cenas.length} motions</b> · ${D.legendas.length} frases de legenda · nenhum pedido ainda.`;
+  $("#aprovar").textContent = n ? "✓ Aprovar com estes ajustes" : "✓ Aprovar e gerar o final";
+}
+async function copiar(txt, titulo) {
+  const n = baixarArquivos();
+  if (n) txt += `\n(${n} arquivo${n > 1 ? "s" : ""} de referência salvo${n > 1 ? "s" : ""} na pasta Downloads com os nomes acima)`;
+  let ok = false;
+  try { await navigator.clipboard.writeText(txt); ok = true; } catch(e) {
+    const ta = document.createElement("textarea"); ta.value = txt; document.body.appendChild(ta); ta.select();
+    try { ok = document.execCommand("copy"); } catch(e2) {} ta.remove();
+  }
+  $("#dlgT").textContent = titulo; $("#dlgTxt").value = txt;
+  if (ok) toast("Copiado! Cole no chat do Claude."); else { $("#dlg").showModal(); $("#dlgTxt").select(); }
+}
+function toast(m) { const t = $("#toast"); t.textContent = m; t.classList.add("on"); clearTimeout(toast.h); toast.h = setTimeout(() => t.classList.remove("on"), 2200); }
+$("#copiar").onclick = () => { const p = pedidos(); if (!p.length) return toast("Nenhum pedido anotado ainda."); copiar(`Ajustes no vídeo "${D.titulo}" (projeto ${D.projeto}):\n` + p.join("\n"), "Pedidos de ajuste"); };
+$("#aprovar").onclick = () => { const p = pedidos(); copiar(p.length ? `Aprovado com ajustes: "${D.titulo}" (projeto ${D.projeto}). Ajuste e gere o final:\n` + p.join("\n") : `Aprovado: "${D.titulo}" (projeto ${D.projeto}). Pode gerar o vídeo final.`, "Aprovação"); };
+$("#dlgFechar").onclick = () => $("#dlg").close();
+$("#dlgCopiar").onclick = () => { $("#dlgTxt").select(); document.execCommand("copy"); toast("Copiado!"); };
+
+
+desenharLista(); atualizarInfo(); desenharMotion();
+if (v.readyState >= 1) { desenharTimeline(); atualizar(); } else desenharTimeline();
+</script>
+</body>
+</html>

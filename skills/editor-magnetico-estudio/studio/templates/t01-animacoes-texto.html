@@ -1,0 +1,35 @@
+<!doctype html><html><head><meta charset="utf-8"><title>T01 · 20 animações de texto</title>
+<link rel="stylesheet" href="../motor/motor3d.css">
+<style>
+@font-face{font-family:Inter;src:url(../../assets/fonts/Inter.ttf);font-weight:100 900}
+#stage{font-family:Inter,M,sans-serif}
+.let{position:absolute;left:0;width:1080px;text-align:center;white-space:nowrap;line-height:1;font-weight:900;letter-spacing:-.04em}
+#rot{position:absolute;left:0;width:1080px;top:1380px;text-align:center;font-size:40px;font-weight:700;color:var(--sub);z-index:85}
+#rot b{color:var(--ac);margin-right:14px}
+#cab{position:absolute;left:0;width:1080px;top:250px;text-align:center;font-size:44px;font-weight:800;color:var(--ink);letter-spacing:-.02em;z-index:85}
+#cab span{color:var(--ac)}
+#cena .let{z-index:84}
+</style></head><body>
+<div id="stage"><div id="cena"><div id="cab">Animações de <span>texto</span></div><div id="ls"></div><div id="rot"></div></div></div>
+<script src="../motor/temas3d.js"></script>
+<script src="../motor/motor3d.js"></script>
+<script src="../motor/textanim.js"></script>
+<script>
+// Amostra das 20 animações de texto do Estúdio (vitrine). Cada uma dura C.passo segundos.
+const PADRAO={tema:'marca-estudio',passo:2.4,itens:[
+ {ani:'mascara',texto:'mostra *o processo*'},{ani:'pop',texto:'aparece'},{ani:'cacaniquel',texto:'*VENDEU*'},{ani:'neon',texto:'ao *vivo*'},
+ {ani:'brilho',texto:'brilha'},{ani:'contorno',texto:'traço'},{ani:'cortina',texto:'estreia'},{ani:'fatiado',texto:'CORTE'},
+ {ani:'encaixe',texto:'encaixa'},{ani:'explosao',texto:'BOOM'},{ani:'digita',antes:'vender é chato',texto:'vender é *leve*'},{ani:'karaoke',texto:'cada palavra acende'},
+ {ani:'foco',texto:'foco no *detalhe*'},{ani:'rastro',texto:'rápido'},{ani:'carimbo',texto:'APROVADO',tam:110},{ani:'circulo',texto:'editor magnético estúdio',raio:1.6},
+ {ani:'letreiro',texto:'editor magnético'},{ani:'cubo',faces:'cria|edita|posta'},{ani:'imagem',texto:'CORTE',img:'../assets/img/galeria.jpg'},{ani:'atravessa',texto:'*vai*'}]};
+Studio.iniciar(PADRAO,C=>{
+  const P=C.passo;C.L=C.itens.map((it,i)=>({...it,ini:i*P+.25,fim:i*P+P-.45,tam:it.tam||(it.ani==='circulo'?210:it.ani==='letreiro'?150:it.ani==='karaoke'||it.ani==='digita'||it.ani==='mascara'||it.ani==='foco'?104:it.ani==='imagem'?300:150)}));
+  $('ls').innerHTML=C.L.map((L,i)=>`<div class="let" id="L${i}" style="top:${L.ani==='circulo'?640:L.ani==='imagem'?640:L.ani==='letreiro'?780:860}px;font-size:${L.tam}px"></div>`).join('');
+  C.L.forEach((L,i)=>TXA.montar($('L'+i),L));
+},(t,C)=>{
+  const P=C.passo,n=Math.min(C.L.length-1,Math.floor(t/P));
+  C.L.forEach((L,i)=>{const el=$('L'+i),on=i===n;el.style.visibility=on?'visible':'hidden';if(on)TXA.quadro(el,L,t);});
+  $('rot').innerHTML=`<b>${String(n+1).padStart(2,'0')}</b>${TXA.nomes[C.L[n].ani]}`;
+  fundo(t,{dof:0});
+},20*2.4);
+</script></body></html>

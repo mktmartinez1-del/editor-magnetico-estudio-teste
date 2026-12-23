@@ -1,0 +1,6 @@
+{
+  "name": "editor-magnetico-studio",
+  "private": true,
+  "description": "Motor 3D do Editor Magnético Studio (renderiza os motions com o Chrome)",
+  "dependencies": { "playwright-core": "1.65.2" }
+}

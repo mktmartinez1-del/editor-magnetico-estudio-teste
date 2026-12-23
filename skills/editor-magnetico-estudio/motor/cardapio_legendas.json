@@ -1,0 +1,38 @@
+[
+ {
+  "id": "cinetica",
+  "nome": "Cinética no peito",
+  "desc": "A palavra-chave cresce em dourado, as outras ficam menores.",
+  "previa": "legendas/cinetica.mp4"
+ },
+ {
+  "id": "caixa",
+  "nome": "Caixa escura",
+  "desc": "Frase numa caixa escura arredondada, palavra falada em destaque.",
+  "previa": "legendas/caixa.mp4"
+ },
+ {
+  "id": "solta",
+  "nome": "Branca com destaque",
+  "desc": "Letra branca com sombra; a palavra falada muda de cor.",
+  "previa": "legendas/solta.mp4"
+ },
+ {
+  "id": "glow",
+  "nome": "Neon brilhante",
+  "desc": "Caixa alta colorida com brilho, bem chamativa.",
+  "previa": "legendas/glow.mp4"
+ },
+ {
+  "id": "palavra",
+  "nome": "Uma palavra por vez",
+  "desc": "Só a palavra falada aparece, grande e limpa.",
+  "previa": "legendas/palavra.mp4"
+ },
+ {
+  "id": "serifa",
+  "nome": "Serifa elegante",
+  "desc": "Letra fina de revista; a palavra falada fica em itálico dourado.",
+  "previa": "legendas/serifa.mp4"
+ }
+]

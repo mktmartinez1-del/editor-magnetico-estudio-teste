@@ -1,0 +1,88 @@
+<!doctype html><html><head><meta charset="utf-8"><title>M21 · CTA seguir</title>
+<link rel="stylesheet" href="../motor/motor3d.css">
+<style>
+.pf{position:absolute;left:-410px;top:-290px;width:820px;height:580px;border-radius:50px;background:var(--card);border:1px solid var(--cardline);box-shadow:var(--cardsh);padding:40px 44px 0;transform-style:preserve-3d}
+.pf .hd{display:flex;align-items:center;gap:12px;height:44px;font-size:34px;font-weight:800;letter-spacing:-.02em;color:var(--ink)}
+.pf .vf{width:30px;height:30px;border-radius:50%;background:linear-gradient(140deg,var(--ac2),var(--ac));position:relative;flex:none}
+.pf .vf:after{content:'';position:absolute;left:10px;top:5px;width:7px;height:13px;border-right:4px solid var(--onac);border-bottom:4px solid var(--onac);transform:rotate(40deg)}
+.pf .mr{margin-left:auto;display:flex;gap:7px}.pf .mr i{width:9px;height:9px;border-radius:50%;background:var(--ink)}
+.pf .rw{display:flex;align-items:center;gap:26px;margin-top:26px}
+.pf .av{width:168px;height:168px;flex:none;border-radius:50%;padding:6px;background:conic-gradient(from 200deg,var(--ac2),var(--ac),var(--ac2),var(--ac));position:relative}
+.pf .av div{width:100%;height:100%;border-radius:50%;border:6px solid var(--card);background-size:cover;background-position:50% 22%;background-color:var(--chip)}
+.pf .av b{position:absolute;inset:6px;border-radius:50%;border:6px solid var(--card);background:linear-gradient(140deg,var(--ac2),var(--ac));color:var(--onac);font-size:72px;display:flex;align-items:center;justify-content:center}
+.pf .ns{flex:1;display:flex;justify-content:space-around;text-align:center}
+.pf .ns b{display:block;font-size:44px;letter-spacing:-.04em;color:var(--ink)}.pf .ns span{font-size:23px;font-weight:600;color:var(--sub)}
+.pf .nm{margin-top:22px;font-size:30px;font-weight:800;letter-spacing:-.02em;color:var(--ink)}
+.pf .bio{margin-top:6px;font-size:25px;line-height:1.32;font-weight:500;color:var(--sub);white-space:pre-line;height:66px;overflow:hidden}
+.pf .bt{position:absolute;left:44px;right:44px;top:450px;height:82px;display:flex;gap:16px}
+.pf .bt>div{flex:1;border-radius:22px;display:flex;align-items:center;justify-content:center;font-size:30px;font-weight:800;letter-spacing:-.02em;position:relative}
+.sg{background:var(--chip);color:var(--ink);overflow:hidden}
+.sg .a,.sg .b{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;gap:14px}
+.sg .a{background:var(--ac);color:var(--onac);box-shadow:0 14px 40px var(--acglow)}
+.ck{width:13px;height:24px;border-right:5px solid var(--ac);border-bottom:5px solid var(--ac);transform:rotate(40deg) translateY(-4px)}
+.ms{background:var(--chip);color:var(--ink)}
+.bu{position:absolute;left:0;top:0;transform-style:preserve-3d;pointer-events:none}
+.ry{position:absolute;left:-2px;top:-22px;width:5px;height:44px;border-radius:3px;background:linear-gradient(var(--ac2),transparent);box-shadow:0 0 16px var(--acglow)}
+.gl{position:absolute;left:-200px;top:-200px;width:400px;height:400px;border-radius:50%;background:radial-gradient(circle,var(--acglow) 0%,transparent 65%)}
+.cta{position:absolute;left:-340px;top:350px;width:680px;height:124px;font-size:44px}
+.cta .icon{position:relative;width:62px;height:62px;flex:none}
+.cta .pr{position:absolute;inset:0;border-radius:999px;border:4px solid var(--ac);opacity:0}
+.cta em{font-style:normal;padding:2px 14px;border-radius:14px;background:var(--onac);color:var(--ac);margin-left:4px}
+</style></head><body>
+<div id="stage"><div id="cena">
+  <div class="kt" id="tit" style="top:235px;font-size:84px;font-weight:800;letter-spacing:-.045em;line-height:1.02"></div>
+  <div id="world"><div class="obj" id="o"></div></div>
+</div></div>
+<script src="../motor/temas3d.js"></script>
+<script src="../motor/motor3d.js"></script>
+<script>
+const PADRAO={tema:'claro-laranja',dur:6.2,
+  titulo:'Gostou?',destaque:'Segue a gente',
+  usuario:'@studiobella',nome:'Studio Bella · Salão de beleza',bio:'Cabelo, unhas e autoestima em Moema.\nAgende pelo link aqui embaixo.',
+  foto:'../assets/img/perfil.jpg',
+  numeros:[['248','posts'],['12,4 mil','seguidores'],['312','seguindo']],
+  seguir:'Seguir',seguindo:'Seguindo',mensagem:'Mensagem',
+  acao:'Comente',palavra:'QUERO',icone:'chat'};
+const BX=-187,BY=201,NR=14,TT=2.15,TC=3.35,TQ=4.5; // botão seguir; toque; CTA; toque no CTA
+let NUM=[];
+function partes(s){const m=String(s).match(/^([\d.]+(?:,\d+)?)(.*)$/);if(!m)return null;const[i,d='']=m[1].split(',');return{v:parseFloat(i.replace(/\./g,'')+(d?'.'+d:'')),c:d.length,suf:m[2]};}
+Studio.iniciar(PADRAO,C=>{
+  NUM=C.numeros.map(n=>partes(n[0]));
+  const ini=(C.nome||C.usuario||'?').replace('@','').trim()[0].toUpperCase();
+  let h=`<div class="pf" id="pf"><div class="hd">${C.usuario}<div class="vf"></div><div class="mr"><i></i><i></i><i></i></div></div>
+    <div class="rw"><div class="av">${C.foto?`<div style="background-image:url(${C.foto})"></div>`:`<b class="se">${ini}</b>`}</div>
+    <div class="ns">${C.numeros.map((n,i)=>`<div><b id="nn${i}">${n[0]}</b><span>${n[1]}</span></div>`).join('')}</div></div>
+    <div class="nm">${C.nome}</div><div class="bio">${C.bio}</div>
+    <div class="bt"><div class="sg" id="sg"><div class="b"><div class="ck"></div>${C.seguindo}</div><div class="a" id="sga">${C.seguir}</div></div><div class="ms">${C.mensagem}</div></div>
+    <div class="tap" id="tp" style="left:${BX+410}px;top:${BY+290}px"></div><div class="ring" id="rg" style="left:${BX+410}px;top:${BY+290}px"></div></div>`;
+  h+=`<div class="bu" id="bu"><div class="gl" id="bg"></div>${Array.from({length:NR},(_,i)=>`<div class="ry" id="r${i}"></div>`).join('')}</div>`;
+  h+=`<div class="cta btn" id="ct"><div class="pr" id="p1"></div><div class="pr" id="p2"></div>${icone(C.icone||'chat')}<span>${C.acao} <em>${C.palavra}</em></span><div class="tap" id="tq" style="left:470px;top:62px"></div><div class="ring" id="rq" style="left:470px;top:62px"></div></div>`;
+  $('o').innerHTML=h;
+},(t,C)=>{
+  const D=C.dur,MT=C.formato==='metade';
+  // câmera: cartão sobe girando, aproxima do botão Seguir, toque, recua e revela o CTA
+  const P=K([[0,[0,1300,-320,42,-14,-10,.9]],[.65,[0,-50,0,8,-8,-2,.95]],[1.55,[18,-90,90,5,6,0,1]],[TT+.35,[14,-90,100,4,4,0,1]],
+    [TC-.1,[0,-60,0,8,-6,0,.95]],[TQ+.2,[0,-70,-30,6,7,0,.94]],[D,[0,-70,-50,5,-4,0,.94]]]);
+  const pv=P(t);if(MT)pv[1]-=30;$('o').style.transform=TR(pv);
+  words($('tit'),[[C.titulo,.15],[`<span class="se ac" style="font-weight:400;font-size:100px">${C.destaque}</span>`,.42]],t,D-.3,18);if($('tit').children[1])$('tit').children[1].style.display='block';
+  const pf=$('pf'),kp=sp(t-.05,20,.7);show(pf,cl((t-.05)/.15));
+  // números contam
+  NUM.forEach((n,i)=>{if(n)$('nn'+i).textContent=count(t,.35,1.4,0,n.v,n.c)+n.suf;});
+  // toque no Seguir: aperta, troca para Seguindo ✓ com estouro de luz
+  const sg=$('sg'),pr=t>TT&&t<TT+.14?.94:1,mv=e5(cl((t-TT-.06)/.28));
+  sg.style.transform=`scale(${(pr+(t>=TT+.14?.06*(1-cl(sp(t-TT-.14,26,.45))):0)).toFixed(4)})`;
+  $('sga').style.clipPath=`inset(0 0 0 ${(mv*100).toFixed(1)}%)`;
+  tapFx($('tp'),$('rg'),t,TT);
+  const db=t-TT-.05;$('bu').style.transform=`translate3d(${BX}px,${BY}px,30px)`;
+  for(let i=0;i<NR;i++){const a=i/NR*360+(i%2?8:0),k=eo5(cl(db/.55)),r=90+(i%2?120:190)*k,o=db>0?Math.max(0,1-db/.6):0,el=$('r'+i);
+    el.style.transform=`rotate(${a}deg) translateY(${-r}px) scaleY(${(1-.6*k).toFixed(3)})`;el.style.opacity=o.toFixed(3);}
+  $('bg').style.opacity=db>0?Math.max(0,1-db/.7).toFixed(3):0;$('bg').style.transform=`scale(${(.5+1.2*eo(cl(db/.7))).toFixed(3)})`;
+  flash(t,TT+.04,.12,.2);
+  // CTA: sobe com mola, pulsa e recebe toque
+  const ct=$('ct'),kc=sp(t-TC,20,.62),pq=t>TQ&&t<TQ+.14?.95:1;
+  ct.style.transform=TR([0,(1-kc)*120,40,(1-kc)*-40,0,0,Math.max(0,kc)*pq]);show(ct,cl((t-TC)/.12));
+  for(const[id,o]of[['p1',0],['p2',.55]]){const d=((t-TC-.3+o)%1.1+1.1)%1.1,on=t>TC+.3-o;$(id).style.opacity=on?(1-d/1.1)*.8:0;$(id).style.transform=`scale(${(1+.22*eo(d/1.1)).toFixed(3)},${(1+.6*eo(d/1.1)).toFixed(3)})`;}
+  tapFx($('tq'),$('rq'),t,TQ);
+  fundo(t,{dof:(MT?.4:1)*cl((t-1.1)/.4)*(1-cl((t-TT-.4)/.5))*.85});
+},6.2);
+</script></body></html>

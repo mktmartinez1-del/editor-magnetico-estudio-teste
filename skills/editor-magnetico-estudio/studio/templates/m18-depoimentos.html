@@ -1,0 +1,66 @@
+<!doctype html><html><head><meta charset="utf-8"><title>M18 · Depoimentos em leque</title>
+<link rel="stylesheet" href="../motor/motor3d.css">
+<style>
+.dp{position:absolute;left:-210px;top:-220px;width:420px;height:440px;border-radius:42px;background:var(--card);border:1px solid var(--cardline);box-shadow:var(--cardsh);padding:38px 38px 0;transform-style:preserve-3d;overflow:hidden}
+.dp .hd{display:flex;align-items:center;gap:20px}
+.dp .av{width:86px;height:86px;flex:none;border-radius:50%;background:linear-gradient(140deg,var(--ac2),var(--ac));color:var(--onac);font-size:42px;font-weight:800;display:flex;align-items:center;justify-content:center;box-shadow:0 12px 30px var(--acglow)}
+.dp b{display:block;font-size:30px;letter-spacing:-.025em;color:var(--ink);white-space:nowrap}
+.dp .inf{font-size:20px;font-weight:600;color:var(--sub);margin-top:2px}
+.dp .st{display:flex;gap:6px;margin:26px 0 16px}
+.dp .st span{display:inline-block;font-size:36px;line-height:1;color:var(--ac);text-shadow:0 4px 16px var(--acglow)}
+.dp p{margin:0;font-size:28px;line-height:1.28;font-weight:600;letter-spacing:-.015em;color:var(--ink)}
+.dp .qm{position:absolute;right:30px;top:6px;font-size:190px;line-height:1;color:var(--ac);opacity:.16}
+.dp .hl{position:absolute;inset:0;border-radius:42px;border:3px solid var(--ac);opacity:0}
+.nota{position:absolute;left:0;top:0;height:92px;padding:0 36px;border-radius:999px;background:var(--card);border:1px solid var(--cardline);box-shadow:var(--cardsh);display:flex;align-items:center;gap:14px;font-size:30px;font-weight:800;letter-spacing:-.02em;white-space:nowrap;color:var(--ink)}
+.nota .ac{font-size:34px}
+.nota i{font-style:normal;font-weight:600;color:var(--sub)}
+.raio{position:absolute;left:-500px;top:-500px;width:1000px;height:1000px;border-radius:50%;background:radial-gradient(circle,var(--acglow) 0%,transparent 60%);opacity:0}
+</style></head><body>
+<div id="stage"><div id="cena">
+  <div class="kt" id="tit" style="top:240px;font-size:80px;font-weight:800;letter-spacing:-.045em;line-height:1.0"></div>
+  <div id="world"><div class="obj" id="o"></div></div>
+</div></div>
+<script src="../motor/temas3d.js"></script>
+<script src="../motor/motor3d.js"></script>
+<script>
+// depoimentos[0] é o destaque (vem para frente, no meio); [1] vai para a esquerda e [2] para a direita
+const PADRAO={tema:'claro-laranja',dur:6.2,
+  titulo:'Quem prova,',destaque:'sempre volta',
+  depoimentos:[
+    {nome:'Mariana Lopes',info:'cliente há 2 anos',texto:'Atendimento impecável! Saí com o cabelo dos sonhos e já marquei o próximo.'},
+    {nome:'Rafaela Dias',info:'cliente desde 2023',texto:'Pontual, caprichosa e com preço justo. Recomendo de olhos fechados.'},
+    {nome:'Bruno Castro',info:'primeira visita',texto:'Melhor experiência que já tive. Virei cliente fiel!'}],
+  nota:'4,9',notaTexto:'+300 avaliações'};
+const ORD=[1,0,2]; // ordem visual: esquerda, meio, direita
+Studio.iniciar(PADRAO,C=>{
+  const d=C.depoimentos.slice(0,3);
+  $('o').innerHTML='<div class="raio" id="ra"></div>'+[1,2,0].map(i=>{const x=d[i]||{nome:'',texto:''};return `<div class="dp" id="d${i}"><div class="qm se">“</div><div class="hl" id="h${i}"></div>
+    <div class="hd"><div class="av">${(x.nome||'?').trim()[0].toUpperCase()}</div><div><b>${x.nome}</b>${x.info?`<div class="inf">${x.info}</div>`:''}</div></div>
+    <div class="st">${[0,1,2,3,4].map(k=>`<span id="s${i}_${k}">★</span>`).join('')}</div><p>${x.texto}</p></div>`;}).join('')
+    +`<div class="nota" id="nt"><span class="ac">★</span>${C.nota} <i>· ${C.notaTexto}</i></div>`;
+},(t,C)=>{
+  const D=C.dur,tE=.15,tF=1.15;
+  const MT=C.formato==='metade';
+  // câmera: pilha sobe girando, leque abre, mergulho no cartão do meio, recuo com órbita
+  const P=K([[0,[0,1300,-300,48,-8,-12,.92]],[.6,[0,90,-40,10,-8,-2,1.08]],[tF+.4,[0,70,0,6,6,0,1.08]],[2.7,[0,80,250,3,-3,0,1.06]],[3.7,[0,70,170,4,4,0,1.04]],
+    [4.4,[0,30,-30,9,-8,0,1.0]],[D,[0,20,-60,8,-4,0,1.0]]]);
+  const pv=P(t);if(MT)pv[1]-=40;$('o').style.transform=TR(pv);
+  words($('tit'),[[C.titulo,.15],['<br>',.15],[`<span class="se ac" style="font-weight:400;font-size:100px">${C.destaque}</span>`,.42]],t,D-.3,18);
+  // leque
+  const f=sp(t-tF,20,.62);
+  const L={1:[-235,80,-120,0,20,-11,.9],0:[0,-30,150,0,0,0,1.06],2:[235,80,-120,0,-20,11,.9]};
+  const S={1:[-14,22,-40,0,0,-4,1],0:[0,0,0,0,0,0,1],2:[14,30,-80,0,0,4,1]};
+  for(const i of[0,1,2]){const el=$('d'+i);if(!el)continue;const ent=sp(t-tE-(i===0?.08:i===1?.04:0),18,.7);
+    const v=S[i].map((s,j)=>lerp(s,L[i][j],f));v[1]+=(1-ent)*260;v[2]+=(1-ent)*-200;v[3]+=(1-ent)*30;
+    el.style.transform=TR(v);show(el,cl((t-tE)/.15));
+    for(let k=0;k<5;k++){const ts=(i===0?tF+.35:tF+.55)+k*.07,s=$(`s${i}_${k}`);s.style.transform=`scale(${Math.max(0,sp(t-ts,26,.45)).toFixed(3)})`;}
+    const hv=i===0?cl((t-tF-.2)/.3)*(.55+.45*(1-cl((t-3.8)/.6))):0;$('h'+i).style.opacity=hv.toFixed(3);if(i===0)el.style.boxShadow=`var(--cardsh),0 0 ${(90*hv).toFixed(0)}px var(--acglow)`;}
+  $('d1').style.filter=$('d2').style.filter=`brightness(${(1-.08*f).toFixed(3)})`;
+  // brilho atrás do cartão do meio
+  const ra=$('ra');ra.style.transform=`translateZ(40px) scale(${(.6+.5*eo(cl((t-tF)/.6))).toFixed(3)})`;ra.style.opacity=(cl((t-tF)/.3)*.9).toFixed(3);
+  // nota média
+  const nt=$('nt'),kn=sp(t-3.75,22,.62);nt.style.transform=TR([-nt.offsetWidth/2,330+(1-kn)*80,90,0,0,0,Math.max(0,kn)]);show(nt,cl((t-3.75)/.12));
+  flash(t,tF+.02,.1,.2);
+  fundo(t,{dof:(MT?.4:1)*cl((t-2.1)/.4)*(1-cl((t-3.9)/.4))*.9});
+},6.2);
+</script></body></html>

@@ -1,0 +1,81 @@
+<!doctype html><html><head><meta charset="utf-8"><title>M10 · Manchete</title>
+<link rel="stylesheet" href="../motor/motor3d.css">
+<style>
+#blk{position:absolute;left:-540px;top:-400px;width:1080px;display:flex;flex-direction:column;align-items:center;transform-style:preserve-3d}
+#eb{position:relative;display:flex;align-items:center;justify-content:center;height:64px;margin-bottom:46px}
+#ebc{display:flex;align-items:center;gap:16px;padding:14px 28px;border-radius:999px;background:var(--chip);border:1px solid var(--cardline);font-size:30px;font-weight:800;letter-spacing:.14em;text-transform:uppercase;color:var(--sub);white-space:nowrap}
+#ebd{width:14px;height:14px;border-radius:50%;background:var(--ac);box-shadow:0 0 16px var(--acglow)}
+.hl{position:absolute;top:31px;height:2px;width:100px;background:var(--sub);opacity:.35}
+#hlL{right:100%;margin-right:22px;transform-origin:100% 50%}#hlR{left:100%;margin-left:22px;transform-origin:0 50%}
+#fr{width:740px;text-align:center;text-wrap:balance;font-size:92px;font-weight:800;letter-spacing:-.05em;line-height:1.14;color:var(--ink);perspective:900px}
+#fr .w{display:inline-block;margin:0 .1em;transform-origin:50% 80%;white-space:nowrap}
+#fr .d{position:relative;font-family:S,serif;font-style:italic;font-weight:400;font-size:1.3em;line-height:.9;letter-spacing:-.01em;color:var(--ac);padding:0 .06em}
+#fr .d svg{position:absolute;left:-4%;bottom:-.2em;width:108%;height:.3em;overflow:visible}
+#fr .d path{fill:none;stroke:var(--ac);stroke-width:9;stroke-linecap:round}
+#pl{margin-top:56px;display:flex;align-items:center;gap:18px;padding:18px 34px 18px 20px;border-radius:999px;background:var(--card);border:1px solid var(--cardline);box-shadow:var(--cardsh);font-size:40px;font-weight:700;letter-spacing:-.02em;color:var(--ink);white-space:nowrap}
+#pl .ic{position:relative;width:72px;height:72px;border-radius:50%;background:var(--chip);flex:none}
+#pl .ic .icon{left:9px;top:9px;width:54px;height:54px}
+#pl b{color:var(--ac);font-weight:800}
+#spec{position:absolute;inset:0;border-radius:999px;pointer-events:none;mix-blend-mode:screen}
+</style></head><body>
+<div id="stage"><div id="cena">
+  <div id="world"><div class="obj" id="o"><div id="blk">
+    <div id="eb"><div class="hl" id="hlL"></div><div id="ebc"><div id="ebd"></div><span id="ebt"></span></div><div class="hl" id="hlR"></div></div>
+    <div id="fr"></div>
+    <div id="pl" style="position:relative"><div class="ic" id="pic"></div><span id="plt"></span><div id="spec"></div></div>
+  </div></div></div>
+</div></div>
+<script src="../motor/temas3d.js"></script>
+<script src="../motor/motor3d.js"></script>
+<script>
+// Conteúdo trocável: eyebrow (selo), frase (2–3 linhas), destaque (palavra da frase), pílula (o 1º número conta)
+const PADRAO={tema:'claro-laranja',dur:6,
+  eyebrow:'Dica de negócio',
+  frase:'Seu perfil é sua vitrine aberta 24 horas',
+  destaque:'vitrine',
+  pilula:'+38% de visitas em 30 dias',
+  icone:'chart'};
+let NW=0,ID=-1,NUM=null;
+const esc=s=>String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;');
+const norm=s=>s.toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g,'').replace(/[^\w%]/g,'');
+Studio.iniciar(PADRAO,C=>{
+  $('ebt').textContent=C.eyebrow;
+  const ws=C.frase.split(/\s+/).filter(Boolean);NW=ws.length;const dn=norm(C.destaque||'');
+  $('fr').innerHTML=ws.map((w,i)=>{const isD=dn&&norm(w)===dn;if(isD&&ID<0)ID=i;
+    return isD?`<span class="w d" id="w${i}">${esc(w)}<svg viewBox="0 0 300 40" preserveAspectRatio="none"><path id="ul" d="M6 26 C 80 8, 200 6, 294 20"/></svg></span>`:`<span class="w" id="w${i}">${esc(w)}</span>`;}).join(' ');
+  const m=String(C.pilula).match(/\d+(?:[.,]\d+)?/);
+  if(m){NUM={pre:esc(C.pilula.slice(0,m.index)),v:parseFloat(m[0].replace(/\./g,'').replace(',','.')),casas:(m[0].split(',')[1]||'').length,pos:esc(C.pilula.slice(m.index+m[0].length))};}
+  $('pic').innerHTML=C.icone?icone(C.icone):'';
+},(t,C)=>{
+  const D=C.dur,out=cl((t-(D-.38))/.3);
+  // tempos
+  const tw0=.38,tw1=Math.min(1.7,.38+NW*.17),tW=i=>tw0+(tw1-tw0)*i/Math.max(1,NW-1);
+  const td=ID>=0?tW(ID):tw1,tu=Math.max(td+.3,tw1+.05),tp=tu+.42,tpl=tp+.35;
+  // bloco centralizado no objeto
+  const blk=$('blk');blk.style.top=(-blk.offsetHeight/2-10).toFixed(0)+'px';
+  // câmera: entra inclinada, assenta, punch no destaque, órbita curta, recua
+  const P=K([[0,[0,120,-420,20,-16,-3,.92]],[.8,[0,0,-40,8,-6,-1,1]],[tp-.05,[0,0,40,5,5,0,1]],[tp+.16,[0,-10,130,2,0,0,1]],[tp+1.5,[0,-10,90,-3,-8,0,1]],[D,[0,-20,30,5,9,1,.97]]]);
+  const v=P(t);v[1]+=Math.sin(t*2.2)*4;$('o').style.transform=TR(v);
+  // selo
+  rise($('ebc'),t,.12,30,null,10);
+  const hl=e5(cl((t-.3)/.5));$('hlL').style.transform=$('hlR').style.transform=`scaleX(${hl.toFixed(3)})`;show($('hlL'),hl>0?1:0);show($('hlR'),hl>0?1:0);
+  const pu=Math.max(0,sp(t-.12,22,.5));$('ebd').style.transform=`scale(${(pu*(1+.18*Math.sin(t*6)*cl(t-.6))).toFixed(3)})`;
+  // palavras: sobem girando em X com mola firme
+  for(let i=0;i<NW;i++){const el=$('w'+i),a=tW(i),k=sp(t-a,i===ID?18:22,i===ID?.5:.68),o=cl((t-a)/.12);
+    const b=(1-cl((t-a)/.22))*12;let sc=1;
+    if(i===ID){sc=1+.28*(1-Math.min(1,k))+(t>tp?.1*Math.exp(-5*(t-tp))*Math.cos((t-tp)*14):0);
+      el.style.textShadow=`0 0 ${(16+34*cl((t-tp)/.3)).toFixed(0)}px var(--acglow)`;}
+    el.style.transform=`translateY(${((1-k)*80).toFixed(1)}px) rotateX(${((1-k)*-70).toFixed(1)}deg) scale(${sc.toFixed(4)})`;
+    el.style.opacity=o.toFixed(3);el.style.filter=b>.1?`blur(${b.toFixed(1)}px)`:'none';el.style.visibility=t<a?'hidden':'visible';}
+  // sublinhado desenhando
+  const ul=$('ul');if(ul){const L=320,u=e5(cl((t-tu)/.4));ul.style.strokeDasharray=L;ul.style.strokeDashoffset=(L*(1-u)).toFixed(1);ul.style.opacity=u>0?1:0;}
+  // pílula com número contando
+  const pl=$('pl'),k=sp(t-tpl,20,.6);pl.style.transform=`translateY(${((1-k)*50).toFixed(1)}px) scale(${(.8+.2*Math.max(0,k)).toFixed(4)})`;
+  pl.style.opacity=cl((t-tpl)/.15).toFixed(3);pl.style.visibility=t<tpl?'hidden':'visible';
+  if(NUM){const n=count(t,tpl+.05,tpl+.9,0,NUM.v,NUM.casas);$('plt').innerHTML=`<b>${NUM.pre}${n}${NUM.pos.match(/^%/)?'%':''}</b>${NUM.pos.replace(/^%/,'')}`;}
+  else $('plt').textContent=C.pilula;
+  specSweep($('spec'),Math.max(0,t-tpl-.5),40,.35);
+  blk.style.opacity=(1-out).toFixed(3);blk.style.filter=out>0?`blur(${(out*12).toFixed(1)}px)`:'none';
+  fundo(t,{dof:cl((t-tp)/.3)*.45*(1-out)});
+},6);
+</script></body></html>

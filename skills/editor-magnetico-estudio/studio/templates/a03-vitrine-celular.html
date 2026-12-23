@@ -1,0 +1,44 @@
+<!doctype html><html><head><meta charset="utf-8"><title>A03 · Vitrine no celular 3D</title>
+<link rel="stylesheet" href="../motor/motor3d.css">
+<style>
+.vv{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;background:#000}
+.kt b{color:var(--ac);font-weight:800}
+#tit{top:200px;font-size:78px;font-weight:800;letter-spacing:-.045em;line-height:1.02}
+#glowF{position:absolute;left:50%;top:930px;width:900px;height:900px;margin:-450px;border-radius:50%;background:radial-gradient(circle,var(--acglow) 0,transparent 62%);opacity:.55;pointer-events:none}
+</style></head><body>
+<div id="stage"><div id="cena">
+  <div id="glowF"></div>
+  <div id="world"><div class="obj" id="o"></div></div>
+  <div class="kt" id="tit"></div>
+</div></div>
+<script src="../motor/temas3d.js"></script>
+<script src="../motor/motor3d.js"></script>
+<script>
+// Um celular 3D tocando um vídeo de exemplo (o estilo aparece "dentro do app").
+// mov: orbita-esq | orbita-dir | mergulho | subida | giro   ·   zoomEm: segundo em que a câmera dá um punch-in
+const PADRAO={tema:'marca-estudio',dur:3,src:'',de:0,titulo:'',tIni:.1,tFim:null,mov:'orbita-esq',zoomEm:null,toque:null};
+const MOV={
+ 'orbita-esq':D=>[[0,[60,500,-700,26,-38,-6,.76]],[.55,[0,90,0,6,-16,-3,.84]],[D,[0,80,40,4,10,1,.86]]],
+ 'orbita-dir':D=>[[0,[-60,500,-700,26,38,6,.76]],[.55,[0,90,0,6,16,3,.84]],[D,[0,80,40,4,-10,-1,.86]]],
+ 'mergulho':D=>[[0,[0,650,-900,40,0,-10,.72]],[.6,[0,90,0,8,-6,-2,.84]],[D,[0,80,90,2,6,0,.87]]],
+ 'subida':D=>[[0,[0,1300,-300,-20,10,8,.8]],[.6,[0,90,0,4,12,2,.84]],[D,[0,80,30,6,-12,-2,.85]]],
+ 'giro':D=>[[0,[0,110,-400,0,-180,0,.8]],[.65,[0,90,0,6,-12,-2,.84]],[D,[0,80,50,4,14,2,.86]]],
+};
+let VID=null;
+Studio.iniciar(PADRAO,C=>{
+  $('o').innerHTML=celular('ph',`<div class="view"><video class="vv" id="vv" muted playsinline preload="auto" src="${C.src}"></video></div><div class="tap" id="tp"></div><div class="ring" id="rg"></div>`,'9:41');
+  VID=$('vv');
+  const ws=[];let on=false;C.titulo.split(' ').forEach((w,i)=>{const a=w.startsWith('*');if(a){on=true;w=w.slice(1);}const z=w.endsWith('*');if(z)w=w.slice(0,-1);ws.push([on?`<b>${w}</b>`:w,C.tIni+i*.09]);if(z)on=false;});C._ws=ws;
+  window.esperar=()=>(VID.seeking||VID.readyState<2)?new Promise(r=>{const h=()=>{VID.removeEventListener('seeked',h);VID.removeEventListener('loadeddata',h);r();};VID.addEventListener('seeked',h);VID.addEventListener('loadeddata',h);setTimeout(r,4000);}).then(()=>new Promise(r=>requestAnimationFrame(()=>requestAnimationFrame(r)))):new Promise(r=>requestAnimationFrame(()=>requestAnimationFrame(r)));
+},(t,C)=>{
+  const D=C.dur,P=K(MOV[C.mov](D))(t).slice();
+  if(C.zoomEm!=null){const z=sp(t-C.zoomEm,16,.7);P[6]*=1+.12*z;P[1]+=20*z;}
+  $('o').style.transform=TR(P);
+  const dv=VID.duration||999,tt=Math.min(t+C.de,dv-.04);if(Math.abs(VID.currentTime-tt)>.001)VID.currentTime=tt;
+  words($('tit'),C._ws,t,C.tFim??D-.2,16);
+  if(C.toque!=null){const tp=$('tp'),rg=$('rg');for(const e of[tp,rg]){e.style.left='246px';e.style.top='640px';}tapFx(tp,rg,t,C.toque);}
+  specSweep($('phS'),t,26,.28);
+  $('glowF').style.opacity=(.35+.25*Math.sin(t*2.2)).toFixed(3);
+  fundo(t,{dof:.9});
+},3);
+</script></body></html>

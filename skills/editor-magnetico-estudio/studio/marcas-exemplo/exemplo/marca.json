@@ -1,0 +1,15 @@
+{
+ "id": "exemplo",
+ "nome_marca": "Sua Marca",
+ "arroba": "@seuperfil",
+ "nome": "Seu Nome",
+ "cargo": "O que você faz",
+ "publico": "",
+ "oferta": "",
+ "sensacao": "",
+ "nunca": "",
+ "cores": {"bg": "#090B0A", "ink": "#FFFFFF", "ac": "#CEFA20"},
+ "fonte": {"familia": "Inter", "arquivo": "", "uma": true},
+ "logo": "",
+ "notas": "Exemplo. Copie esta pasta para ~/Constancy-Videos/marcas/<id> ou crie a sua marca no passo \"Minha marca\" do painel."
+}

@@ -1,0 +1,2 @@
+GSAP 3.15.1 (https://gsap.com) · licença "Standard no charge": uso gratuito, inclusive comercial, conforme https://gsap.com/standard-license.
+O arquivo gsap.min.js é a cópia oficial do pacote npm "gsap" (dist/gsap.min.js), sem alterações.

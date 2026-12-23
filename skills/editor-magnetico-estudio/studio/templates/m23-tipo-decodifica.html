@@ -1,0 +1,83 @@
+<!doctype html><html><head><meta charset="utf-8"><title>M23 · Tipo que decodifica</title>
+<link rel="stylesheet" href="../motor/motor3d.css">
+<style>
+/* tipografia cinética pesada: letras digitadas com separação de cor, palavra que decodifica, régua de timeline e corte em fatias */
+#blk{position:absolute;left:-470px;width:940px;top:-260px;transform-style:preserve-3d}
+.ln{position:relative;font-weight:800;text-transform:uppercase;letter-spacing:-.035em;line-height:.92;white-space:nowrap;color:var(--ink);transform-origin:0 50%}
+.ln i{font-style:normal;display:inline-block}
+#l1{font-size:150px}
+#l2{font-size:178px;margin-top:10px}
+#l2.dir{text-align:right}
+#ul{position:absolute;left:0;height:12px;background:var(--ac);transform-origin:0 50%}
+#rul{position:absolute;left:-470px;width:940px;top:330px;height:70px}
+#rul .base{position:absolute;left:0;right:0;top:34px;height:3px;background:var(--ac);opacity:.75}
+#rul .tk{position:absolute;top:18px;width:3px;height:16px;background:var(--ac);opacity:.75}
+#rul .tk.g{top:6px;height:28px}
+#ph{position:absolute;top:0;width:4px;height:44px;margin-left:-2px;background:var(--ac2);box-shadow:0 0 18px var(--acglow)}
+#hud{position:absolute;left:-470px;width:940px;top:-430px;display:flex;justify-content:space-between;font-size:24px;font-weight:700;letter-spacing:.16em;color:var(--sub);opacity:.8}
+#hud b{color:var(--ac)}
+#sl{position:absolute;inset:0;pointer-events:none}
+</style></head><body>
+<div id="stage"><div id="cena">
+  <div id="world"><div class="obj" id="o">
+    <div id="hud"><span id="hudL"></span><span id="hudR"></span></div>
+    <div id="blk"><div class="ln" id="l1"></div><div class="ln" id="l2"></div><div id="ul"></div></div>
+    <div id="rul"><div class="base"></div><div id="tks"></div><div id="ph"></div></div>
+  </div></div>
+</div></div>
+<script src="../motor/temas3d.js"></script>
+<script src="../motor/motor3d.js"></script>
+<script>
+// Frases em sequência (2 a 4). Linha "a" é digitada letra a letra; linha "b" chega embaralhada e decodifica na cor de destaque.
+const PADRAO={tema:'escuro-laranja',dur:6.4,
+  frases:[{a:'Pare de',b:'rolar'},{a:'Editar não',b:'é caro'},{a:'Caro é',b:'não postar'}],
+  hud:'Editor Magnético'};
+const GL='ABCDEFGHJKLMNOPRSTUVWXZ0123456789#%&@';
+const hsh=n=>{const x=Math.sin(n*12.9898+78.233)*43758.5453;return x-Math.floor(x);};
+const esc=s=>String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;');
+let FR=[],SEG=0;
+Studio.iniciar(PADRAO,C=>{
+  FR=(C.frases||[]).slice(0,4).map(f=>({a:String(f.a||'').toUpperCase(),b:String(f.b||'').toUpperCase()}));
+  SEG=(C.dur-.35)/Math.max(1,FR.length);
+  let h='';for(let i=0;i<=40;i++)h+=`<div class="tk${i%5===0?' g':''}" style="left:${(i*940/40).toFixed(1)}px"></div>`;$('tks').innerHTML=h;
+  $('hudL').innerHTML=`<b>●</b> ${esc(C.hud||'')}`;
+  // ajusta o tamanho para a linha mais longa caber em 940 px
+  const meas=document.createElement('div');meas.className='ln';meas.style.cssText='position:absolute;visibility:hidden;font-size:100px';$('stage').appendChild(meas);
+  let mx=0;for(const f of FR)for(const s of[f.a,f.b]){meas.textContent=s;mx=Math.max(mx,meas.offsetWidth);}meas.remove();
+  const fs=Math.min(215,940*100/mx*.97);$('l1').style.fontSize=Math.min(170,fs*.82).toFixed(0)+'px';$('l2').style.fontSize=fs.toFixed(0)+'px';
+},(t,C)=>{
+  const D=C.dur,out=cl((t-(D-.32))/.28);
+  const n=Math.min(FR.length-1,Math.floor(t/SEG)),f=FR[n],lt=t-n*SEG;   // tempo local da frase
+  // linha a: letras digitadas, cada uma com separação RGB que some
+  const ta=.04,dA=Math.min(.06,.5/Math.max(1,f.a.length));let h='';
+  for(let i=0;i<f.a.length;i++){const a=ta+i*dA,d=lt-a;if(d<0)break;const s=Math.max(0,1-d/.22)*14;
+    h+=`<i style="text-shadow:${s.toFixed(1)}px 0 0 rgba(255,0,170,.85),${(-s).toFixed(1)}px 0 0 rgba(0,220,255,.75);transform:translateY(${((1-Math.min(1,sp(d,26,.6)))*-30).toFixed(1)}px)">${f.a[i]===' '?'&nbsp;':esc(f.a[i])}</i>`;}
+  $('l1').innerHTML=h;
+  // linha b: decodifica (glifos que trocam a cada quadro até assentar), cor de destaque que vira tinta
+  const tb=ta+f.a.length*dA+.12;let g='';
+  for(let i=0;i<f.b.length;i++){const a=tb+i*.035,d=lt-a,c=f.b[i];if(d<0){g+=`<i style="opacity:0">${c===' '?'&nbsp;':esc(c)}</i>`;continue;}
+    const fix=d>.34+i*.02;const ch=c===' '?'&nbsp;':fix?esc(c):GL[Math.floor(hsh(i*31+Math.floor(t*30)+n*7)*GL.length)];
+    const col=fix?`color-mix(in srgb,var(--ac) ${Math.round((1-cl((lt-tb-.55-f.b.length*.035)/.3))*100)}%,var(--ink))`:'var(--ac)';
+    g+=`<i style="color:${col};opacity:${fix?1:.85}">${ch}</i>`;}
+  $('l2').innerHTML=g;$('l2').className='ln'+(n%2?' dir':'');
+  // sublinhado embaixo da linha b
+  const ub=e5(cl((lt-tb-.5-f.b.length*.035)/.3));const ul=$('ul');ul.style.top=($('l2').offsetTop+$('l2').offsetHeight+18)+'px';
+  ul.style.width='100%';ul.style.transformOrigin=n%2?'100% 50%':'0 50%';ul.style.transform=`scaleX(${ub.toFixed(3)})`;
+  // saída da frase: corte em fatias (cada fatia desliza para um lado)
+  const xo=n<FR.length-1?cl((lt-(SEG-.22))/.2):0;const blk=$('blk');
+  if(xo>0){const st=[];for(let s=0;s<8;s++){const y0=s*12.5,y1=y0+12.5,dx=(s%2?1:-1)*e3(xo)*(300+s*40);st.push(`${dx}px`);}
+    blk.style.clipPath='none';blk.style.transform=`translateX(${(Math.sin(t*90)*e3(xo)*14).toFixed(1)}px) skewX(${(-e3(xo)*14).toFixed(1)}deg)`;blk.style.opacity=(1-e3(xo)).toFixed(3);blk.style.filter=`blur(${(e3(xo)*8).toFixed(1)}px)`;}
+  else{blk.style.transform='none';blk.style.opacity=1;blk.style.filter='none';}
+  // entrada da frase: bloco "estala" de cima com leve zoom
+  const ek=sp(lt,22,.55);blk.style.top=(-200-(1-ek)*40).toFixed(1)+'px';
+  // régua com cabeçote andando
+  const pr=cl(t/(D-.3));$('ph').style.left=(pr*940).toFixed(1)+'px';
+  $('hudR').textContent=`${String(n+1).padStart(2,'0')} / ${String(FR.length).padStart(2,'0')} · ${(t).toFixed(2)}s`;
+  show($('rul'),cl((t-.05)/.2)*(1-out));show($('hud'),cl((t-.1)/.2)*.85*(1-out));
+  // câmera: punch a cada frase + tremor curto no impacto
+  const pk=Math.exp(-6*lt)*Math.sin(lt*20)*40;
+  const cam=[Math.sin(t*1.3)*6,-60+Math.sin(t*2)*4,pk+lt*18,4,(n%2?-5:5)*(1-ek),0,.88];$('o').style.transform=TR(cam);
+  $('o').style.opacity=(1-out).toFixed(3);
+  fundo(t,{dof:0});flash(t,SEG*Math.max(1,n),.18,.16);
+},6.4);
+</script></body></html>

@@ -1,0 +1,29 @@
+{
+  "_sobre": "Ganchos fortes para os 3 primeiros segundos (Editor Magnético Estúdio). Cada gancho tem o texto da tela, como o motion entra e um exemplo de fala. 'atras' = palavra grande atrás da cabeça; 'frente' = linha curta na frente.",
+  "ganchos": [
+    {"id": "g01", "tipo": "Erro comum", "tela": {"frente": "você está fazendo", "atras": "ERRADO"}, "motion": "palavra gigante sobe atrás da cabeça + zoom in", "fala": "Você está postando vídeo do jeito errado."},
+    {"id": "g02", "tipo": "Erro comum", "tela": {"frente": "pare de", "atras": "PAGAR ALUGUEL"}, "motion": "texto atrás da cabeça + câmera aproxima", "fala": "Para de pagar aluguel em Orlando."},
+    {"id": "g03", "tipo": "Número", "tela": {"frente": "seu vídeo morre em", "atras": "3s"}, "motion": "anel contando 3, 2, 1 + número atrás da cabeça", "fala": "Seu vídeo não tem alcance por causa dos três primeiros segundos."},
+    {"id": "g04", "tipo": "Número", "tela": {"frente": "com apenas", "atras": "$72 MIL"}, "motion": "contador 3D sobe até o valor", "fala": "Com apenas 72 mil dólares você reserva essa casa."},
+    {"id": "g05", "tipo": "Número", "tela": {"frente": "eu testei por", "atras": "30 DIAS"}, "motion": "calendário vira as páginas atrás de você", "fala": "Eu testei isso por 30 dias e olha o resultado."},
+    {"id": "g06", "tipo": "Segredo", "tela": {"frente": "ninguém te conta", "atras": "ISSO"}, "motion": "luz revela a palavra atrás da cabeça", "fala": "Tem uma coisa que ninguém te conta sobre comprar casa nos EUA."},
+    {"id": "g07", "tipo": "Segredo", "tela": {"frente": "o que os grandes", "atras": "ESCONDEM"}, "motion": "palavra embaralha e decodifica", "fala": "O que os grandes perfis escondem de você."},
+    {"id": "g08", "tipo": "Pergunta", "tela": {"frente": "você sabia que", "atras": "?"}, "motion": "interrogação 3D gira atrás de você", "fala": "Você sabia que dá pra financiar sem histórico de crédito?"},
+    {"id": "g09", "tipo": "Pergunta", "tela": {"frente": "vale a pena", "atras": "AINDA?"}, "motion": "palavra quica letra a letra", "fala": "Ainda vale a pena investir em Orlando?"},
+    {"id": "g10", "tipo": "Comparativo", "tela": {"frente": "aluguel ou", "atras": "COMPRA?"}, "motion": "dois cartões tampados entram dos lados", "fala": "Aluguel ou compra: olha esse comparativo."},
+    {"id": "g11", "tipo": "Comparativo", "tela": {"frente": "antes", "atras": "× DEPOIS"}, "motion": "cartão gira do antes para o depois", "fala": "Olha a diferença do antes e depois."},
+    {"id": "g12", "tipo": "Polêmica", "tela": {"frente": "vou falar o que", "atras": "NINGUÉM FALA"}, "motion": "tela treme e a palavra bate atrás da cabeça", "fala": "Vou falar o que ninguém tem coragem de falar."},
+    {"id": "g13", "tipo": "Polêmica", "tela": {"frente": "isso é", "atras": "MENTIRA"}, "motion": "carimbo vermelho cai na tela", "fala": "Isso que te falaram sobre crédito é mentira."},
+    {"id": "g14", "tipo": "Lista", "tela": {"frente": "3 coisas que", "atras": "MUDARAM TUDO"}, "motion": "3 cartões descolam um a um", "fala": "Três coisas que mudaram o meu negócio."},
+    {"id": "g15", "tipo": "Lista", "tela": {"frente": "salve esse vídeo", "atras": "5 DICAS"}, "motion": "lista com checks + selo de salvar", "fala": "Salva esse vídeo: cinco dicas pra vender mais."},
+    {"id": "g16", "tipo": "React", "tela": {"frente": "olha o que", "atras": "ELE FEZ"}, "motion": "vídeo de cima entra deslizando + divisória lima", "fala": "Olha o que esse corretor fez nesse vídeo."},
+    {"id": "g17", "tipo": "React", "tela": {"frente": "concordo?", "atras": "NÃO"}, "motion": "vídeo congela e a palavra bate", "fala": "Esse vídeo diz que é fácil. Não é."},
+    {"id": "g18", "tipo": "Resultado", "tela": {"frente": "saí de 0 a", "atras": "100 MIL"}, "motion": "gráfico de vidro sobe atrás de você", "fala": "Saí de zero a cem mil seguidores assim."},
+    {"id": "g19", "tipo": "Resultado", "tela": {"frente": "vendido em", "atras": "7 DIAS"}, "motion": "placa de vendido + contador", "fala": "Essa casa foi vendida em sete dias."},
+    {"id": "g20", "tipo": "Dor", "tela": {"frente": "cansado de", "atras": "NÃO VENDER?"}, "motion": "palavra cai pesada atrás da cabeça", "fala": "Cansado de postar e não vender nada?"},
+    {"id": "g21", "tipo": "Dor", "tela": {"frente": "seu vídeo está", "atras": "INVISÍVEL"}, "motion": "palavra some e reaparece com brilho", "fala": "Seu vídeo está invisível pro algoritmo."},
+    {"id": "g22", "tipo": "Promessa", "tela": {"frente": "em 30 segundos", "atras": "VOCÊ APRENDE"}, "motion": "cronômetro corre no canto", "fala": "Em 30 segundos você aprende a fazer isso."},
+    {"id": "g23", "tipo": "Promessa", "tela": {"frente": "faça isso e", "atras": "TRIPLIQUE"}, "motion": "número 3× explode atrás de você", "fala": "Faça isso e triplique as visualizações."},
+    {"id": "g24", "tipo": "Curiosidade", "tela": {"frente": "espera até o", "atras": "FINAL"}, "motion": "barra de progresso enche no topo", "fala": "Espera até o final, porque a última dica é a melhor."}
+  ]
+}

@@ -1,0 +1,90 @@
+<!doctype html><html><head><meta charset="utf-8"><title>M02 · Celular macro</title>
+<link rel="stylesheet" href="../motor/motor3d.css">
+<style>
+/* tela do app: painel de vendas */
+.pn{position:absolute;inset:0;padding:112px 28px 0;background:var(--scr)}
+.pn .hd{display:flex;align-items:center;gap:16px;margin:0 6px 22px}
+.pn .av{width:70px;height:70px;border-radius:50%;background:var(--chip);background-size:54px;background-position:center;background-repeat:no-repeat;flex:none}
+.pn .hd b{display:block;font-size:30px;letter-spacing:-.03em}.pn .hd i{font-style:normal;font-size:21px;color:var(--sub);font-weight:600}
+.slot{height:250px;border-radius:34px;background:var(--chip);border:3px dashed var(--cardline);margin-bottom:26px}
+.pn h3{margin:0 8px 14px;font-size:26px;letter-spacing:-.02em;display:flex;justify-content:space-between}
+.pn h3 span{color:var(--ac);font-size:21px}
+.it{display:flex;align-items:center;gap:18px;padding:18px;border-radius:28px;background:var(--card);border:1px solid var(--cardline);margin-bottom:14px;box-shadow:0 10px 26px rgba(0,0,0,.07)}
+.it .ic{width:68px;height:68px;border-radius:20px;background:var(--chip);flex:none;background-size:54px;background-position:center;background-repeat:no-repeat}
+.it b{display:block;font-size:25px;letter-spacing:-.02em}.it i{font-style:normal;font-size:20px;color:var(--sub);font-weight:600}
+.it em{margin-left:auto;font-style:normal;font-size:24px;font-weight:800;letter-spacing:-.02em}
+.tb{position:absolute;left:28px;right:28px;bottom:50px;height:96px;font-size:30px}
+/* cartão de destaque (sai da tela em 3D) */
+.dt{position:absolute;left:-218px;top:-328px;width:436px;height:250px;border-radius:34px;padding:26px 30px;transform-style:preserve-3d;
+  background:linear-gradient(150deg,var(--ac2),var(--ac));color:var(--onac);box-shadow:0 30px 80px var(--acglow);overflow:hidden}
+.dt .r{font-size:23px;font-weight:700;opacity:.88}
+.dt .v{font-size:76px;font-weight:800;letter-spacing:-.05em;line-height:1.05;margin-top:6px;white-space:nowrap}
+.dt .sp{position:absolute;inset:0;mix-blend-mode:screen;pointer-events:none}
+.dt svg{position:absolute;right:26px;bottom:26px}
+.selo{position:absolute;left:30px;bottom:24px;display:flex;align-items:center;gap:10px;padding:9px 18px 9px 10px;border-radius:999px;background:rgba(255,255,255,.95);color:#14110F;font-size:21px;font-weight:800;transform-origin:20% 50%}
+.selo .ck{width:30px;height:30px;border-radius:50%;background:var(--ac);position:relative}
+.selo .ck:after{content:'';position:absolute;left:10px;top:5px;width:8px;height:14px;border-right:4px solid var(--onac);border-bottom:4px solid var(--onac);transform:rotate(40deg)}
+.halo{position:absolute;left:-330px;top:-330px;width:660px;height:400px;border-radius:50%;background:radial-gradient(closest-side,var(--acglow),transparent);filter:blur(30px);pointer-events:none}
+.ic3{position:absolute;width:190px;height:190px}
+</style></head><body>
+<div id="stage"><div id="cena">
+  <div class="kt" id="tit" style="top:235px;font-size:84px;font-weight:800;letter-spacing:-.045em;line-height:1.02"></div>
+  <div id="world"><div class="obj" id="o"></div></div>
+</div></div>
+<script src="../motor/temas3d.js"></script>
+<script src="../motor/motor3d.js"></script>
+<script>
+const PADRAO={tema:'claro-laranja',dur:6.5,
+  titulo:'Suas vendas',destaque:'na palma da mão',
+  tela:{titulo:'Doce Lar Confeitaria',sub:'Quinta, 4 de dezembro',icone:'cup',lista:'Pedidos de hoje',botao:'Novo pedido',
+    itens:[['gift','Bolo de pote · 6 un.','Marina · 10:40','R$ 72'],['heart','Torta de limão','Paulo · 11:15','R$ 89'],['star','Brigadeiro gourmet','Júlia · 13:30','R$ 54']]},
+  detalhe:{rotulo:'Vendas hoje',prefixo:'R$ ',valor:2480,casas:0,selo:'Confirmado'},
+  icone:'money-bag'};
+const ICO=n=>`background-image:url(../../assets/icons/dynamic-color/${n}.png)`;
+Studio.iniciar(PADRAO,C=>{
+  const T=C.tela;
+  const tela=`<div class="view pn"><div class="hd"><div class="av" style="${ICO(T.icone)}"></div><div><b>${T.titulo}</b><i>${T.sub}</i></div></div>
+    <div class="slot" id="slot"></div><h3>${T.lista}<span>ver todos</span></h3>
+    ${T.itens.map(([ic,a,b,v],i)=>`<div class="it" id="it${i}"><div class="ic" style="${ICO(ic)}"></div><div><b>${a}</b><i>${b}</i></div><em>${v||''}</em></div>`).join('')}
+    <div class="btn tb">${T.botao}</div></div>`;
+  const D=C.detalhe;
+  $('o').innerHTML=celular('ph',tela)+`<div class="halo" id="halo"></div>
+    <div class="dt" id="dt"><div class="r">${D.rotulo}</div><div class="v" id="val"></div>
+      <svg width="150" height="70" viewBox="0 0 150 70"><path id="ln" d="M4 60 L34 46 L60 52 L92 26 L118 32 L146 6" fill="none" stroke="rgba(255,255,255,.9)" stroke-width="6" stroke-linecap="round" stroke-linejoin="round" pathLength="1" stroke-dasharray="1"/></svg>
+      <div class="selo" id="selo"><div class="ck"></div>${D.selo}</div><div class="sp" id="dtS"></div></div>
+    <div class="icon ic3" id="ic3" style="${ICO(C.icone).replace('background-image','background-image')}"></div>`;
+},(t,C)=>{
+  const D=C.dur,dt=C.detalhe;
+  // câmera: rasante sobre a lista (de baixo para cima) → para no cartão de destaque → recua mostrando o celular girando
+  const P=K([[0,[200,-230,660,50,-14,-9,1.32]],
+    [1.05,[90,-110,630,40,-6,-3,1.26],e3],
+    [2.0,[0,240,560,22,0,0,1.18]],
+    [2.95,[0,250,520,16,4,0,1.2],eo],
+    [3.75,[0,120,40,10,-24,-3,.84]],
+    [5.0,[0,110,0,8,20,2,.82]],
+    [D,[0,100,-40,10,10,1,.8]]]);
+  const p=P(t);$('o').style.transform=TR(p);
+  // cartão de destaque: nasce na tela (z 0) e levanta em 3D quando a câmera chega
+  const lift=sp(t-2.05,20,.62),out=sp(t-3.2,18,.7);
+  const z=lift*90+out*60,sc=1+lift*.1-out*.02,ry=-out*14,rx=lift*-6;
+  $('dt').style.transform=`translate3d(${(out*230).toFixed(1)}px,${(-out*170).toFixed(1)}px,${z.toFixed(1)}px) rotateX(${rx.toFixed(2)}deg) rotateY(${ry.toFixed(2)}deg) scale(${sc.toFixed(4)})`;
+  $('dt').style.boxShadow=`0 ${(20+lift*40).toFixed(0)}px ${(50+lift*60).toFixed(0)}px var(--acglow)`;
+  $('val').textContent=(dt.prefixo||'')+count(t,1.7,2.9,0,dt.valor,dt.casas||0);
+  $('ln').style.strokeDashoffset=(1-eo(cl((t-1.9)/.9))).toFixed(3);
+  const sk=sp(t-2.55,22,.5);$('selo').style.transform=`scale(${Math.max(0,sk).toFixed(4)})`;$('selo').style.opacity=cl(sk*2).toFixed(3);
+  $('halo').style.opacity=(cl((t-2.0)/.4)*(.9-.4*cl((t-3.4)/.5))).toFixed(3);
+  $('halo').style.transform=`translate3d(${(out*230).toFixed(1)}px,${(-out*170).toFixed(1)}px,-10px) scale(${(.7+.4*lift).toFixed(3)})`;
+  specSweep($('dtS'),t,30,.35);
+  // ícone 3D que pula ao lado do cartão no recuo
+  const ik=sp(t-3.55,20,.55);$('ic3').style.left='-400px';$('ic3').style.top='120px';
+  $('ic3').style.transform=`translate3d(${(-30+Math.sin(t*2.2)*8).toFixed(1)}px,${(Math.cos(t*2)*10).toFixed(1)}px,160px) rotate(${(-12+8*Math.sin(t*1.7)).toFixed(2)}deg) scale(${Math.max(0,ik).toFixed(4)})`;
+  $('ic3').style.opacity=cl(ik*2).toFixed(3);
+  // itens da lista acendem quando a câmera passa
+  for(let i=0;i<3;i++){const tc=1.2-i*.32,h=Math.max(0,1-Math.abs(t-tc)/.35);$('it'+i).style.boxShadow=`0 10px 26px rgba(0,0,0,.07),0 0 0 ${(3*h).toFixed(1)}px var(--ac)`;}
+  words($('tit'),[[C.titulo,3.45],[`<span class="se ac" style="font-weight:400;font-size:100px">${C.destaque}</span>`,3.7]],t,D-.35,18);
+  specSweep($('phS'),t,22,.4);
+  const dof=cl((t-.05)/.2)*(1-cl((t-3.2)/.5));
+  fundo(t,{dof:dof*.95});
+  flash(t,2.55,.18,.2);
+},6.5);
+</script></body></html>

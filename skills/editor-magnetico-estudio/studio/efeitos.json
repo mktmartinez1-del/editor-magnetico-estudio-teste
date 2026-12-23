@@ -1,0 +1,650 @@
+{
+ "_sobre": "Efeitos aplicados no vídeo da PESSOA (não só motion). Troque pelo id ou chave no blocos.json: {\"t\":3.2,\"efeito\":\"vertigo\",\"dur\":2.5,\"texto\":\"...\"}. status: pronto = já sai com o template base; adaptar = base existe, falta ligar ao recorte/tempo; construir = novo. Referência de linguagem (só a ideia, nada copiado): lista pública de efeitos do Creator Studio (tenfoldmarketing) e o reels '17 claude video effects'.",
+ "recorte": "studio/motor/recorte.py (RVM se houver; senão Apple Vision no Mac ou HyperFrames)",
+ "efeitos": [
+  {
+   "id": "fx01",
+   "chave": "orbita",
+   "nome": "Órbita",
+   "faz": "Cards com vídeos/posts da pessoa giram em volta dela",
+   "quando": "mostrar portfólio, 'meus reels', resultados",
+   "como": "cards em anel 3D (rotateY) atrás e na frente; os da frente passam por cima do recorte",
+   "precisa": [
+    "recorte da pessoa",
+    "mídia do cliente (prints, vídeos, capas)"
+   ],
+   "status": "construir",
+   "base": []
+  },
+  {
+   "id": "fx02",
+   "chave": "quebra-quadro",
+   "nome": "Quebra-quadro",
+   "faz": "O vídeo encolhe virando um card e a pessoa sai para fora dele",
+   "quando": "virada, 'olha isso', início de explicação",
+   "como": "vídeo vira card com borda e sombra; o recorte da pessoa fica em tamanho cheio, saindo da borda",
+   "precisa": [
+    "recorte da pessoa"
+   ],
+   "status": "construir",
+   "base": []
+  },
+  {
+   "id": "fx03",
+   "chave": "parede-palavras",
+   "nome": "Parede de palavras",
+   "faz": "Palavras gigantes passam atrás da pessoa e trocam na palavra falada",
+   "quando": "frase-chave, lista falada, ênfase",
+   "como": "texto 300–400 px atrás do recorte, marquee lento; troca no tempo da palavra",
+   "precisa": [
+    "recorte da pessoa",
+    "tempo das palavras"
+   ],
+   "status": "pronto",
+   "base": [
+    "efeitos.py"
+   ]
+  },
+  {
+   "id": "fx04",
+   "chave": "zoom-digital",
+   "nome": "Zoom digital",
+   "faz": "Aproxima devagar no rosto e dá um tranco seco na palavra-chave",
+   "quando": "tensão, revelação, 'presta atenção'",
+   "como": "escala 1→1,12 em 3 s centrada no rosto; no beat, salto para 1,35 em 1 quadro e mola",
+   "precisa": [
+    "rastreio do rosto",
+    "tempo das palavras"
+   ],
+   "status": "pronto",
+   "base": [
+    "efeitos.py"
+   ]
+  },
+  {
+   "id": "fx05",
+   "chave": "parede-manchetes",
+   "nome": "Parede de manchetes",
+   "faz": "A parede atrás se enche de manchetes",
+   "quando": "notícia, polêmica, 'todo mundo está falando'",
+   "como": "cards de manchete entram em cascata atrás do recorte",
+   "precisa": [
+    "recorte da pessoa"
+   ],
+   "status": "adaptar",
+   "base": [
+    "m10"
+   ]
+  },
+  {
+   "id": "fx06",
+   "chave": "zoom-atravessa",
+   "nome": "Corte zoom-através",
+   "faz": "A câmera mergulha na pessoa e sai na próxima cena",
+   "quando": "troca de assunto, transição entre clipes",
+   "como": "zoom rápido 1→4 no centro (olho/boca) com desfoque de movimento e corte na escala máxima",
+   "precisa": [
+    "rastreio do rosto"
+   ],
+   "status": "construir",
+   "base": []
+  },
+  {
+   "id": "fx07",
+   "chave": "clones",
+   "nome": "Clones",
+   "faz": "Outras cópias da pessoa aparecem do lado, no ritmo das palavras",
+   "quando": "'eu, eu e eu', várias funções, humor",
+   "como": "recorte duplicado com atraso e deslocamento lateral, entra com pop",
+   "precisa": [
+    "recorte da pessoa",
+    "tempo das palavras"
+   ],
+   "status": "pronto",
+   "base": [
+    "efeitos.py"
+   ]
+  },
+  {
+   "id": "fx08",
+   "chave": "parede-capas",
+   "nome": "Parede de capas",
+   "faz": "As capas dos reels viram uma grade na parede atrás",
+   "quando": "prova de volume, 'já fiz 300 vídeos'",
+   "como": "grade 3D de capas atrás do recorte, entra em onda",
+   "precisa": [
+    "recorte da pessoa",
+    "mídia do cliente (prints, vídeos, capas)"
+   ],
+   "status": "adaptar",
+   "base": [
+    "m19"
+   ]
+  },
+  {
+   "id": "fx09",
+   "chave": "mundo-app",
+   "nome": "Mundo do app",
+   "faz": "A tela de um app ocupa o fundo e a pessoa fica na frente",
+   "quando": "explicar ferramenta, site, painel",
+   "como": "print/tela em tela cheia atrás do recorte, com leve parallax",
+   "precisa": [
+    "recorte da pessoa",
+    "mídia do cliente (prints, vídeos, capas)"
+   ],
+   "status": "construir",
+   "base": []
+  },
+  {
+   "id": "fx10",
+   "chave": "pilha-dados",
+   "nome": "Pilha de dados",
+   "faz": "Cards com barras que crescem empilham acima da pessoa",
+   "quando": "comparar números, ranking",
+   "como": "cards de vidro com barras animadas em z acima da cabeça",
+   "precisa": [
+    "recorte da pessoa"
+   ],
+   "status": "adaptar",
+   "base": [
+    "m13"
+   ]
+  },
+  {
+   "id": "fx11",
+   "chave": "texto-colado",
+   "nome": "Etiqueta colada",
+   "faz": "Uma etiqueta presa no boné ou no peito acompanha a pessoa",
+   "quando": "nome, cargo, 'eu', apelido",
+   "como": "etiqueta presa ao rastreio do rosto/peito com leve inclinação",
+   "precisa": [
+    "rastreio do rosto"
+   ],
+   "status": "construir",
+   "base": []
+  },
+  {
+   "id": "fx12",
+   "chave": "holofote",
+   "nome": "Holofote",
+   "faz": "A sala escurece, a pessoa fica iluminada e as palavras-chave aparecem grandes",
+   "quando": "momento sério, frase de impacto",
+   "como": "fundo escurece 85% (recorte fica claro) + vinheta + palavra grande",
+   "precisa": [
+    "recorte da pessoa",
+    "tempo das palavras"
+   ],
+   "status": "pronto",
+   "base": [
+    "efeitos.py"
+   ]
+  },
+  {
+   "id": "fx13",
+   "chave": "congela-legenda",
+   "nome": "Congela e aponta",
+   "faz": "A imagem congela e setas/rótulos apontam para a pessoa",
+   "quando": "apresentar-se, explicar parte da cena",
+   "como": "freeze frame + leve dessaturação + rótulos com linhas desenhando",
+   "precisa": [
+    "recorte da pessoa"
+   ],
+   "status": "construir",
+   "base": []
+  },
+  {
+   "id": "fx14",
+   "chave": "celular-3d",
+   "nome": "Celular 3D ao lado",
+   "faz": "Um celular 3D voa e para ao lado da pessoa mostrando uma tela",
+   "quando": "app, produto, site",
+   "como": "nosso celular 3D em modo transparente ao lado do rosto",
+   "precisa": [
+    "mídia do cliente (prints, vídeos, capas)"
+   ],
+   "status": "pronto",
+   "base": [
+    "m01"
+   ]
+  },
+  {
+   "id": "fx15",
+   "chave": "checklist",
+   "nome": "Checklist",
+   "faz": "Cada passo é marcado na hora em que é falado",
+   "quando": "passos, requisitos, 'você precisa de 3 coisas'",
+   "como": "lista com checks animados no tempo de cada item",
+   "precisa": [
+    "tempo das palavras"
+   ],
+   "status": "pronto",
+   "base": [
+    "m11"
+   ]
+  },
+  {
+   "id": "fx16",
+   "chave": "chamada-ligada",
+   "nome": "Cards ligados",
+   "faz": "Cards presos à pessoa por linhas que a acompanham",
+   "quando": "explicar partes, citar ferramentas",
+   "como": "cards com linha até o ponto rastreado (rosto/mão)",
+   "precisa": [
+    "rastreio do rosto"
+   ],
+   "status": "construir",
+   "base": []
+  },
+  {
+   "id": "fx17",
+   "chave": "odometro",
+   "nome": "Odômetro",
+   "faz": "Números sobem dígito a dígito, como contador de km",
+   "quando": "faturamento, seguidores, preço",
+   "como": "dígitos em rolos verticais com mola por casa decimal",
+   "precisa": [],
+   "status": "adaptar",
+   "base": [
+    "m12"
+   ]
+  },
+  {
+   "id": "fx18",
+   "chave": "antes-depois",
+   "nome": "Antes e depois",
+   "faz": "Uma linha de corte transforma o vídeo cru no editado",
+   "quando": "mostrar resultado da edição/serviço",
+   "como": "duas versões sincronizadas com wipe diagonal",
+   "precisa": [
+    "mídia do cliente (prints, vídeos, capas)"
+   ],
+   "status": "pronto",
+   "base": [
+    "m14"
+   ]
+  },
+  {
+   "id": "fx19",
+   "chave": "grafico-cresce",
+   "nome": "Gráfico que cresce",
+   "faz": "Um gráfico desenha atrás da pessoa e dispara na palavra",
+   "quando": "crescimento, resultado",
+   "como": "linha/área desenhando atrás do recorte, pico no beat",
+   "precisa": [
+    "recorte da pessoa",
+    "tempo das palavras"
+   ],
+   "status": "adaptar",
+   "base": [
+    "m13"
+   ]
+  },
+  {
+   "id": "fx20",
+   "chave": "adesivo-congelado",
+   "nome": "Adesivo congelado",
+   "faz": "O quadro congelado vira um adesivo recortado com notas à mão",
+   "quando": "momento engraçado, 'esse sou eu quando…'",
+   "como": "freeze do recorte + borda branca grossa + sombra + rabiscos à mão",
+   "precisa": [
+    "recorte da pessoa"
+   ],
+   "status": "construir",
+   "base": []
+  },
+  {
+   "id": "fx21",
+   "chave": "comentario",
+   "nome": "Bolha de comentário",
+   "faz": "O comentário se digita, é postado e a resposta com o link chega",
+   "quando": "CTA 'comenta X', responder seguidor",
+   "como": "card de comentário do Instagram digitando + resposta entrando",
+   "precisa": [],
+   "status": "adaptar",
+   "base": [
+    "m17",
+    "m21"
+   ]
+  },
+  {
+   "id": "fx22",
+   "chave": "tela-verde",
+   "nome": "Tela verde",
+   "faz": "A pessoa encolhe para baixo e a tela inteira vira o assunto",
+   "quando": "comentar notícia, site, print, vídeo",
+   "como": "fundo vira a mídia; recorte da pessoa pequeno na parte de baixo",
+   "precisa": [
+    "recorte da pessoa",
+    "mídia do cliente (prints, vídeos, capas)"
+   ],
+   "status": "pronto",
+   "base": [
+    "efeitos.py"
+   ]
+  },
+  {
+   "id": "fx23",
+   "chave": "apagao",
+   "nome": "Apagão",
+   "faz": "As luzes apagam na frase e voltam na próxima",
+   "quando": "suspense, piada, virada",
+   "como": "quadros pretos curtos (ou -90% de brilho) com o som cortando junto",
+   "precisa": [
+    "tempo das palavras"
+   ],
+   "status": "pronto",
+   "base": [
+    "efeitos.py"
+   ]
+  },
+  {
+   "id": "fx24",
+   "chave": "timeline-fogo",
+   "nome": "Timeline em chamas",
+   "faz": "Uma timeline de edição se monta na frente e pega fogo na palavra",
+   "quando": "'pare de editar', dor do editor",
+   "como": "linha do tempo com clipes entrando + partículas de fogo/brasa",
+   "precisa": [
+    "tempo das palavras"
+   ],
+   "status": "construir",
+   "base": []
+  },
+  {
+   "id": "fx25",
+   "chave": "recua-revela",
+   "nome": "Recua e revela",
+   "faz": "O vídeo encolhe para dentro de uma janela de app e é editado ali",
+   "quando": "bastidor, 'como fiz esse vídeo'",
+   "como": "câmera recua: o vídeo vira um card numa janela de editor com cursor",
+   "precisa": [
+    "mídia do cliente (prints, vídeos, capas)"
+   ],
+   "status": "adaptar",
+   "base": [
+    "m03"
+   ]
+  },
+  {
+   "id": "fx26",
+   "chave": "blocos-derrubados",
+   "nome": "Blocos derrubados",
+   "faz": "Placas com nomes batem na parede e são derrubadas uma a uma",
+   "quando": "eliminar opções, mitos, concorrentes",
+   "como": "placas 3D atrás do recorte; queda com física simples",
+   "precisa": [
+    "recorte da pessoa",
+    "tempo das palavras"
+   ],
+   "status": "construir",
+   "base": []
+  },
+  {
+   "id": "fx27",
+   "chave": "vidro-estilhaca",
+   "nome": "Vidro estilhaçado",
+   "faz": "O quadro vira vidro flutuante e estilhaça revelando a pessoa",
+   "quando": "abertura forte, revelação",
+   "como": "malha de cacos (clip-path) com rotação 3D e reflexo",
+   "precisa": [],
+   "status": "construir",
+   "base": []
+  },
+  {
+   "id": "fx28",
+   "chave": "colagem-papel",
+   "nome": "Colagem de papel",
+   "faz": "O fundo rasga em colagem de papel com letras recortadas",
+   "quando": "estética zine, humor, polêmica",
+   "como": "fundo vira textura de papel rasgado + letras de revista",
+   "precisa": [
+    "recorte da pessoa"
+   ],
+   "status": "construir",
+   "base": []
+  },
+  {
+   "id": "fx29",
+   "chave": "rabisco-vivo",
+   "nome": "Rabisco vivo",
+   "faz": "Um traço de giz contorna a pessoa e rabiscos se desenham nas palavras",
+   "quando": "explicação leve, ensino",
+   "como": "contorno do recorte em traço tremido (boil 8 fps) + doodles",
+   "precisa": [
+    "recorte da pessoa",
+    "tempo das palavras"
+   ],
+   "status": "construir",
+   "base": []
+  },
+  {
+   "id": "fx30",
+   "chave": "codigo-scan",
+   "nome": "Scan de código",
+   "faz": "A imagem vira código e volta",
+   "quando": "tecnologia, IA, 'por trás'",
+   "como": "imagem convertida em caracteres (ASCII) por luminância, ida e volta",
+   "precisa": [],
+   "status": "construir",
+   "base": []
+  },
+  {
+   "id": "fx31",
+   "chave": "pilha-palavras",
+   "nome": "Pilha de palavras",
+   "faz": "As coisas citadas caem como blocos e empilham numa linha",
+   "quando": "listar itens, ferramentas",
+   "como": "blocos com texto caindo com quique e empilhando",
+   "precisa": [
+    "tempo das palavras"
+   ],
+   "status": "construir",
+   "base": []
+  },
+  {
+   "id": "fx32",
+   "chave": "vertigo",
+   "nome": "Vertigo",
+   "faz": "A pessoa fica parada enquanto o fundo se estica para longe",
+   "quando": "choque, percepção, 'quando eu entendi'",
+   "como": "dolly zoom: fundo escala/perspectiva oposta ao recorte fixo",
+   "precisa": [
+    "recorte da pessoa"
+   ],
+   "status": "pronto",
+   "base": [
+    "efeitos.py"
+   ]
+  },
+  {
+   "id": "fx33",
+   "chave": "dentro-fora",
+   "nome": "Dentro e fora",
+   "faz": "O corpo vira janela para outro clipe e depois a sala vira esse clipe",
+   "quando": "transição criativa entre cenas",
+   "como": "recorte usado como máscara de outro vídeo; depois troca fundo",
+   "precisa": [
+    "recorte da pessoa",
+    "mídia do cliente (prints, vídeos, capas)"
+   ],
+   "status": "construir",
+   "base": []
+  },
+  {
+   "id": "fx34",
+   "chave": "texto-parede",
+   "nome": "Texto na parede",
+   "faz": "Uma palavra se imprime na parede real e duas palavras grandes chegam",
+   "quando": "título do assunto",
+   "como": "texto com perspectiva e multiply na parede atrás do recorte",
+   "precisa": [
+    "recorte da pessoa"
+   ],
+   "status": "construir",
+   "base": []
+  },
+  {
+   "id": "fx35",
+   "chave": "capa-revista",
+   "nome": "Capa de revista",
+   "faz": "A cena vira capa de revista enquanto a pessoa continua falando",
+   "quando": "autoridade, conquista, 'virei notícia'",
+   "como": "moldura de revista (logo, chamadas, código de barras) sobre o vídeo",
+   "precisa": [
+    "recorte da pessoa"
+   ],
+   "status": "construir",
+   "base": []
+  },
+  {
+   "id": "fx36",
+   "chave": "neon",
+   "nome": "Letreiro neon",
+   "faz": "A frase acende como letreiro neon na parede",
+   "quando": "frase de marca, bordão",
+   "como": "texto com brilho neon piscando ao ligar, atrás do recorte",
+   "precisa": [
+    "recorte da pessoa"
+   ],
+   "status": "adaptar",
+   "base": [
+    "m08"
+   ]
+  },
+  {
+   "id": "fx37",
+   "chave": "vidro-espacial",
+   "nome": "Painéis de vidro",
+   "faz": "Três painéis de vidro fosco flutuam em volta para 3 passos",
+   "quando": "3 passos, 3 pilares",
+   "como": "3 cards de vidro (backdrop blur) em z diferentes ao redor",
+   "precisa": [
+    "recorte da pessoa"
+   ],
+   "status": "adaptar",
+   "base": [
+    "m11"
+   ]
+  },
+  {
+   "id": "fx38",
+   "chave": "foco-rack",
+   "nome": "Troca de foco",
+   "faz": "O foco passa da pessoa para um título, como uma lente",
+   "quando": "virada de assunto, título",
+   "como": "desfoque animado do vídeo + título entrando nítido (e volta)",
+   "precisa": [],
+   "status": "construir",
+   "base": []
+  },
+  {
+   "id": "fx39",
+   "chave": "raios-luz",
+   "nome": "Raios de luz",
+   "faz": "A sala escurece e luz sai de trás da cabeça",
+   "quando": "revelação, momento 'eureka'",
+   "como": "raios radiais atrás do recorte + fundo escurecido",
+   "precisa": [
+    "recorte da pessoa"
+   ],
+   "status": "construir",
+   "base": []
+  },
+  {
+   "id": "fx40",
+   "chave": "tipo-vidro",
+   "nome": "Palavra de vidro",
+   "faz": "Uma palavra em vidro grosso transparente na parede",
+   "quando": "palavra-chave premium",
+   "como": "texto com refração/realce (gradientes + blur) atrás do recorte",
+   "precisa": [
+    "recorte da pessoa"
+   ],
+   "status": "construir",
+   "base": []
+  },
+  {
+   "id": "fx41",
+   "chave": "profundidade",
+   "nome": "Palavras em profundidade",
+   "faz": "As primeiras palavras chegam em tamanhos diferentes e saem de foco",
+   "quando": "abertura, gancho",
+   "como": "palavras em z variados com desfoque de profundidade",
+   "precisa": [
+    "tempo das palavras"
+   ],
+   "status": "adaptar",
+   "base": [
+    "m09"
+   ]
+  },
+  {
+   "id": "fx42",
+   "chave": "numero-gigante",
+   "nome": "Número gigante",
+   "faz": "O número falado chega enorme com uma linha pequena embaixo",
+   "quando": "estatística, preço, prazo",
+   "como": "número 400 px + legenda 30 px, entra com punch",
+   "precisa": [
+    "tempo das palavras"
+   ],
+   "status": "adaptar",
+   "base": [
+    "m12"
+   ]
+  },
+  {
+   "id": "fx43",
+   "chave": "contador-pontos",
+   "nome": "Contador de pontos",
+   "faz": "Um ponto aparece para cada item que vai ser falado",
+   "quando": "'vou te mostrar 4 coisas'",
+   "como": "pontos em linha que acendem e marcam o progresso",
+   "precisa": [
+    "tempo das palavras"
+   ],
+   "status": "construir",
+   "base": []
+  },
+  {
+   "id": "fx44",
+   "chave": "fila-chips",
+   "nome": "Fila de chips",
+   "faz": "Uma pílula aparece embaixo da legenda para cada item citado",
+   "quando": "listar ferramentas, benefícios",
+   "como": "chips entram com pop abaixo da legenda no tempo do item",
+   "precisa": [
+    "tempo das palavras"
+   ],
+   "status": "construir",
+   "base": []
+  },
+  {
+   "id": "fx45",
+   "chave": "caixa-prompt",
+   "nome": "Caixa de prompt",
+   "faz": "O que você pede para a IA se digita numa caixa de vidro",
+   "quando": "mostrar prompt, IA",
+   "como": "caixa de vidro com digitação e cursor",
+   "precisa": [],
+   "status": "pronto",
+   "base": [
+    "m15"
+   ]
+  },
+  {
+   "id": "fx46",
+   "chave": "fluxo-serifa",
+   "nome": "Fluxo em serifa",
+   "faz": "Um card escuro desenha o processo passo a passo em serifa",
+   "quando": "processo, método",
+   "como": "card escuro com passos em Instrument Serif e linhas desenhando",
+   "precisa": [],
+   "status": "adaptar",
+   "base": [
+    "m27",
+    "m26"
+   ]
+  }
+ ]
+}

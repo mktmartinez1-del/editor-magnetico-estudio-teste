@@ -1,0 +1,78 @@
+<!doctype html><html><head><meta charset="utf-8"><title>M36 · Cartão do criador 3D</title>
+<link rel="stylesheet" href="../motor/motor3d.css">
+<style>
+/* o cartão é um "produto" escuro, como um cartão de crédito preto: fica escuro em qualquer tema; o brilho e o número usam a cor da marca */
+#piv{position:absolute;left:0;top:0;transform-style:preserve-3d}
+#cd{position:absolute;isolation:isolate;transform-style:flat;left:-430px;top:-272px;width:860px;height:544px;border-radius:46px;overflow:hidden;
+  background:radial-gradient(130% 120% at 100% 0%,#2a2d2c 0%,#141615 42%,#0b0c0c 100%);
+  box-shadow:0 70px 140px rgba(0,0,0,.55),0 0 0 2px rgba(255,255,255,.10) inset,0 2px 0 rgba(255,255,255,.16) inset}
+#cd .tx{position:absolute;inset:0;opacity:.55;background:repeating-linear-gradient(115deg,rgba(255,255,255,.018) 0 2px,transparent 2px 6px)}
+#cd .gl{position:absolute;left:-30%;top:-60%;width:160%;height:220%;background:linear-gradient(105deg,transparent 40%,rgba(255,255,255,.0) 44%,rgba(255,255,255,.22) 49%,color-mix(in srgb,var(--ac2) 30%,transparent) 51%,rgba(255,255,255,0) 56%,transparent 60%);mix-blend-mode:screen}
+#cd .mk{position:absolute;left:54px;top:50px;font-size:30px;font-weight:900;letter-spacing:.18em;color:#EDEFF0}
+#cd .mk i{color:var(--ac);font-style:normal}
+#cd .nfc{position:absolute;right:58px;top:46px;width:56px;height:56px}
+#cd .nfc b{position:absolute;top:50%;border:4px solid rgba(237,239,240,.75);border-left:none;border-bottom:none;border-top-color:transparent;border-radius:0 50% 50% 0;transform:translateY(-50%)}
+.chp{position:absolute;left:54px;top:150px;width:112px;height:86px;border-radius:16px;overflow:hidden;
+  background:linear-gradient(135deg,#f3e2a8 0%,#c9a44c 35%,#8a6a22 60%,#e8cf86 100%);box-shadow:0 2px 0 rgba(255,255,255,.4) inset,0 6px 14px rgba(0,0,0,.4)}
+.chp:before{content:'';position:absolute;inset:14px 34px;border:3px solid rgba(80,56,10,.55);border-radius:8px}
+.chp:after{content:'';position:absolute;left:0;right:0;top:41px;height:3px;background:rgba(80,56,10,.55)}
+#nm{position:absolute;left:54px;top:262px;white-space:nowrap;color:#F4F5F2;font-weight:900;letter-spacing:-.05em;line-height:1}
+#nm b{font-size:170px;color:var(--ac);text-shadow:0 0 40px var(--acglow)}
+#nm span{font-size:62px;margin-left:16px;color:#EDEFF0;letter-spacing:-.03em}
+#cd .us{position:absolute;left:54px;bottom:46px;font-size:30px;font-weight:700;letter-spacing:.04em;color:rgba(237,239,240,.8)}
+#cd .rd{position:absolute;right:54px;bottom:46px;font-size:22px;font-weight:800;letter-spacing:.2em;color:rgba(237,239,240,.55);text-transform:uppercase}
+#sh{position:absolute;left:-380px;top:310px;width:760px;height:90px;border-radius:50%;background:radial-gradient(closest-side,rgba(0,0,0,.45),transparent);filter:blur(10px)}
+#halo{position:absolute;left:-520px;top:-420px;width:1040px;height:840px;border-radius:50%;background:radial-gradient(closest-side,var(--acglow),transparent 70%);opacity:.0}
+</style></head><body>
+<div id="stage"><div id="cena">
+  <div class="kt" id="tit" style="top:235px;font-size:84px;font-weight:800;letter-spacing:-.045em;line-height:1.02"></div>
+  <div id="world"><div class="obj" id="o"></div></div>
+</div></div>
+<script src="../motor/vendor/gsap.min.js"></script>
+<script src="../motor/temas3d.js"></script>
+<script src="../motor/motor3d.js"></script>
+<script>
+// Cartão do criador: um cartão preto de "membro" com chip, o número grande (seguidores, alunos, clientes...) contando,
+// uma inclinação 3D lenta e uma luz que passa. valor/casas/sufixo vêm da fala ("120 mil seguidores" -> 120, 'mil').
+const PADRAO={tema:'claro-laranja',dur:5,
+  titulo:'Bati',destaque:'120 mil seguidores',
+  marca:'ESTÚDIO',
+  valor:120,casas:0,prefixo:'',sufixo:'K',rotulo:'seguidores',
+  usuario:'@seuperfil',rodape:'Criador',
+  tConta:.9};
+let TL;
+function caber(el,max){let f=parseFloat(getComputedStyle(el).fontSize);while(el.scrollWidth>max&&f>18){f-=2;el.style.fontSize=f+'px';}}
+Studio.iniciar(PADRAO,C=>{
+  $('tit').innerHTML=`<span id="t1">${C.titulo}</span><br><span id="t2" class="se ac" style="font-weight:400;font-size:100px">${C.destaque}</span>`;
+  caber($('t2'),940);
+  const m=String(C.marca||''),k=Math.ceil(m.length/2);
+  $('o').innerHTML=`<div id="halo"></div><div id="sh"></div><div id="piv"><div id="cd"><div class="tx"></div>
+     <div class="mk">${m.slice(0,k)}<i>${m.slice(k)}</i></div>
+     <div class="nfc">${[18,30,42].map((s,i)=>`<b style="left:${6+i*10}px;width:${s}px;height:${s*1.5}px"></b>`).join('')}</div>
+     <div class="chp"></div>
+     <div id="nm"><b id="nv">0</b><span id="nr">${C.rotulo}</span></div>
+     <div class="us">${C.usuario}</div><div class="rd">${C.rodape}</div>
+     <div class="gl" id="gl"></div></div></div>`;
+  // o número final cabe no cartão: mede com o valor final
+  $('nv').textContent=(C.prefixo||'')+Number(C.valor).toLocaleString('pt-BR',{minimumFractionDigits:C.casas,maximumFractionDigits:C.casas})+(C.sufixo||'');
+  {let f=170,r=62;while($('nm').scrollWidth>752&&f>60){f-=6;r=Math.max(34,r-2);$('nv').style.fontSize=f+'px';$('nr').style.fontSize=r+'px';}}
+  gsap.defaults({ease:'expo.out',duration:.4});
+  gsap.set('#o',{scale:.86});
+  const tl=TL=gsap.timeline({paused:true});
+  tl.from('#t1',{y:50,opacity:0,filter:'blur(12px)'},.1).from('#t2',{y:50,opacity:0,filter:'blur(12px)'},.3);
+  // entra de baixo girando, pousa e fica inclinando devagar
+  tl.fromTo('#piv',{y:520,z:-300,rotationX:62,rotationY:-28,rotationZ:-12},{y:0,z:0,rotationX:14,rotationY:-18,rotationZ:-4,duration:1,ease:'expo.out'},.15)
+    .to('#piv',{rotationX:8,rotationY:16,rotationZ:2,duration:C.dur-1.2,ease:'sine.inOut'},1.15);
+  tl.fromTo('#sh',{opacity:0,scaleX:.5},{opacity:1,scaleX:1,duration:.8},.4);
+  tl.to('#halo',{opacity:.55,duration:.9},C.tConta).to('#halo',{opacity:.25,duration:1.2,ease:'power2.inOut'},C.tConta+1.1);
+  // luz que passa: uma vez na chegada e outra no fim da contagem
+  tl.fromTo('#gl',{xPercent:-60},{xPercent:60,duration:1.1,ease:'power2.inOut'},.5)
+    .fromTo('#gl',{xPercent:-60},{xPercent:60,duration:1.3,ease:'power2.inOut',immediateRender:false},C.tConta+1.3);
+  tl.from('#nr',{x:-24,opacity:0},C.tConta+.2).from('#cd .us,#cd .rd',{y:16,opacity:0,stagger:.08},C.tConta+.4);
+},(t,C)=>{
+  TL.seek(t,false);
+  $('nv').textContent=(C.prefixo||'')+count(t,C.tConta,C.tConta+1.3,0,C.valor,C.casas)+(C.sufixo||'');
+  $('nv').style.opacity=cl((t-C.tConta+.1)/.15);
+  fundo(t,{dof:0});
+},5);
+</script></body></html>

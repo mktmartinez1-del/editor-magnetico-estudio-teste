@@ -1,0 +1,71 @@
+<!doctype html><html><head><meta charset="utf-8"><title>M09 · Palavras 3D</title>
+<link rel="stylesheet" href="../motor/motor3d.css">
+<style>
+.pl{position:absolute;left:-700px;top:-200px;width:1400px;height:400px;display:flex;align-items:center;justify-content:center;backface-visibility:hidden}
+.pl span{display:inline-block;white-space:nowrap;font-size:250px;font-weight:800;letter-spacing:-.06em;line-height:1;color:var(--ink)}
+.pl.fim span{font-family:S,serif;font-style:italic;font-weight:400;font-size:320px;letter-spacing:-.01em;color:var(--ac);padding:0 .1em}
+.pl.eco span{color:transparent;-webkit-text-stroke:3px var(--ac);font-size:250px}
+.du{position:absolute;width:14px;height:14px;margin:-7px;border-radius:50%;background:var(--ac2);box-shadow:0 0 18px var(--ac)}
+#tag{position:absolute;left:-300px;top:150px;width:600px;height:10px;border-radius:5px;background:linear-gradient(90deg,transparent,var(--ac),transparent);box-shadow:0 0 24px var(--acglow)}
+</style></head><body>
+<div id="stage"><div id="cena">
+  <div id="world"><div class="obj" id="o"></div></div>
+</div></div>
+<script src="../motor/temas3d.js"></script>
+<script src="../motor/motor3d.js"></script>
+<script>
+// Conteúdo trocável: 3 a 4 palavras; a câmera atravessa cada uma e para na última (em destaque)
+const PADRAO={tema:'claro-laranja',dur:6,
+  palavras:['Grave','Poste','Repita','Cresça']};
+const SP=1500,ND=26,NE=3;let N=0,A=[];
+// pseudo-aleatório fixo por índice
+const hz=i=>{const x=Math.sin(i*127.1+311.7)*43758.5453;return x-Math.floor(x);};
+Studio.iniciar(PADRAO,C=>{
+  const W=(C.palavras||[]).slice(0,5);N=W.length;
+  let h='';
+  // ecos em contorno ao fundo (profundidade)
+  for(let e=0;e<NE;e++)h+=`<div class="pl eco" id="ec${e}"><span>${W[N-1]}</span></div>`;
+  for(let i=0;i<ND;i++)h+=`<div class="du" id="du${i}"></div>`;
+  W.forEach((w,i)=>{h+=`<div class="pl${i===N-1?' fim':''}" id="pl${i}"><span>${w}</span></div>`;});
+  h+='<div id="tag"></div>';
+  $('o').innerHTML=h;
+  const step=N<=3?1.3:1.08;A=W.map((w,i)=>.5+i*step);
+},(t,C)=>{
+  const D=C.dur,out=cl((t-(D-.38))/.3),last=A[N-1];
+  // trilho da câmera (z, x, y): segura um instante em cada palavra e mergulha até a próxima, em diagonal
+  const PO=i=>i===N-1?[0,0]:[(i%2?1:-1)*110,(i%2?1:-1)*200];
+  const keys=[[0,[-1300,PO(0)[0]*.4,PO(0)[1]*.4]]];
+  A.forEach((a,i)=>{const p=PO(i);keys.push([a,[i*SP,p[0],p[1]],i===0||i===N-1?eo5:e5]);if(i<N-1)keys.push([a+.34,[i*SP+110,p[0]*.94,p[1]*.94],eo]);});
+  keys.push([D,[(N-1)*SP+150,0,0],e3]);
+  const KC=K(keys),cv=KC(t),cz=cv[0],vz=(cz-KC(t-1/60)[0])*60;
+  const sway=[Math.sin(t*1.7)*3+4,Math.sin(t*1.3+1)*5,cl(vz/9000)*-6];
+  $('o').style.transform=`rotateX(${sway[0].toFixed(2)}deg) rotateY(${sway[1].toFixed(2)}deg) rotateZ(${sway[2].toFixed(2)}deg)`;
+  const mb=Math.min(8,Math.abs(vz)/1100);
+  // palavras
+  for(let i=0;i<N;i++){const el=$('pl'+i),s=el.firstChild,ze=-i*SP+cz,side=i%2?1:-1,isF=i===N-1,p=PO(i);
+    const w=s.offsetWidth,mx=isF?620:680,fit=w>mx?mx/w:1;
+    const pas=isF?0:eo(cl((ze-160)/800));                 // já passou do foco: abre para o lado e some
+    const x=p[0]-cv[1]+side*520*pas,y=p[1]-cv[2]-60*pas,ry=side*-30*pas;
+    const dim=lerp(.38,1,cl((ze+1100)/700));
+    let o=cl((ze+3400)/1300)*dim*(isF?1:1-cl((ze-260)/500));
+    const bl=Math.min(24,Math.abs(ze)/(ze>0?40:110))+mb;
+    const pk=isF&&t>last?1+.06*Math.exp(-6*(t-last))*Math.sin((t-last)*16):1;
+    el.style.transform=`translate3d(${x.toFixed(1)}px,${y.toFixed(1)}px,${ze.toFixed(1)}px) rotateY(${ry.toFixed(2)}deg) scale(${(fit*pk).toFixed(4)})`;
+    show(el,o*(1-out));el.style.filter=bl>.3?`blur(${bl.toFixed(1)}px)`:'none';
+    if(isF)s.style.textShadow=`0 0 ${(20+40*cl((t-last)/.4)).toFixed(0)}px var(--acglow)`;}
+  // ecos da última palavra, mais fundo
+  for(let e=0;e<NE;e++){const el=$('ec'+e),ze=-(N-1)*SP-700-e*700+cz,side=e%2?1:-1;
+    el.style.transform=`translate3d(${(side*(260+e*120)).toFixed(0)}px,${(-260+e*240).toFixed(0)}px,${ze.toFixed(0)}px)`;
+    show(el,cl((t-last+.6)/.6)*.3*(1-e*.25)*(1-out));el.style.filter=`blur(${(4+e*4).toFixed(0)}px)`;}
+  // poeira de luz: passa pela câmera e dá a sensação de velocidade
+  for(let i=0;i<ND;i++){const el=$('du'+i),z0=-hz(i)*(N*SP+1200)+600,ze=z0+cz,ang=hz(i+50)*6.283,r=380+hz(i+90)*520;
+    const zz=((ze+2600)%(N*SP+1800)+(N*SP+1800))%(N*SP+1800)-2600; // recicla os pontos
+    el.style.transform=`translate3d(${(Math.cos(ang)*r).toFixed(0)}px,${(Math.sin(ang)*r*1.4).toFixed(0)}px,${zz.toFixed(0)}px) scale(${(.6+hz(i+7)).toFixed(2)})`;
+    show(el,cl((zz+2600)/900)*(1-cl((zz-1200)/500))*.9*(1-out));el.style.filter=`blur(${Math.min(10,Math.abs(zz)/260).toFixed(1)}px)`;}
+  // traço de luz sob a última palavra
+  const ze=-(N-1)*SP+cz,u=e5(cl((t-last-.1)/.4));
+  $('tag').style.transform=`translate3d(0,${30}px,${ze.toFixed(1)}px) scaleX(${u.toFixed(3)})`;show($('tag'),u*(1-out));
+  flash(t,last,.08,.2);
+  fundo(t,{dof:cl((t-last)/.35)*.75*(1-out)});
+},6);
+</script></body></html>

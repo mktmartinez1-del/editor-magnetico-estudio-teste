@@ -1,0 +1,12 @@
+{
+  "name": "metodo-constancy-estudio",
+  "owner": { "name": "Rafael Martinez · Método Constancy" },
+  "plugins": [
+    {
+      "name": "editor-magnetico-estudio",
+      "source": "./",
+      "description": "Editor Magnético Estúdio: motions 3D, formatos de Reels e cortes automáticos.",
+      "version": "1.4.0-teste"
+    }
+  ]
+}

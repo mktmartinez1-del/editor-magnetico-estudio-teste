@@ -1,0 +1,107 @@
+<!doctype html><html><head><meta charset="utf-8"><title>M28 · Bolinha que guia a interface</title>
+<link rel="stylesheet" href="../motor/motor3d.css">
+<style>
+/* uma bolinha quica e "aciona" cada peça da interface numa tomada contínua: chave → controle → notificações → teclado */
+#rail{position:absolute;left:0;top:0;width:1080px;height:1920px}
+#ball{position:absolute;left:0;top:0;width:76px;height:76px;margin:-38px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#fff 0%,#f4f1ec 55%,#cfc8bf 100%);box-shadow:0 18px 40px rgba(0,0,0,.35);z-index:40}
+#bsh{position:absolute;width:90px;height:20px;margin:-10px -45px;border-radius:50%;background:radial-gradient(ellipse,rgba(0,0,0,.35),transparent 70%);z-index:1}
+.pc{position:absolute}
+/* chave */
+#tgl{width:300px;height:150px;border-radius:75px;background:var(--chip);box-shadow:0 0 0 2px var(--cardline) inset}
+#tgk{position:absolute;left:14px;top:14px;width:122px;height:122px;border-radius:50%;background:var(--card);box-shadow:0 8px 20px rgba(0,0,0,.25)}
+/* controle */
+#sld{width:760px;height:20px;border-radius:10px;background:var(--chip)}
+#sldf{position:absolute;left:0;top:0;bottom:0;border-radius:10px;background:var(--ac)}
+#sldk{position:absolute;top:-28px;width:76px;height:76px;margin-left:-38px;border-radius:50%;background:var(--card);box-shadow:0 8px 20px rgba(0,0,0,.25)}
+#sldv{position:absolute;top:-140px;margin-left:-70px;width:140px;padding:12px 0;border-radius:18px;background:var(--card);border:1px solid var(--cardline);box-shadow:var(--cardsh);text-align:center;font-size:44px;font-weight:800;font-variant-numeric:tabular-nums}
+.tks{position:absolute;left:0;right:0;top:46px;height:20px;background:repeating-linear-gradient(90deg,var(--ac) 0 3px,transparent 3px 76px);opacity:.5}
+#sldl{position:absolute;left:0;top:80px;font-size:34px;font-weight:700;color:var(--sub)}
+/* notificações */
+.nt{position:absolute;left:0;width:760px;height:150px;display:flex;align-items:center;gap:26px;padding:0 30px;border-radius:36px;background:var(--card);border:1px solid var(--cardline);box-shadow:var(--cardsh)}
+.nt .ni{width:84px;height:84px;border-radius:22px;background:var(--ac);flex:none;position:relative}
+.nt .ni .icon{left:12px;top:12px;width:60px;height:60px}
+.nt b{display:block;font-size:36px;font-weight:800;color:var(--ink)}
+.nt span{display:block;margin-top:4px;font-size:28px;font-weight:600;color:var(--sub)}
+.nt em{position:absolute;right:30px;top:28px;font-style:normal;font-size:24px;font-weight:700;color:var(--sub)}
+/* teclado + campo */
+#kb{width:860px;padding:22px;border-radius:40px;background:var(--chip);box-shadow:0 0 0 2px var(--cardline) inset}
+.kr{display:flex;justify-content:center;gap:10px;margin:12px 0}
+.ky{width:68px;height:92px;border-radius:16px;background:var(--card);box-shadow:0 4px 0 var(--cardline);display:flex;align-items:center;justify-content:center;font-size:36px;font-weight:700;color:var(--ink)}
+.ky.on{background:var(--ac);color:var(--onac)}
+.ky.ret{width:120px}
+#inp{width:860px;height:110px;margin-bottom:24px;display:flex;align-items:center;justify-content:space-between;padding:0 18px 0 36px;border-radius:55px;background:var(--card);border:1px solid var(--cardline);box-shadow:var(--cardsh);font-size:38px;font-weight:600;color:var(--ink)}
+#inp i{width:80px;height:80px;border-radius:50%;background:var(--ac);flex:none}
+#msg{position:absolute;right:0;padding:24px 34px;border-radius:40px 40px 10px 40px;background:var(--ac);color:var(--onac);font-size:40px;font-weight:700;white-space:nowrap}
+.car{display:inline-block;width:4px;height:42px;margin-left:4px;vertical-align:middle;background:var(--ac)}
+</style></head><body>
+<div id="stage"><div id="cena">
+  <div id="rail">
+    <div class="pc" id="tgl"><div id="tgk"></div></div>
+    <div class="pc" id="sld"><div class="tks"></div><div id="sldf"></div><div id="sldk"></div><div id="sldv"></div><div id="sldl"></div></div>
+    <div class="pc" id="nts"></div>
+    <div class="pc" id="kbw"><div id="msg"></div><div id="inp"><span id="inpt"></span><i></i></div><div id="kb"></div></div>
+    <div id="bsh"></div><div id="ball"></div>
+  </div>
+</div></div>
+<script src="../motor/temas3d.js"></script>
+<script src="../motor/motor3d.js"></script>
+<script>
+// slider{rotulo,valor,sufixo}, notificacoes[3]{titulo,texto,icone}, resposta (digitada no teclado e enviada)
+const PADRAO={tema:'escuro-laranja',dur:7.4,
+  slider:{rotulo:'Alcance do reels',valor:100,sufixo:'%'},
+  notificacoes:[{titulo:'Novo seguidor',texto:'@ana.studio começou a seguir você',icone:'heart'},
+                {titulo:'Comentário',texto:'“QUERO” no seu último reels',icone:'chat'},
+                {titulo:'Venda aprovada',texto:'Pix de R$ 197,00 recebido',icone:'money'}],
+  resposta:'Te mandei no direct!'};
+const esc=s=>String(s??'').replace(/&/g,'&amp;').replace(/</g,'&lt;');
+// estações empilhadas na vertical; a câmera desce acompanhando a bolinha
+const Y={tgl:700,sld:1500,nts:2250,kbw:3250};
+const ROWS=['QWERTYUIOP','ASDFGHJKL','ZXCVBNM'];
+// pousos da bolinha: [t, x, y] (y no trilho); entre pousos ela faz um arco
+const PO=[[0,540,-200],[.45,610,Y.tgl+75],[1.0,330,Y.sld-38],[1.25,330,Y.sld-38],[2.35,850,Y.sld-38],[2.85,540,Y.nts+40],[3.35,540,Y.nts+40],[3.7,420,Y.kbw+190+100],[4.0,560,Y.kbw+190+100],[4.3,700,Y.kbw+190+210],[4.6,380,Y.kbw+190+210],[4.9,640,Y.kbw+190+100],[5.2,880,Y.kbw+190+320],[5.6,820,Y.kbw-150],[7.4,820,Y.kbw-150]];
+const ROLL=[[1.25,2.35]];  // nesse trecho a bolinha rola (sem arco)
+const posAt=t=>{for(let i=0;i<PO.length-1;i++){const[a,x0,y0]=PO[i],[b,x1,y1]=PO[i+1];if(t<b){const k=cl((t-a)/(b-a));
+  if(ROLL.some(r=>a>=r[0]-1e-6&&b<=r[1]+1e-6))return[lerp(x0,x1,e3(k)),y0,0];
+  const hgt=Math.max(120,Math.abs(x1-x0)*.35+Math.max(0,y0-y1)*.2);return[lerp(x0,x1,k),lerp(y0,y1,k)-4*hgt*k*(1-k),k];}}const l=PO[PO.length-1];return[l[1],l[2],1];};
+let KEYS=[];
+Studio.iniciar(PADRAO,C=>{
+  $('tgl').style.left='390px';$('tgl').style.top=Y.tgl+'px';
+  $('sld').style.left='160px';$('sld').style.top=Y.sld+'px';$('sldl').textContent=C.slider.rotulo;
+  $('nts').style.left='160px';$('nts').style.top=Y.nts+'px';
+  $('nts').innerHTML=(C.notificacoes||[]).slice(0,3).map((n,i)=>`<div class="nt" id="nt${i}"><div class="ni">${icone(n.icone||'star')}</div><div><b>${esc(n.titulo)}</b><span>${esc(n.texto)}</span></div><em>agora</em></div>`).join('');
+  $('kbw').style.left='110px';$('kbw').style.top=Y.kbw+'px';
+  $('kb').innerHTML=ROWS.map((r,ri)=>`<div class="kr">${[...r].map(c=>`<div class="ky" id="k${c}">${c}</div>`).join('')}${ri===2?'<div class="ky ret" id="kRET">↵</div>':''}</div>`).join('');
+  $('msg').textContent=C.resposta;$('msg').style.top='-150px';
+  // teclas que a bolinha toca (uma por pouso no teclado)
+  KEYS=['T','M','N','D','RET'];
+},(t,C)=>{
+  const D=C.dur,out=cl((t-(D-.36))/.3);
+  const[bx,by]=posAt(t);
+  // câmera: segue a bolinha na vertical com atraso suave
+  const camY=K([[0,[Y.tgl-850]],[.9,[Y.tgl-820]],[1.3,[Y.sld-900]],[2.5,[Y.sld-880]],[2.95,[Y.nts-760]],[3.5,[Y.nts-720]],[3.95,[Y.kbw-620]],[D,[Y.kbw-660]]])(t)[0];
+  $('rail').style.transform=`translateY(${(-camY).toFixed(1)}px)`;
+  // bolinha: achata ao pousar
+  let sq=0;for(const p of PO.slice(1)){const d=t-p[0];if(d>0&&d<.18)sq=Math.max(sq,Math.sin(d/.18*Math.PI)*.28);}
+  $('ball').style.transform=`translate(${bx.toFixed(1)}px,${by.toFixed(1)}px) scale(${(1+sq).toFixed(3)},${(1-sq).toFixed(3)})`;show($('ball'),1-out);
+  $('bsh').style.transform=`translate(${bx.toFixed(1)}px,${(by+44).toFixed(1)}px)`;$('bsh').style.opacity=0;
+  // 1) chave liga quando a bolinha pousa
+  {const k=sp(t-.45,22,.6);$('tgk').style.transform=`translateX(${(k*150).toFixed(1)}px)`;$('tgl').style.background=t>.45?`color-mix(in srgb,var(--ac) ${Math.round(cl((t-.45)/.12)*100)}%,var(--chip))`:'var(--chip)';
+    $('tgl').style.transform=`scale(${(1-.06*Math.exp(-8*Math.max(0,t-.45))*Math.sin(Math.max(0,t-.45)*22)).toFixed(4)})`;}
+  // 2) controle: a bolinha rola e arrasta; número conta
+  {const k=cl((bx-160)/760),on=t>1.0;const p=on?k:0;$('sldf').style.width=(p*100).toFixed(2)+'%';$('sldk').style.left=(p*100).toFixed(2)+'%';$('sldv').style.left=(p*100).toFixed(2)+'%';
+    $('sldk').style.opacity=t<1.0||t>2.4?1:0;
+    const v=Math.round(lerp(0,C.slider.valor,cl((t-1.25)/1.1)));$('sldv').textContent=`${t<1.25?0:v}${C.slider.sufixo||''}`;
+    const bk=sp(t-1.0,22,.55);$('sldv').style.transform=`scale(${Math.max(0,bk).toFixed(3)})`;}
+  // 3) notificações caem em cascata quando a bolinha bate
+  for(let i=0;i<3;i++){const el=$('nt'+i);if(!el)continue;const a=2.85+i*.14,k=sp(t-a,20,.62);
+    el.style.top=(i*170).toFixed(0)+'px';el.style.transform=`translateY(${((1-k)*-220).toFixed(1)}px) scale(${(.85+.15*Math.min(1,k)).toFixed(3)})`;show(el,cl((t-a)/.1));}
+  // 4) teclado: cada pouso acende uma tecla; o campo digita a resposta; ↵ envia
+  const kt=PO.slice(7,12).map(p=>p[0]);
+  for(const c of[...ROWS.join(''),'RET']){const e=$('k'+c);if(e)e.className='ky'+(c==='RET'?' ret':'');}
+  kt.forEach((tt,i)=>{const e=$('k'+KEYS[i]);if(e&&t>tt&&t<tt+.22)e.className='ky on'+(KEYS[i]==='RET'?' ret':'');});
+  const sent=t>5.2;$('inpt').innerHTML=sent?'':esc(typedC(C.resposta,t,3.75,5.15))+caret(t,t<5.15);
+  {const k=sp(t-5.25,20,.6);$('msg').style.transform=`translateY(${((1-k)*120).toFixed(1)}px) scale(${(.7+.3*Math.min(1,Math.max(0,k))).toFixed(3)})`;show($('msg'),cl((t-5.25)/.1));}
+  $('rail').style.opacity=(1-out).toFixed(3);
+  fundo(t,{dof:0});
+},7.4);
+</script></body></html>

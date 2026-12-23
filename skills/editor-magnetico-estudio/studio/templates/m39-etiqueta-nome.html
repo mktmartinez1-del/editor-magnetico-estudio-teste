@@ -1,0 +1,64 @@
+<!doctype html><html><head><meta charset="utf-8"><title>M39 · Etiqueta de nome</title>
+<link rel="stylesheet" href="../motor/motor3d.css">
+<style>
+/* "lower third" de vidro: feito para o formato transparente (por cima da pessoa). No formato cheia, mostra uma foto de fundo para dar contexto. */
+#foto{position:absolute;inset:0;background-size:cover;background-position:50% 30%}
+#foto:after{content:'';position:absolute;inset:0;background:linear-gradient(180deg,rgba(0,0,0,0) 45%,rgba(0,0,0,.45) 100%)}
+#lt{position:absolute;left:70px;top:1190px;height:200px;display:flex;align-items:center;gap:28px;padding:0 50px 0 26px;border-radius:999px;
+  background:rgba(255,255,255,.14);backdrop-filter:blur(26px) saturate(1.4);-webkit-backdrop-filter:blur(26px) saturate(1.4);
+  border:1.5px solid rgba(255,255,255,.28);box-shadow:0 30px 80px rgba(0,0,0,.35),0 1px 0 rgba(255,255,255,.4) inset;white-space:nowrap;max-width:940px}
+#stage.claro #lt{background:rgba(255,255,255,.55);border-color:rgba(255,255,255,.8)}
+.av{position:relative;width:148px;height:148px;flex:none;border-radius:50%;padding:6px;background:conic-gradient(from 210deg,var(--ac2),var(--ac),var(--ac2))}
+.av div{width:100%;height:100%;border-radius:50%;background-size:cover;background-position:50% 25%;background-color:var(--chip);border:5px solid rgba(0,0,0,.35)}
+.av b{position:absolute;inset:6px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:64px;font-weight:900;color:var(--onac);background:linear-gradient(140deg,var(--ac2),var(--ac))}
+.tx{display:flex;flex-direction:column;gap:6px;min-width:0}
+#nm{font-size:64px;font-weight:900;letter-spacing:-.04em;color:#fff;line-height:1.02;text-shadow:0 2px 18px rgba(0,0,0,.25)}
+#nm span{display:inline-block}
+#rl{display:flex;align-items:center;gap:14px;font-size:32px;font-weight:700;color:rgba(255,255,255,.86);letter-spacing:-.01em}
+#rl i{width:14px;height:14px;border-radius:50%;background:var(--ac);box-shadow:0 0 14px var(--acglow);flex:none}
+#stage.claro #nm{color:var(--ink);text-shadow:none}#stage.claro #rl{color:var(--sub)}
+#bar{position:absolute;left:70px;top:1410px;height:8px;width:300px;border-radius:5px;background:linear-gradient(90deg,var(--ac),var(--ac2));transform-origin:0 50%;box-shadow:0 0 20px var(--acglow)}
+</style></head><body>
+<div id="stage"><div id="cena">
+  <div id="foto"></div>
+  <div id="lt"><div class="av" id="av"></div><div class="tx"><div id="nm"></div><div id="rl"><i></i><span id="rlt"></span></div></div></div>
+  <div id="bar"></div>
+</div></div>
+<script src="../motor/vendor/gsap.min.js"></script>
+<script src="../motor/temas3d.js"></script>
+<script src="../motor/motor3d.js"></script>
+<script>
+// Etiqueta de nome (lower third de vidro): avatar, nome e função entram deslizando e saem no fim.
+// Melhor no formato transparente (por cima do vídeo da pessoa). y = altura da etiqueta (padrão 1190, acima da legenda).
+const PADRAO={tema:'marca-estudio',dur:5,formato:'transparente',
+  nome:'Ana Souza',funcao:'Social media · Editor Magnético',
+  foto:'',            // foto redonda da pessoa (opcional); sem foto = inicial na cor da marca
+  fundoFoto:'../assets/img/perfil.jpg',  // só no formato cheia (amostra)
+  y:1190,tSai:4.35};
+let TL;
+Studio.iniciar(PADRAO,C=>{
+  if(C.formato==='cheia'&&C.fundoFoto)$('foto').style.backgroundImage=`url(${C.fundoFoto})`;else $('foto').style.display='none';
+  const ini=(C.nome||'?').trim()[0].toUpperCase();
+  $('av').innerHTML=C.foto?`<div style="background-image:url(${C.foto})"></div>`:`<b>${ini}</b>`;
+  $('nm').innerHTML=C.nome.split(' ').map(w=>`<span>${w}</span>`).join(' ');
+  $('rlt').textContent=C.funcao;
+  $('lt').style.top=C.y+'px';$('bar').style.top=(C.y+220)+'px';
+  // cabe na largura: encolhe nome e função juntos
+  {let f=64,r=32;while($('lt').scrollWidth>940&&f>36){f-=2;r=Math.max(22,r-1);$('nm').style.fontSize=f+'px';$('rl').style.fontSize=r+'px';}}
+  gsap.defaults({ease:'expo.out',duration:.5});
+  const tl=TL=gsap.timeline({paused:true});
+  tl.fromTo('#bar',{scaleX:0},{scaleX:1,duration:.6},.1)
+    .fromTo('#lt',{x:-120,opacity:0,clipPath:'inset(0 100% 0 0 round 999px)'},{x:0,opacity:1,clipPath:'inset(0 0% 0 0 round 999px)',duration:.8},.15)
+    .fromTo('#av',{scale:.3,rotation:-40},{scale:1,rotation:0,duration:.6,ease:'back.out(2)'},.3)
+    .from('#nm span',{y:50,opacity:0,filter:'blur(10px)',stagger:.08},.42)
+    .from('#rl',{y:20,opacity:0},.7)
+    .to('#bar',{scaleX:.55,duration:1.2,ease:'power2.inOut'},1.4)
+  // saída
+    .to('#lt',{x:-80,opacity:0,clipPath:'inset(0 100% 0 0 round 999px)',duration:.45,ease:'power3.in'},C.tSai)
+    .to('#bar',{scaleX:0,duration:.35,ease:'power3.in'},C.tSai+.05);
+},(t,C)=>{
+  TL.seek(t,false);
+  if(C.formato==='cheia')$('foto').style.transform=`scale(${(1.06-.04*t/C.dur).toFixed(4)})`;
+  fundo(t,{dof:0});
+},5);
+</script></body></html>

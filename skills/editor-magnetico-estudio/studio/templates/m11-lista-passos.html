@@ -1,0 +1,75 @@
+<!doctype html><html><head><meta charset="utf-8"><title>M11 · Lista de passos</title>
+<link rel="stylesheet" href="../motor/motor3d.css">
+<style>
+#tit{position:absolute;left:-460px;top:-470px;width:920px;text-align:center;font-size:76px;font-weight:800;letter-spacing:-.045em;line-height:1.06;color:var(--ink);text-wrap:balance}
+#tit .w{display:inline-block;margin:0 .1em;white-space:nowrap}
+#tit .se{font-size:1.22em;color:var(--ac);line-height:.9}
+.cd{position:absolute;left:-380px;width:760px;height:168px;border-radius:44px;background:var(--card);border:1px solid var(--cardline);box-shadow:var(--cardsh);display:flex;align-items:center;gap:30px;padding:0 34px 0 30px;transform-style:preserve-3d;backface-visibility:hidden}
+.nb{position:relative;flex:none;width:100px;height:100px;border-radius:32px;background:var(--chip);display:flex;align-items:center;justify-content:center;font-size:40px;font-weight:800;letter-spacing:-.03em;color:var(--ac)}
+.nb.on{background:linear-gradient(135deg,var(--ac2),var(--ac));color:var(--onac);box-shadow:0 14px 36px var(--acglow)}
+.tx{flex:1;font-size:44px;font-weight:700;letter-spacing:-.03em;line-height:1.08;color:var(--ink)}
+.ck{position:relative;flex:none;width:76px;height:76px;border-radius:50%;border:4px solid var(--cardline);background:var(--chip)}
+.ck .f{position:absolute;inset:-4px;border-radius:50%;background:var(--ac);box-shadow:0 10px 30px var(--acglow)}
+.ck svg{position:absolute;left:14px;top:16px;width:48px;height:44px;overflow:visible}
+.ck path{fill:none;stroke:var(--onac);stroke-width:8;stroke-linecap:round;stroke-linejoin:round}
+.ck .tap,.ck .ring{left:38px;top:38px}
+.ck .ring{width:64px;height:64px;margin:-32px 0 0 -32px;border-width:4px}
+.cd .spec{border-radius:44px}
+#rail{position:absolute;left:-303px;width:6px;border-radius:3px;background:linear-gradient(var(--ac2),var(--ac));box-shadow:0 0 16px var(--acglow);transform-origin:50% 0}
+#railBg{position:absolute;left:-303px;width:6px;border-radius:3px;background:var(--cardline)}
+</style></head><body>
+<div id="stage"><div id="cena">
+  <div id="world"><div class="obj" id="o"><div id="tit"></div><div id="railBg"></div><div id="rail"></div><div id="cds"></div></div></div>
+</div></div>
+<script src="../motor/temas3d.js"></script>
+<script src="../motor/motor3d.js"></script>
+<script>
+// Conteúdo trocável: titulo (trecho entre *asteriscos* vira serifa itálica colorida) e 3 passos
+const PADRAO={tema:'claro-laranja',dur:6.5,escalaMetade:.86,metadeY:-325,
+  titulo:'3 passos pra *vender todo dia*',
+  passos:['Mostre os bastidores','Responda todo direct','Feche com uma oferta clara']};
+const GAP=200,Y0=-170;let NP=0;
+const esc=s=>String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;');
+const Yc=i=>Y0+i*GAP;
+Studio.iniciar(PADRAO,C=>{
+  // título: palavras; trecho com *...* em destaque
+  let dest=false;const ws=[];
+  for(const w of C.titulo.split(/\s+/).filter(Boolean)){let x=w;const a=x.startsWith('*');if(a){dest=true;x=x.slice(1);}const z=x.endsWith('*');if(z)x=x.slice(0,-1);ws.push([x,dest]);if(z)dest=false;}
+  $('tit').innerHTML=ws.map(([w,d],i)=>`<span class="w${d?' se':''}" id="tw${i}">${esc(w)}</span>`).join(' ');$('tit').dataset.n=ws.length;
+  const P=(C.passos||[]).slice(0,4);NP=P.length;
+  $('cds').innerHTML=P.map((p,i)=>`<div class="cd" id="cd${i}" style="top:${Yc(i)-84}px"><div class="nb" id="nb${i}">${String(i+1).padStart(2,'0')}</div><div class="tx">${esc(p)}</div>
+    <div class="ck"><div class="f" id="f${i}"></div><svg viewBox="0 0 48 44"><path id="ck${i}" d="M6 23 L19 35 L42 9"/></svg><div class="tap" id="tp${i}"></div><div class="ring" id="rg${i}"></div></div><div class="spec" id="sp${i}"></div></div>`).join('');
+  const top=Yc(0),bot=Yc(NP-1);
+  for(const id of['rail','railBg']){$(id).style.top=top+'px';$(id).style.height=(bot-top)+'px';}
+},(t,C)=>{
+  const D=C.dur,out=cl((t-(D-.38))/.3),nT=+$('tit').dataset.n;
+  const TE=i=>.7+i*.8,TC=i=>TE(i)+.6;            // entrada e check de cada cartão
+  const tAll=TC(NP-1)+.45;
+  // câmera: começa no título, desce cartão a cartão, recua para mostrar a lista inteira
+  const keys=[[0,[0,320,-300,18,-12,-3,.94]],[.6,[0,250,40,10,-8,-1,1]]];
+  const sv=C.formato==='metade'?.45:1;  // na metade a câmera desce menos (título fica fora do topo do Reels)
+  for(let i=0;i<NP;i++)keys.push([TE(i)+.25,[0,(-Yc(i)*.85+60)*sv+(1-sv)*-((Yc(0)+Yc(NP-1))/2-150)*.6,40,8+i*1.5,(i%2?7:-7),i%2?1:-1,1]]);
+  keys.push([tAll,[0,-((Yc(0)+Yc(NP-1))/2-150)*.6,-90,6,6,0,1]]);
+  keys.push([D,[0,-((Yc(0)+Yc(NP-1))/2-150)*.6-10,-40,3,-6,0,.98]]);
+  const v=K(keys)(t);v[1]+=Math.sin(t*2.1)*4;$('o').style.transform=TR(v);
+  // título palavra a palavra
+  for(let i=0;i<nT;i++){const el=$('tw'+i),a=.15+i*.07,k=sp(t-a,22,.68),b=(1-cl((t-a)/.2))*12;
+    el.style.transform=`translateY(${((1-k)*50).toFixed(1)}px)`;el.style.opacity=cl((t-a)/.12)*(1-out);el.style.filter=b>.1?`blur(${b.toFixed(1)}px)`:'none';el.style.visibility=t<a?'hidden':'visible';}
+  // cartões em cascata (sobem de trás, girando em X) + check
+  for(let i=0;i<NP;i++){const el=$('cd'+i),a=TE(i),k=sp(t-a,20,.62),kk=Math.max(0,k);
+    const c=TC(i),cp=t>c?1-.05*Math.exp(-8*(t-c))*Math.sin((t-c)*20):1;
+    el.style.transform=`translate3d(${((1-kk)*(i%2?120:-120)).toFixed(1)}px,${((1-k)*260).toFixed(1)}px,${((1-kk)*-500-i*6).toFixed(1)}px) rotateX(${((1-k)*-55).toFixed(2)}deg) rotateZ(${((1-kk)*(i%2?6:-6)).toFixed(2)}deg) scale(${cp.toFixed(4)})`;
+    show(el,cl((t-a)/.14)*(1-out));const b=(1-cl((t-a)/.25))*12;el.style.filter=b>.1?`blur(${b.toFixed(1)}px)`:'none';
+    const f=Math.max(0,sp(t-c,26,.55));$('f'+i).style.transform=`scale(${f.toFixed(4)})`;$('f'+i).style.opacity=t>c?1:0;
+    const L=56,u=eo(cl((t-c-.06)/.22));$('ck'+i).style.strokeDasharray=L;$('ck'+i).style.strokeDashoffset=(L*(1-u)).toFixed(1);$('ck'+i).style.opacity=u>0?1:0;
+    tapFx($('tp'+i),$('rg'+i),t,c-.04);
+    $('nb'+i).className='nb'+(t>c?' on':'');
+    specSweep($("sp"+i),Math.max(0,t-a-.2)*1.4,30,.16);}
+  // trilho que liga os números, enchendo conforme os checks
+  let r=0;for(let i=1;i<NP;i++)r+=e5(cl((t-TC(i)+.25)/.35));
+  $('rail').style.transform=`scaleY(${(r/Math.max(1,NP-1)).toFixed(4)})`;show($('rail'),(r>0?1:0)*(1-out));
+  show($('railBg'),cl((t-TE(1))/.3)*(1-out)*.9);
+  $('o').style.filter=out>0?`blur(${(out*12).toFixed(1)}px)`:'none';
+  fundo(t,{dof:cl((t-.9)/.4)*.55*(1-cl((t-tAll+.2)/.4))*(1-out)});
+},6.5);
+</script></body></html>

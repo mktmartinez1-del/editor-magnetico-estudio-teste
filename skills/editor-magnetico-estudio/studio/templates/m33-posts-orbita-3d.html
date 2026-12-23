@@ -1,0 +1,65 @@
+<!doctype html><html><head><meta charset="utf-8"><title>M33 · Posts em órbita 3D</title>
+<link rel="stylesheet" href="../motor/motor3d.css">
+<style>#tit{font-family:Inter,M,sans-serif}</style></head><body>
+<div id="stage"><div id="cena">
+  <div class="kt" id="tit" style="top:200px;font-size:84px;font-weight:800;letter-spacing:-.045em;line-height:1.02"></div>
+  <div id="world"></div>
+</div></div>
+<script src="../motor/temas3d.js"></script>
+<script src="../motor/motor3d.js"></script>
+<script src="../motor/vendor/three-estudio.js"></script>
+<script src="../motor/cena3d.js"></script>
+<script>
+// Posts em órbita 3D (Three.js): um anel de posts gira rápido, freia, e o post principal vem para a frente com as visualizações subindo.
+// Bom para: "mostra os bastidores", "esse post explodiu", portfólio, depoimentos em foto.
+const PADRAO={tema:'marca-estudio',dur:6.5,
+  titulo:'Mostra os',destaque:'bastidores',
+  perfil:'@seuperfil',
+  posts:[{img:'../assets/img/galeria.jpg',legenda:'Bastidor do dia a dia'},{img:'../assets/img/fade.jpg',legenda:'Antes e depois'},{img:'../assets/img/perfil.jpg',legenda:'Quem está por trás'},
+    {img:'../assets/img/galeria.jpg',legenda:'Rotina real'},{img:'../assets/img/fade.jpg',legenda:'Processo'},{img:'../assets/img/perfil.jpg',legenda:'Resultado'},{img:'../assets/img/galeria.jpg',legenda:'Mercado'}],
+  destaque_post:{rotulo:'visualizações',valor:20000,casas:0},
+  pousa:3.1};
+Studio.iniciar(PADRAO,C=>{
+  const G=window.G=Cena3D({fov:30});const T=G.THREE,n=C.posts.length,R=6.6,CW=3.2,CH=4.0;window.RAIO=R;
+  const anel=new T.Group();G.scene.add(anel);window.ANEL=anel;
+  const ims=C.posts.map(p=>{const im=new Image();const pr=new Promise(ok=>{im.onload=ok;im.onerror=ok;});im.src=p.img;return{im,pr};});
+  window.CARTOES=C.posts.map((p,i)=>{const S=G.tela(640,800);const g=new T.Group();
+    const corpo=new T.Mesh(bloco(CW,CH,.26,.06,.03,3),new T.MeshStandardMaterial({color:G.cor('card'),roughness:.4,metalness:.1}));g.add(corpo);
+    const frente=new T.Mesh(placa(CW-.06,CH-.06,.24),new T.MeshBasicMaterial({map:S.tx,toneMapped:false,color:0xffffff}));frente.position.z=.07;g.add(frente);
+    const verso=new T.Mesh(frente.geometry,frente.material);verso.position.z=-.07;verso.rotation.y=Math.PI;g.add(verso);
+    const a=i/n*Math.PI*2;g.userData={a,S,frente,p,im:ims[i]};anel.add(g);return g;});
+  // desenha cada post quando a foto carrega (o render espera)
+  window.esperar=(old=>async()=>{await Promise.all(ims.map(x=>x.pr));if(!window.__postsOk){window.__postsOk=1;window.seek(window.__ultT?window.__ultT():0);}if(old)await old();})(window.esperar);
+  const k=new T.DirectionalLight(0xffffff,1.2);k.position.set(-5,9,12);G.scene.add(k);
+  const rim=new T.PointLight(G.cor('ac'),140,30,1.5);rim.position.set(0,4,-6);G.scene.add(rim);
+},(t,C)=>{
+  const D=C.dur,n=C.posts.length,T=G.THREE,tp=C.pousa;
+  // giro: rápido no começo, freia com mola e pousa com o post 0 de frente
+  const voltas=1.15*Math.PI*2,kg=eo5(cl(t/tp)),giro=voltas*(1-kg)+.18*Math.sin(t*1.1)*(1-cl((t-tp+.4)/.6));
+  ANEL.rotation.y=giro;
+  const sai=sp(t-tp,14,.7);
+  CARTOES.forEach((g,i)=>{const u=g.userData,a=u.a;let x=Math.sin(a)*RAIO,z=Math.cos(a)*RAIO;
+    g.position.set(x,0,z);g.rotation.set(0,a,0);
+    if(i===0){g.position.z=z+1.5*sai;g.position.y=.25*sai;g.rotation.x=-.04*sai;const s=1+.06*sai;g.scale.set(s,s,s);}
+    const esc=i===0?1:1-.62*cl(sai);u.frente.material.color.setScalar(esc);
+    desenhaPost(u,t,C,i===0);});
+  const P=K([[0,[31,30,-1.2]],[1.2,[29,18,-.7]],[tp,[27.5,8,-.35]],[D,[26.5,5,-.25]]]);const p=P(t);
+  G.orbita([0,p[2],0],p[0],12*Math.sin(t*.6)*(1-cl((t-tp)/1)),p[1]);
+  words($('tit'),[[C.titulo,.2],[`<span class="se ac" style="font-weight:400;font-size:104px">${C.destaque}</span>`,.5]],t,D-.35,18);
+  G.render();fundo(t,{dof:0});
+},6.5);
+function capa(x,im,X,Y,W,H){if(!im.naturalWidth){x.fillStyle='#222';x.fillRect(X,Y,W,H);return;}const r=Math.max(W/im.naturalWidth,H/im.naturalHeight),w=im.naturalWidth*r,h=im.naturalHeight*r;
+  x.save();x.beginPath();x.rect(X,Y,W,H);x.clip();x.drawImage(im,X+(W-w)/2,Y+(H-h)/2,w,h);x.restore();}
+function desenhaPost(u,t,C,heroi){const S=u.S,x=S.ctx,F=window.FAM(),cs=G.css;
+  const chave=heroi&&C.destaque_post?Math.round(count(t,C.pousa+.15,C.pousa+1.6,0,C.destaque_post.valor,0).replace(/\D/g,'')/50):-1;
+  if(u.feito&&u.chave===chave)return;if(!u.im.im.naturalWidth&&u.feito)return;u.feito=!!u.im.im.naturalWidth;u.chave=chave;
+  x.fillStyle=cs('card')||'#151917';x.fillRect(0,0,640,800);
+  capa(x,u.im.im,0,0,640,620);
+  const g=x.createLinearGradient(0,420,0,620);g.addColorStop(0,'rgba(0,0,0,0)');g.addColorStop(1,'rgba(0,0,0,.55)');x.fillStyle=g;x.fillRect(0,420,640,200);
+  x.fillStyle='#fff';x.font=`800 40px ${F}`;x.fillText(u.p.legenda,32,594);
+  x.beginPath();x.arc(58,700,30,0,7);x.fillStyle=cs('ac')||'#CEFA20';x.fill();
+  x.fillStyle=cs('ink')||'#fff';x.font=`700 30px ${F}`;x.fillText(C.perfil,104,690);
+  if(heroi&&C.destaque_post){const v=count(t,C.pousa+.15,C.pousa+1.6,0,C.destaque_post.valor,C.destaque_post.casas);x.fillStyle=cs('ac')||'#CEFA20';x.font=`800 34px ${F}`;x.fillText(`▶ ${v} ${C.destaque_post.rotulo}`,104,734);}
+  else{x.fillStyle=cs('sub')||'#999';x.font=`600 26px ${F}`;x.fillText('há 2 dias',104,728);}
+  S.atualizar();}
+</script></body></html>

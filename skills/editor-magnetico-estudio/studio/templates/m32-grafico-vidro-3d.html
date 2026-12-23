@@ -1,0 +1,57 @@
+<!doctype html><html><head><meta charset="utf-8"><title>M32 · Gráfico de vidro 3D</title>
+<link rel="stylesheet" href="../motor/motor3d.css">
+<style>
+#tit{font-family:Inter,M,sans-serif}
+.rot{position:absolute;z-index:84;transform:translate(-50%,-50%);font-family:Inter,M,sans-serif;white-space:nowrap;text-align:center}
+.v{font-size:46px;font-weight:800;letter-spacing:-.03em;color:var(--ink);text-shadow:0 6px 24px rgba(0,0,0,.45)}
+.v.top{font-size:60px;color:var(--onac);background:var(--ac);padding:8px 22px;border-radius:999px;box-shadow:0 18px 50px var(--acglow);text-shadow:none}
+.m{font-size:32px;font-weight:700;color:var(--sub);letter-spacing:.02em}
+</style></head><body>
+<div id="stage"><div id="cena">
+  <div class="kt" id="tit" style="top:200px;font-size:84px;font-weight:800;letter-spacing:-.045em;line-height:1.02"></div>
+  <div id="world"></div><div id="rots"></div>
+</div></div>
+<script src="../motor/temas3d.js"></script>
+<script src="../motor/motor3d.js"></script>
+<script src="../motor/vendor/three-estudio.js"></script>
+<script src="../motor/cena3d.js"></script>
+<script>
+// Gráfico de barras em vidro 3D (Three.js): as barras crescem uma a uma, a última acende na cor do tema, a câmera orbita.
+const PADRAO={tema:'marca-estudio',dur:6.5,
+  titulo:'Faturamento',destaque:'cresceu 5x',
+  prefixo:'R$ ',sufixo:' mil',casas:0,
+  barras:[['JAN',12],['FEV',19],['MAR',27],['ABR',38],['MAI',61]],
+  inicio:.75,passo:.38};
+Studio.iniciar(PADRAO,C=>{
+  const G=window.G=Cena3D({fov:30,sombra:true});const T=G.THREE;const n=C.barras.length;
+  const lado=1.15,esp=1.65,mx=Math.max(...C.barras.map(b=>b[1]));window.ALT=7/mx;
+  // chão com grade fina
+  const chao=new T.Mesh(new T.PlaneGeometry(80,80),new T.ShadowMaterial({opacity:.38}));chao.rotation.x=-Math.PI/2;chao.receiveShadow=true;G.scene.add(chao);
+  const grade=new T.GridHelper(40,40,G.cor('sub'),G.cor('sub'));grade.material.transparent=true;grade.material.opacity=.09;grade.position.y=.005;G.scene.add(grade);
+  const vidro=new T.MeshPhysicalMaterial({color:G.cor('ink'),metalness:.05,roughness:.08,transparent:true,opacity:.26,clearcoat:1,clearcoatRoughness:.05,envMapIntensity:1.6,depthWrite:false});
+  const forte=new T.MeshStandardMaterial({color:G.cor('ac'),emissive:G.cor('ac'),emissiveIntensity:.18,metalness:0,roughness:.45,envMapIntensity:.25,toneMapped:false});
+  const geo=barra(lado,.22),aresta=new T.EdgesGeometry(geo,35);
+  window.BAR=C.barras.map(([m,v],i)=>{const g=new T.Group(),ult=i===n-1;g.position.set((i-(n-1)/2)*esp,0,0);
+    const me=new T.Mesh(geo,ult?forte:vidro);me.castShadow=true;g.add(me);
+    const ln=new T.LineSegments(aresta,new T.LineBasicMaterial({color:ult?G.cor('ac2'):G.cor('ink'),transparent:true,opacity:ult?.0:.55}));g.add(ln);
+    const so=sombraChao(G,lado*2.6,lado*2.6,.5);so.position.y=.01;g.add(so);G.scene.add(g);return g;});
+  const k=new T.DirectionalLight(0xffffff,1.6);k.position.set(-6,14,10);k.castShadow=true;k.shadow.mapSize.set(1024,1024);
+  Object.assign(k.shadow.camera,{left:-10,right:10,top:10,bottom:-10});k.shadow.radius=6;G.scene.add(k);
+  const luz=new T.PointLight(G.cor('ac'),160,18,1.4);G.scene.add(luz);window.LUZ=luz;
+  $('rots').innerHTML=C.barras.map((b,i)=>`<div class="rot v${i===n-1?' top':''}" id="v${i}"></div><div class="rot m" id="m${i}">${b[0]}</div>`).join('');
+},(t,C)=>{
+  const D=C.dur,n=C.barras.length,T=G.THREE;
+  // câmera: entra de cima e de lado, baixa para a altura das barras e termina na barra que acende
+  const P=K([[0,[40,34,30,3.0]],[1.2,[37,26,20,3.3]],[C.inicio+C.passo*n,[35,16,13,3.6]],[D-.6,[35,12,11,3.7]],[D,[34.6,11,10.6,3.75]]]);
+  const p=P(t);G.orbita([.55,p[3],0],p[0],p[1],p[2]);
+  C.barras.forEach(([m,v],i)=>{const t0=C.inicio+i*C.passo,k=Math.max(0,sp(t-t0,16,.62)),h=Math.max(.001,v*ALT*k);
+    const g=BAR[i];g.children[0].scale.y=h;g.children[1].scale.y=h;g.visible=t>=t0-.02;
+    const top=G.projetar(new T.Vector3(g.position.x,h+.75,g.position.z)),base=G.projetar(new T.Vector3(g.position.x,-.6,g.position.z+.4));
+    const ev=$('v'+i),em=$('m'+i),o=cl((t-t0-.1)/.2)*(1-cl((t-D+.3)/.3));
+    ev.textContent=C.prefixo+count(t,t0,t0+.9,0,v,C.casas)+C.sufixo;ev.style.left=cl(top[0],170,910)+'px';ev.style.top=Math.max(470,top[1])+'px';ev.style.opacity=o;
+    em.style.left=base[0]+'px';em.style.top=base[1]+'px';em.style.opacity=o;
+    if(i===n-1){LUZ.position.set(g.position.x,h+1.2,1.4);LUZ.intensity=90*cl((t-t0)/.4);}});
+  words($('tit'),[[C.titulo,.2],[`<span class="se ac" style="font-weight:400;font-size:102px">${C.destaque}</span>`,.5]],t,D-.35,18);
+  G.render();fundo(t,{dof:0});
+},6.5);
+</script></body></html>

@@ -1,0 +1,100 @@
+<!doctype html><html><head><meta charset="utf-8"><title>M25 · Morph de fotos em uma tomada</title>
+<link rel="stylesheet" href="../motor/motor3d.css">
+<style>
+/* uma tomada só: palavra → pílula → botão → foto redonda → cartão → grade 3×3 → mosaico → uma foto abre em tela cheia */
+#wd{position:absolute;left:0;width:1080px;top:820px;text-align:center;font-size:190px;font-weight:800;letter-spacing:-.06em;line-height:1;color:var(--ink);white-space:nowrap;transform-origin:50% 55%}
+#wd .se{color:var(--ac)}
+#wsub{position:absolute;left:0;width:1080px;top:1035px;text-align:center;font-size:36px;font-weight:600;color:var(--sub)}
+#pill{position:absolute;background:var(--ink);overflow:hidden;box-shadow:0 40px 90px rgba(0,0,0,.25)}
+#pl{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;color:var(--bg);font-size:48px;font-weight:800;letter-spacing:-.02em;white-space:nowrap}
+#pimg{position:absolute;inset:0;background-size:cover;background-position:center}
+.tl{position:absolute;border-radius:28px;background-size:cover;background-position:center;box-shadow:0 26px 60px rgba(0,0,0,.22);overflow:hidden}
+#full{position:absolute;inset:0;background-size:cover;background-position:center;overflow:hidden}
+#ghost{position:absolute;left:0;width:1080px;top:760px;text-align:center;font-size:170px;font-weight:800;letter-spacing:-.06em;color:rgba(255,255,255,.88);mix-blend-mode:overlay;white-space:nowrap}
+#ttl{position:absolute;left:80px;right:80px;top:300px;text-align:center;font-size:84px;font-weight:800;letter-spacing:-.045em;line-height:1.06;color:#fff;text-shadow:0 6px 40px rgba(0,0,0,.45)}
+#ttl .se{color:var(--ac2)}
+#bar{position:absolute;left:50%;top:1440px;display:flex;gap:16px;padding:16px;border-radius:999px;background:rgba(20,17,15,.5);backdrop-filter:blur(20px);-webkit-backdrop-filter:blur(20px);transform:translateX(-50%)}
+#bar i{width:76px;height:76px;border-radius:50%;background:rgba(255,255,255,.14);display:block;position:relative}
+#bar i.on{background:var(--ac)}
+#bar i:after{content:'';position:absolute;left:26px;top:26px;width:24px;height:24px;border-radius:7px;border:4px solid #fff}
+#cur{position:absolute;left:0;top:0;width:64px;height:64px;filter:drop-shadow(0 8px 14px rgba(0,0,0,.35));z-index:50}
+#cur path{fill:var(--ink);stroke:var(--bg);stroke-width:4;stroke-linejoin:round}
+.tp{position:absolute;left:-40px;top:-40px;width:80px;height:80px;border-radius:50%;background:var(--tap);opacity:0}
+.rg{position:absolute;left:-40px;top:-40px;width:80px;height:80px;border-radius:50%;border:3px solid var(--ac);opacity:0}
+</style></head><body>
+<div id="stage"><div id="cena">
+  <div id="wd"></div><div id="wsub"></div>
+  <div id="grid"></div>
+  <div id="pill"><div id="pimg"></div><div id="pl"></div></div>
+  <div id="full"><div id="ghost"></div></div>
+  <div class="kt" id="ttl"></div>
+  <div id="bar"><i></i><i class="on"></i><i></i></div>
+  <div id="cur"><div class="tp" id="tp"></div><div class="rg" id="rg"></div><svg viewBox="0 0 64 64"><path d="M8 6 L8 52 L20 41 L29 60 L38 56 L29 37 L46 37 Z"/></svg></div>
+</div></div>
+<script src="../motor/temas3d.js"></script>
+<script src="../motor/motor3d.js"></script>
+<script>
+// palavra (com *destaque*), sub, botao, imagens (até 9; repete se tiver menos), destaque (índice da foto que abre), titulo (frase final sobre a foto).
+const PADRAO={tema:'claro-laranja',dur:6.6,
+  palavra:'Revele*.*',sub:'do vídeo bruto ao post pronto',botao:'Editar agora',
+  imagens:['../assets/img/galeria.jpg','../assets/img/perfil.jpg','../assets/img/fade.jpg'],destaque:4,
+  titulo:'Seu vídeo, *nível estúdio*'};
+const esc=s=>String(s??'').replace(/&/g,'&amp;').replace(/</g,'&lt;');
+const rich=s=>String(s).split(/(\*[^*]+\*)/).map(p=>p.startsWith('*')?`<span class="se">${esc(p.slice(1,-1))}</span>`:esc(p)).join('');
+const POS=['50% 30%','30% 50%','70% 40%','50% 70%','50% 50%','20% 30%','80% 60%','40% 20%','60% 80%'];
+let IM=[],HI=4;
+// grade 3×3 (centro) e mosaico (bento): [x,y,w,h] em px do quadro
+const G=[];for(let r=0;r<3;r++)for(let c=0;c<3;c++)G.push([180+c*250,560+r*290,230,270]);
+const B=[[110,520,300,360],[430,520,540,520],[110,900,300,300],[430,1060,250,280],[700,1060,270,280],[110,1220,300,180],[430,1360,540,0],[700,1360,0,0],[110,1400,0,0]];
+Studio.iniciar(PADRAO,C=>{
+  IM=(C.imagens||[]).filter(Boolean);if(!IM.length)IM=PADRAO.imagens;HI=Math.min(8,Math.max(0,C.destaque|0));
+  $('wd').innerHTML=rich(C.palavra);$('wsub').textContent=C.sub||'';$('pl').textContent=C.botao;
+  $('grid').innerHTML=G.map((g,i)=>`<div class="tl" id="t${i}" style="background-image:url(${IM[i%IM.length]});background-position:${POS[i]}"></div>`).join('');
+  $('pimg').style.backgroundImage=`url(${IM[HI%IM.length]})`;$('pimg').style.backgroundPosition=POS[HI];
+  $('full').style.backgroundImage=`url(${IM[HI%IM.length]})`;$('full').style.backgroundPosition=POS[HI];
+  $('ghost').textContent=String(C.palavra).replace(/\*/g,'');$('ttl').innerHTML=rich(C.titulo);
+},(t,C)=>{
+  const D=C.dur,out=cl((t-(D-.32))/.28);
+  // 1) palavra sobe, depois "espreme" (desfoca e achata) virando a pílula
+  const wk=sp(t-.05,20,.65),sq=e3(cl((t-.75)/.35));
+  $('wd').style.transform=`translateY(${((1-wk)*60).toFixed(1)}px) scaleX(${(1-sq*.72).toFixed(3)}) scaleY(${(1-sq*.6).toFixed(3)})`;
+  $('wd').style.filter=`blur(${(sq*22+(1-cl(t/.2))*12).toFixed(1)}px)`;show($('wd'),cl(t/.12)*(1-cl((t-.95)/.12)));
+  rise($('wsub'),t,.25,24,.72,8);
+  // 2) a forma: pílula → botão → círculo com foto → cartão grande → volta a ser um quadradinho da grade
+  const R=[[.95,300,90,45],[1.2,460,130,65],[1.75,260,260,130],[2.15,720,860,64],[2.75,230,270,28]];
+  let i=0;for(let j=0;j<R.length;j++)if(t>=R[j][0])i=j;const a=R[Math.max(0,i-1)],b=R[i],k=i?sp(t-b[0],17,.62):sp(t-b[0],20,.7);
+  let w=lerp(a[1],b[1],k),h=lerp(a[2],b[2],k),r=Math.min(lerp(a[3],b[3],k),w/2,h/2);
+  let cx=540,cy=960;if(i===4){const g=G[HI];cx=lerp(540,g[0]+g[2]/2,k);cy=lerp(960,g[1]+g[3]/2,k);}
+  const pl=$('pill');pl.style.left=(cx-w/2).toFixed(1)+'px';pl.style.top=(cy-h/2).toFixed(1)+'px';pl.style.width=w.toFixed(1)+'px';pl.style.height=h.toFixed(1)+'px';pl.style.borderRadius=r.toFixed(1)+'px';
+  show(pl,t<.95?0:(1-cl((t-3.0)/.05)));
+  show($('pl'),cl((t-1.25)/.12)*(1-cl((t-1.72)/.08)));show($('pimg'),cl((t-1.78)/.16));
+  $('pimg').style.transform=`scale(${(1.25-.25*cl((t-1.78)/1)).toFixed(3)})`;
+  // 3) grade 3×3 aparece em onda, depois se reorganiza em mosaico (bento)
+  const bk=e5(cl((t-3.55)/.55));
+  for(let j=0;j<9;j++){const el=$('t'+j),a0=2.8+((j%3)+Math.floor(j/3))*.06,kk=j===HI?1:sp(t-a0,20,.6);
+    const g=G[j],bb=B[(j-HI+9+1)%9===0?1:j===HI?1:[0,2,3,4,5,6,7,8,0][j]]||g;
+    const tgt=j===HI?B[1]:B[[0,2,3,4,5,0,2,3,4][j]];
+    let x=lerp(g[0],tgt[0],bk),y=lerp(g[1],tgt[1],bk),ww=lerp(g[2],tgt[2],bk),hh=lerp(g[3],tgt[3],bk);
+    if(j!==HI&&[5,6,7,8].includes(j)&&bk>0){ww=lerp(g[2],0,bk);hh=lerp(g[3],0,bk);x=g[0]+g[2]/2-ww/2;y=g[1]+g[3]/2-hh/2;}
+    el.style.left=x.toFixed(1)+'px';el.style.top=y.toFixed(1)+'px';el.style.width=Math.max(0,ww).toFixed(1)+'px';el.style.height=Math.max(0,hh).toFixed(1)+'px';
+    el.style.transform=`scale(${Math.max(0,kk).toFixed(4)})`;show(el,(j===HI?cl((t-2.98)/.04)*(t<4.53?1:0):cl((t-a0)/.1))*(1-cl((t-4.55)/.2)*(j===HI?0:1)));
+    if(j===HI)el.style.zIndex=5;}
+  // 4) a foto em destaque abre para a tela cheia
+  const fk=e5(cl((t-4.5)/.6)),hb=B[1];
+  const fx=lerp(hb[0],0,fk),fy=lerp(hb[1],0,fk),fw=lerp(hb[2],1080,fk),fh=lerp(hb[3],1920,fk);
+  const fl=$('full');fl.style.left=fx+'px';fl.style.top=fy+'px';fl.style.width=fw+'px';fl.style.height=fh+'px';fl.style.borderRadius=lerp(28,0,fk)+'px';
+  show(fl,t<4.5?0:1);fl.style.backgroundSize=`${(100+12*(1-cl((t-4.5)/2))).toFixed(1)}% auto, cover`;fl.style.backgroundSize='cover';
+  fl.style.transform=`scale(${(1.0+.04*cl((t-5)/1.6)).toFixed(4)})`;
+  $('ghost').style.opacity=0;$('ghost').style.transform=`scale(${(1+.08*cl((t-5)/1.2)).toFixed(3)})`;
+  rise($('ttl'),t,5.25,40,null,12);$('ttl').style.opacity=(+$('ttl').style.opacity*(1-out)).toFixed(3);
+  {const bk2=sp(t-5.45,20,.6);$('bar').style.transform=`translateX(-50%) translateY(${((1-bk2)*80).toFixed(1)}px)`;show($('bar'),cl((t-5.45)/.12)*(1-out));}
+  // cursor guia: toca o botão e depois a foto da grade
+  const P=K([[0,[760,1300]],[1.0,[640,1060]],[1.6,[560,990]],[2.3,[700,1250]],[3.3,[760,1300]],[4.1,[hb[0]+300,hb[1]+300]],[4.45,[hb[0]+280,hb[1]+280]],[5.2,[900,1600]],[D,[920,1620]]]);
+  const cp=P(t),press=(t>1.6&&t<1.74)||(t>4.42&&t<4.56)?.86:1;
+  $('cur').style.transform=`translate(${cp[0].toFixed(1)}px,${cp[1].toFixed(1)}px) scale(${press})`;show($('cur'),cl((t-.8)/.2)*(1-cl((t-5.1)/.2)));
+  tapFx($('tp'),$('rg'),t,t<3?1.6:4.42);
+  $('cena').style.opacity=(1-out*.0).toFixed(3);
+  fundo(t,{dof:0});
+  if(out>0){fl.style.filter=`blur(${(out*14).toFixed(1)}px)`;$('ttl').style.filter=`blur(${(out*14).toFixed(1)}px)`;}
+},6.6);
+</script></body></html>

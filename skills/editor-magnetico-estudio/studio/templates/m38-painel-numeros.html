@@ -1,0 +1,78 @@
+<!doctype html><html><head><meta charset="utf-8"><title>M38 · Painel de números</title>
+<link rel="stylesheet" href="../motor/motor3d.css">
+<style>
+.tile{position:absolute;border-radius:40px;background:var(--card);border:1px solid var(--cardline);box-shadow:var(--cardsh);overflow:hidden}
+#big{left:-460px;top:-440px;width:920px;height:560px}
+#big .rt{position:absolute;left:46px;top:40px;font-size:30px;font-weight:700;color:var(--sub);letter-spacing:-.01em}
+#bv{position:absolute;left:44px;top:84px;font-size:118px;font-weight:900;letter-spacing:-.055em;color:var(--ink);white-space:nowrap;line-height:1.05}
+#bv small{font-size:.5em;letter-spacing:-.03em;margin-right:10px;color:var(--sub);font-weight:800}
+.sel{position:absolute;right:42px;top:44px;padding:12px 22px;border-radius:999px;background:var(--ac);color:var(--onac);font-size:28px;font-weight:900;box-shadow:0 10px 30px var(--acglow)}
+#gr{position:absolute;left:0;bottom:0;width:920px;height:300px;overflow:visible}
+.sm{top:150px;width:296px;height:300px;padding:34px 30px}
+.sm .ic{width:62px;height:62px;border-radius:20px;background:var(--chip);position:relative}
+.sm .ic:after{content:'';position:absolute;left:21px;top:21px;width:20px;height:20px;border-radius:6px;background:linear-gradient(135deg,var(--ac2),var(--ac));box-shadow:0 4px 14px var(--acglow)}
+.sm .v{margin-top:34px;font-size:64px;font-weight:900;letter-spacing:-.05em;color:var(--ink);white-space:nowrap;line-height:1}
+.sm .r{margin-top:12px;font-size:25px;font-weight:700;color:var(--sub);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.sm .mb{position:absolute;left:30px;right:30px;bottom:30px;height:8px;border-radius:5px;background:var(--chip);overflow:hidden}
+.sm .mb b{display:block;height:100%;background:var(--ac);transform-origin:0 50%}
+</style></head><body>
+<div id="stage"><div id="cena">
+  <div class="kt" id="tit" style="top:235px;font-size:84px;font-weight:800;letter-spacing:-.045em;line-height:1.02"></div>
+  <div id="world"><div class="obj" id="o"></div></div>
+</div></div>
+<script src="../motor/vendor/gsap.min.js"></script>
+<script src="../motor/temas3d.js"></script>
+<script src="../motor/motor3d.js"></script>
+<script>
+// Painel de números (bento): um bloco grande com o número principal contando e a linha do gráfico se desenhando,
+// mais 3 blocos pequenos contando. "R$" só quando for dinheiro: prefixo:'R$' no bloco que for valor; senão deixe ''.
+const PADRAO={tema:'claro-laranja',dur:5.4,escalaMetade:.62,metadeY:-330,
+  titulo:'Resultado',destaque:'do último mês',
+  principal:{rotulo:'Faturamento',valor:48250,casas:0,prefixo:'R$',sufixo:'',selo:'+32%'},
+  serie:[12,18,15,24,22,31,29,38,36,47],
+  blocos:[{rotulo:'Visualizações',valor:184,casas:0,prefixo:'',sufixo:' mil'},
+          {rotulo:'Seguidores novos',valor:3200,casas:0,prefixo:'+',sufixo:''},
+          {rotulo:'Vendas',valor:126,casas:0,prefixo:'',sufixo:''}],
+  tConta:.75};
+let TL;
+const fmt=(v,c)=>Number(v).toLocaleString('pt-BR',{minimumFractionDigits:c,maximumFractionDigits:c});
+function caber(el,max){let f=parseFloat(getComputedStyle(el).fontSize);while(el.scrollWidth>max&&f>18){f-=2;el.style.fontSize=f+'px';}}
+const txt=(b,v)=>`${b.prefixo&&b.prefixo.startsWith('R')?`<small>${b.prefixo}</small>`:(b.prefixo||'')}${v}${b.sufixo||''}`;
+Studio.iniciar(PADRAO,C=>{
+  $('tit').innerHTML=`<span id="t1">${C.titulo}</span><br><span id="t2" class="se ac" style="font-weight:400;font-size:100px">${C.destaque}</span>`;
+  caber($('t2'),940);
+  const P=C.principal,B=C.blocos.slice(0,3);
+  // gráfico: linha suave e área
+  const S=C.serie,mx=Math.max(...S),mn=Math.min(...S),W=920,H=300,pt=S.map((v,i)=>[i/(S.length-1)*W,H-30-(v-mn)/(mx-mn||1)*(H-90)]);
+  let d=`M ${pt[0][0]} ${pt[0][1]}`;for(let i=1;i<pt.length;i++){const[a,b]=pt[i-1],[c,e]=pt[i],m=(a+c)/2;d+=` C ${m} ${b} ${m} ${e} ${c} ${e}`;}
+  const ul=pt[pt.length-1];
+  $('o').innerHTML=`<div class="tile" id="big"><div class="rt">${P.rotulo}</div><div id="bv"></div>${P.selo?`<div class="sel" id="sel">${P.selo}</div>`:''}
+    <svg id="gr" viewBox="0 0 ${W} ${H}"><defs><linearGradient id="ga" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="var(--ac)" stop-opacity=".35"/><stop offset="1" stop-color="var(--ac)" stop-opacity="0"/></linearGradient>
+      <clipPath id="cp"><rect id="cr" x="0" y="0" width="0" height="${H}"/></clipPath></defs>
+      <path d="${d} L ${W} ${H} L 0 ${H} Z" fill="url(#ga)" clip-path="url(#cp)"/>
+      <path id="ln" d="${d}" fill="none" stroke="var(--ac)" stroke-width="7" stroke-linecap="round"/>
+      <circle id="pd" cx="${ul[0]-8}" cy="${ul[1]}" r="14" fill="var(--ac)" stroke="var(--card)" stroke-width="6"/></svg></div>
+    ${B.map((b,i)=>`<div class="tile sm" id="b${i}" style="left:${-460+i*312}px"><div class="ic"></div><div class="v" id="v${i}"></div><div class="r">${b.rotulo}</div><div class="mb"><b id="m${i}"></b></div></div>`).join('')}`;
+  // tamanho dos números pelo valor final
+  $('bv').innerHTML=txt(P,fmt(P.valor,P.casas));caber($('bv'),P.selo?600:830);
+  B.forEach((b,i)=>{$('v'+i).innerHTML=txt(b,fmt(b.valor,b.casas));caber($('v'+i),236);});
+  gsap.defaults({ease:'expo.out',duration:.4});
+  const tl=TL=gsap.timeline({paused:true});
+  tl.from('#t1',{y:50,opacity:0,filter:'blur(12px)'},.1).from('#t2',{y:50,opacity:0,filter:'blur(12px)'},.3);
+  tl.fromTo('#o',{y:140,rotationX:26,scale:.84},{y:40,rotationX:8,scale:.9,duration:1,ease:'expo.out'},.1)
+    .to('#o',{rotationX:2,y:30,scale:.92,duration:C.dur-1.2,ease:'power2.inOut'},1.1);
+  tl.from('#big',{opacity:0,y:60,duration:.5},.15);
+  B.forEach((b,i)=>tl.from('#b'+i,{opacity:0,y:80,rotationX:-30,duration:.5},C.tConta+.5+i*.12));
+  const ln=$('ln'),L=ln.getTotalLength();gsap.set(ln,{attr:{'stroke-dasharray':L,'stroke-dashoffset':L}});
+  tl.to(ln,{attr:{'stroke-dashoffset':0},duration:1.5,ease:'power2.inOut'},C.tConta)
+    .to('#cr',{attr:{width:W},duration:1.5,ease:'power2.inOut'},C.tConta)
+    .from('#pd',{scale:0,transformOrigin:'50% 50%',duration:.45,ease:'back.out(3)'},C.tConta+1.45);
+  if(P.selo)tl.from('#sel',{scale:.4,opacity:0,duration:.45,ease:'back.out(2.5)'},C.tConta+1.5);
+  B.forEach((b,i)=>tl.fromTo('#m'+i,{scaleX:0},{scaleX:.45+.18*i,duration:1.1,ease:'power2.out'},C.tConta+.8+i*.12));
+},(t,C)=>{
+  TL.seek(t,false);
+  const P=C.principal;$('bv').innerHTML=txt(P,count(t,C.tConta,C.tConta+1.5,0,P.valor,P.casas));
+  C.blocos.slice(0,3).forEach((b,i)=>{const t0=C.tConta+.6+i*.12;$('v'+i).innerHTML=txt(b,count(t,t0,t0+1.2,0,b.valor,b.casas));});
+  fundo(t,{dof:0});
+},5.4);
+</script></body></html>

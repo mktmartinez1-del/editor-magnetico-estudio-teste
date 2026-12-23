@@ -1,0 +1,101 @@
+<!doctype html><html><head><meta charset="utf-8"><title>M31 · Celular 3D real</title>
+<link rel="stylesheet" href="../motor/motor3d.css">
+<style>#tit{font-family:Inter,M,sans-serif}</style></head><body>
+<div id="stage"><div id="cena">
+  <div class="kt" id="tit" style="top:200px;font-size:84px;font-weight:800;letter-spacing:-.045em;line-height:1.02"></div>
+  <div id="world"></div>
+</div></div>
+<script src="../motor/temas3d.js"></script>
+<script src="../motor/motor3d.js"></script>
+<script src="../motor/vendor/three-estudio.js"></script>
+<script src="../motor/cena3d.js"></script>
+<script>
+// Celular 3D de verdade (Three.js): corpo de metal com reflexo, luz de recorte na cor do tema, tela com o painel animado.
+const PADRAO={tema:'marca-estudio',dur:6.5,
+  titulo:'Olha o resultado',destaque:'em 30 dias',
+  tela:{sub:'Painel · hoje',titulo:'Suas vendas',rotulo:'Faturamento do mês',prefixo:'R$ ',valor:48370,casas:0,selo:'+38%',
+    serie:[12,18,15,24,22,31,29,40,46]},
+  avisos:[['Nova venda','R$ 497 · agora'],['Nova venda','R$ 1.290 · há 2 min'],['Novo cliente','Mariana entrou na lista']],
+  tempos:{conta:[1.0,2.6],avisos:[3.2,3.75,4.3]}};
+Studio.iniciar(PADRAO,C=>{
+  const G=window.G=Cena3D({fov:28});const T=G.THREE;
+  const ph=new T.Group();G.scene.add(ph);window.PH=ph;
+  const W=5.4,H=11.1,D=.62;
+  const metal=new T.MeshPhysicalMaterial({color:0x2c302e,metalness:1,roughness:.32,clearcoat:.5,clearcoatRoughness:.2});
+  ph.add(new T.Mesh(bloco(W,H,.92,D-.24,.12),metal));
+  const vidro=new T.MeshPhysicalMaterial({color:0x050606,metalness:0,roughness:.06,clearcoat:1,clearcoatRoughness:.03});
+  const frente=new T.Mesh(placa(W-.2,H-.2,.82),vidro);frente.position.z=D/2+.002;ph.add(frente);
+  const tras=new T.Mesh(placa(W-.2,H-.2,.82),new T.MeshPhysicalMaterial({color:0x1d201f,metalness:.2,roughness:.45,clearcoat:.8}));tras.position.z=-D/2-.002;tras.rotation.y=Math.PI;ph.add(tras);
+  // tela
+  const S=G.tela(1000,2140);window.SCR=S;
+  const tela=new T.Mesh(placa(5.0,10.7,.68),new T.MeshBasicMaterial({map:S.tx,toneMapped:false}));tela.position.z=D/2+.004;ph.add(tela);
+  // brilho do vidro (reflexo que passa)
+  const br=G.tela(256,512);{const x=br.ctx,g=x.createLinearGradient(0,0,256,512);g.addColorStop(.42,'rgba(255,255,255,0)');g.addColorStop(.5,'rgba(255,255,255,.22)');g.addColorStop(.58,'rgba(255,255,255,0)');x.fillStyle=g;x.fillRect(0,0,256,512);br.atualizar();}
+  const reflexo=new T.Mesh(placa(5.0,10.7,.68),new T.MeshBasicMaterial({map:br.tx,transparent:true,blending:T.AdditiveBlending,depthWrite:false}));reflexo.position.z=D/2+.006;ph.add(reflexo);window.REF=reflexo;br.tx.wrapS=br.tx.wrapT=T.RepeatWrapping;
+  // ilha
+  const ilha=new T.Mesh(placa(1.25,.36,.18),new T.MeshBasicMaterial({color:0x000000}));ilha.position.set(0,H/2-.62,D/2+.008);ph.add(ilha);
+  // botões laterais
+  const bt=(x,y,h)=>{const m=new T.Mesh(bloco(.12,h,.05,.2,.03,3),metal);m.rotation.y=Math.PI/2;m.position.set(x,y,0);ph.add(m);};
+  bt(W/2+.03,2.1,1.5);bt(-W/2-.03,2.6,.7);bt(-W/2-.03,1.5,1.1);bt(-W/2-.03,.2,1.1);
+  // módulo de câmera atrás
+  const mod=new T.Mesh(bloco(2.3,2.3,.6,.16,.05,4),new T.MeshPhysicalMaterial({color:0x232726,metalness:.6,roughness:.25,clearcoat:1}));
+  mod.position.set(-W/2+1.55,H/2-1.55,-D/2-.08);ph.add(mod);
+  const lenteM=new T.MeshPhysicalMaterial({color:0x020303,roughness:.05,metalness:.2,clearcoat:1}),anelM=new T.MeshPhysicalMaterial({color:0x8a8f8c,metalness:1,roughness:.18});
+  for(const[lx,ly]of[[-.5,.5],[-.5,-.5],[.5,0]]){const an=new T.Mesh(new T.CylinderGeometry(.42,.42,.16,40),anelM);an.rotation.x=Math.PI/2;an.position.set(mod.position.x+lx,mod.position.y+ly,-D/2-.2);ph.add(an);
+    const le=new T.Mesh(new T.CylinderGeometry(.32,.32,.17,40),lenteM);le.rotation.x=Math.PI/2;le.position.copy(an.position);le.position.z-=.01;ph.add(le);}
+  // luzes: chave branca, recorte na cor do tema dos dois lados
+  const k=new T.DirectionalLight(0xffffff,1.3);k.position.set(-6,10,12);G.scene.add(k);
+  const r1=new T.PointLight(G.cor('ac'),220,40,1.6);r1.position.set(7,4,-5);G.scene.add(r1);
+  const r2=new T.PointLight(G.cor('ac'),120,40,1.6);r2.position.set(-7,-5,-4);G.scene.add(r2);
+},(t,C)=>{
+  const D=C.dur,[c0,c1]=C.tempos.conta;
+  // pose do celular: entra girando de baixo, assenta, mergulho no número, órbita, recuo
+  const P=K([[0,[0,-9,-6,-38,200,-14]],[.9,[0,-.3,0,4,-16,-3]],[c0+.2,[0,-.2,0,2,-10,-1]],[c1,[0,-.1,.6,0,-4,0]],
+    [C.tempos.avisos[0]-.1,[0,-.2,0,4,14,2]],[C.tempos.avisos[2]+.5,[0,-.3,0,3,8,1]],[D,[0,-.4,-.4,6,-12,-2]]]);
+  const p=P(t),d2r=Math.PI/180;
+  PH.position.set(p[0],p[1],p[2]);PH.rotation.set(p[3]*d2r,p[4]*d2r,p[5]*d2r);
+  // câmera: aproxima no cartão do número e recua para mostrar os avisos
+  const Cm=K([[0,[38,1.1]],[.9,[36,1.12]],[c0+.3,[35,1.1]],[c1-.2,[21,2.2]],[C.tempos.avisos[0]-.2,[35,1.0]],[D,[37,1.0]]]);
+  const c=Cm(t);G.orbita([0,c[1],0],c[0],0,0);
+  REF.material.map.offset.set(0,((t*.22)%1.4)-.7);
+  words($('tit'),[[C.titulo,.2],[`<span class="se ac" style="font-weight:400;font-size:102px">${C.destaque}</span>`,.5]],t,D-.35,18);
+  const some=cl((t-c0-.25)/.3)*(1-cl((t-c1-.15)/.35));$('tit').style.opacity=(1-some).toFixed(3);
+  desenhaTela(t,C);G.render();
+  fundo(t,{dof:0});
+},6.5);
+function desenhaTela(t,C){
+  const S=SCR,x=S.ctx,w=S.w,h=S.h,tl=C.tela,cs=G.css,F=window.FAM();
+  x.fillStyle=cs('scr')||'#0C0E0D';x.fillRect(0,0,w,h);
+  const ink=cs('scrInk')||'#fff',sub=cs('sub')||'#999',ac=cs('ac')||'#CEFA20',card=cs('card')||'#151917',on=cs('onac')||'#000',line=cs('cardline')||'rgba(255,255,255,.08)';
+  x.textBaseline='alphabetic';
+  x.fillStyle=ink;x.font=`700 44px ${F}`;x.fillText('9:41',96,104);
+  // cabeçalho
+  x.fillStyle=sub;x.font=`600 40px ${F}`;x.fillText(tl.sub,70,260);
+  x.fillStyle=ink;x.font=`800 96px ${F}`;x.fillText(tl.titulo,66,370);
+  // cartão do número
+  rr(x,50,430,900,700,64);x.fillStyle=card;x.fill();x.strokeStyle=line;x.lineWidth=3;x.stroke();
+  x.fillStyle=sub;x.font=`600 40px ${F}`;x.fillText(tl.rotulo,110,530);
+  const[c0,c1]=C.tempos.conta;x.fillStyle=ink;x.font=`800 132px ${F}`;
+  x.fillText(tl.prefixo+count(t,c0,c1,0,tl.valor,tl.casas),100,690);
+  // selo
+  const ks=sp(t-c1+.15,20,.55);if(ks>0){x.save();x.translate(740,520);x.scale(ks,ks);rr(x,-110,-50,220,92,46);x.fillStyle=ac;x.fill();
+    x.fillStyle=on;x.font=`800 50px ${F}`;x.textAlign='center';x.fillText(tl.selo,0,16);x.restore();x.textAlign='left';}
+  // gráfico que se desenha
+  const s=tl.serie,mx=Math.max(...s),k=eo(cl((t-c0)/(c1-c0+.2))),gx=100,gy=1060,gw=800,gh=300;
+  const pts=s.map((v,i)=>[gx+gw*i/(s.length-1),gy-gh*v/mx]);const n=k*(s.length-1),ni=Math.floor(n),fr=n-ni;
+  const cut=pts.slice(0,ni+1);if(ni<s.length-1)cut.push([lerp(pts[ni][0],pts[ni+1][0],fr),lerp(pts[ni][1],pts[ni+1][1],fr)]);
+  if(cut.length>1){const g=x.createLinearGradient(0,gy-gh,0,gy);g.addColorStop(0,ac+'66');g.addColorStop(1,ac+'00');
+    x.beginPath();x.moveTo(cut[0][0],gy);cut.forEach(p=>x.lineTo(p[0],p[1]));x.lineTo(cut[cut.length-1][0],gy);x.closePath();x.fillStyle=g;x.fill();
+    x.beginPath();cut.forEach((p,i)=>i?x.lineTo(p[0],p[1]):x.moveTo(p[0],p[1]));x.strokeStyle=ac;x.lineWidth=10;x.lineJoin='round';x.lineCap='round';x.stroke();
+    const e=cut[cut.length-1];x.beginPath();x.arc(e[0],e[1],18,0,7);x.fillStyle=ac;x.fill();x.beginPath();x.arc(e[0],e[1],34,0,7);x.fillStyle=ac+'40';x.fill();}
+  // avisos que entram
+  C.avisos.forEach(([a,b],i)=>{const t0=C.tempos.avisos[i],kk=sp(t-t0,22,.7);if(t<t0)return;const y=1200+i*230,dx=(1-kk)*900;
+    x.save();x.globalAlpha=cl((t-t0)/.15);rr(x,50+dx,y,900,200,56);x.fillStyle=card;x.fill();x.strokeStyle=line;x.lineWidth=3;x.stroke();
+    x.beginPath();x.arc(150+dx,y+100,52,0,7);x.fillStyle=ac;x.fill();
+    x.strokeStyle=on;x.lineWidth=12;x.lineCap='round';x.lineJoin='round';x.beginPath();x.moveTo(126+dx,y+102);x.lineTo(145+dx,y+120);x.lineTo(176+dx,y+84);x.stroke();
+    x.fillStyle=ink;x.font=`800 50px ${F}`;x.fillText(a,236+dx,y+92);x.fillStyle=sub;x.font=`600 38px ${F}`;x.fillText(b,236+dx,y+146);x.restore();});
+  // barra inferior
+  rr(x,w/2-150,h-44,300,12,6);x.fillStyle=ink+'88';x.fill();
+  S.atualizar();
+}
+</script></body></html>

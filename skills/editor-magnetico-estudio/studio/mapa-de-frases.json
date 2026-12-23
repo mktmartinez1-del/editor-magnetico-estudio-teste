@@ -1,0 +1,344 @@
+{
+ "_sobre": "Motion pela frase: cada frase da fala é comparada com os grupos abaixo, NA ORDEM (o primeiro que casar vence). Gatilho = começo de palavra, sem acento e sem maiúscula ('fatur' casa com 'faturamento'). Gatilho com espaço casa a expressão inteira. Dentro do grupo, o escolher_motions.py usa o motion menos usado no vídeo e nunca repete o anterior. Frase sem gatilho = só legenda e rosto. 'texto' = animação de texto do Estúdio (r01 'letras' com ani mascara/brilho/carimbo ou m08/m23). Gatilho de até 3 letras (ia, dm, app, mil, pix) casa só a palavra inteira (com ou sem 's'), para 'ia' (do verbo ir) não virar IA. Cada motion aparece no máximo 'max_por_video' vezes ('texto' não tem limite); passou disso, a frase fica só com legenda. Opções de grupo: 'recebe_cta' = grupo que recebe a palavra do --cta; 'min_numeros' = só casa se a frase tiver pelo menos N números (senão segue para os grupos seguintes, como o contador antigo); 'pede_nome' = só casa se vier um nome próprio (palavra com maiúscula) logo depois do gatilho. Gatilho que termina em ponto ('bati.') casa só a palavra inteira. 'so_maiuscula' = gatilhos que só valem escritos em maiúscula na transcrição (IA, a sigla; 'ia' do verbo ir não conta).",
+ "grupos": [
+  {
+   "nome": "comenta-dm",
+   "motions": [
+    "m35"
+   ],
+   "recebe_cta": true,
+   "gatilhos": [
+    "comenta",
+    "comente",
+    "te mando",
+    "link na"
+   ]
+  },
+  {
+   "nome": "cta",
+   "motions": [
+    "m21"
+   ],
+   "gatilhos": [
+    "me segue",
+    "segue o perfil",
+    "siga",
+    "salva esse",
+    "salve esse",
+    "compartilha",
+    "manda pra",
+    "link na bio",
+    "clica no link",
+    "chama no direct"
+   ]
+  },
+  {
+   "nome": "apresentacao",
+   "motions": [
+    "m39"
+   ],
+   "pede_nome": true,
+   "gatilhos": [
+    "eu sou o",
+    "eu sou a",
+    "meu nome e",
+    "prazer"
+   ]
+  },
+  {
+   "nome": "terminal",
+   "motions": [
+    "m37"
+   ],
+   "gatilhos": [
+    "claude",
+    "codigo",
+    "terminal",
+    "automac",
+    "automatiz"
+   ]
+  },
+  {
+   "nome": "celular",
+   "motions": [
+    "m31",
+    "m01",
+    "m02",
+    "m22"
+   ],
+   "gatilhos": [
+    "celular",
+    "app",
+    "aplicativo",
+    "iphone",
+    "android",
+    "instagram",
+    "tiktok",
+    "whatsapp",
+    "tela do"
+   ]
+  },
+  {
+   "nome": "computador",
+   "motions": [
+    "m03"
+   ],
+   "gatilhos": [
+    "notebook",
+    "site",
+    "computador",
+    "abro o",
+    "abre o",
+    "pagina",
+    "navegador",
+    "google",
+    "loja online",
+    "link"
+   ]
+  },
+  {
+   "nome": "painel",
+   "motions": [
+    "m38"
+   ],
+   "min_numeros": 2,
+   "gatilhos": [
+    "resultado",
+    "metrica",
+    "visualizac",
+    "fatur"
+   ]
+  },
+  {
+   "nome": "conquista",
+   "motions": [
+    "m36"
+   ],
+   "gatilhos": [
+    "mil seguidores",
+    "seguidores",
+    "conquist",
+    "bati."
+   ]
+  },
+  {
+   "nome": "resultado",
+   "motions": [
+    "m32",
+    "m13",
+    "m31"
+   ],
+   "gatilhos": [
+    "vendas",
+    "vendeu",
+    "vendi",
+    "vendemos",
+    "fatur",
+    "lucr",
+    "cresc",
+    "subiu",
+    "subindo",
+    "dobrou",
+    "triplicou",
+    "resultado",
+    "explodiu",
+    "bombou",
+    "viralizou",
+    "bateu"
+   ]
+  },
+  {
+   "nome": "numero",
+   "motions": [
+    "m12",
+    "m02"
+   ],
+   "gatilhos": [
+    "mil",
+    "milhao",
+    "milhoes",
+    "%",
+    "por cento",
+    "reais",
+    "dolares",
+    "visualizac",
+    "views",
+    "seguidores",
+    "#numero"
+   ]
+  },
+  {
+   "nome": "mensagens",
+   "motions": [
+    "m17",
+    "m28",
+    "m16"
+   ],
+   "gatilhos": [
+    "mensage",
+    "pedido",
+    "pix",
+    "direct",
+    "dm",
+    "notificac",
+    "cliente me chamou",
+    "chama no"
+   ]
+  },
+  {
+   "nome": "tv-propaganda",
+   "motions": [
+    "m34",
+    "texto"
+   ],
+   "gatilhos": [
+    "televisao",
+    "tv",
+    "novela",
+    "intervalo",
+    "propaganda",
+    "anuncio",
+    "comercial"
+   ]
+  },
+  {
+   "nome": "ia",
+   "motions": [
+    "m15",
+    "m16"
+   ],
+   "gatilhos": [
+    "ia",
+    "inteligencia artificial",
+    "prompt",
+    "chatgpt",
+    "gpt",
+    "comando",
+    "robo"
+   ],
+   "so_maiuscula": [
+    "ia"
+   ]
+  },
+  {
+   "nome": "antes-depois",
+   "motions": [
+    "m14",
+    "m25",
+    "m34"
+   ],
+   "gatilhos": [
+    "antes",
+    "depois",
+    "hoje eu",
+    "era assim",
+    "virou",
+    "transform",
+    "de zero"
+   ]
+  },
+  {
+   "nome": "passos",
+   "motions": [
+    "m11",
+    "m26",
+    "m24"
+   ],
+   "gatilhos": [
+    "passo",
+    "primeiro",
+    "segundo",
+    "terceiro",
+    "lista",
+    "dica",
+    "dicas",
+    "etapa",
+    "regra",
+    "jeito"
+   ]
+  },
+  {
+   "nome": "depoimento",
+   "motions": [
+    "m18"
+   ],
+   "gatilhos": [
+    "depoimento",
+    "cliente disse",
+    "clientes dizem",
+    "avaliac",
+    "elogi",
+    "feedback"
+   ]
+  },
+  {
+   "nome": "bastidores",
+   "motions": [
+    "m33",
+    "m04",
+    "m19"
+   ],
+   "gatilhos": [
+    "post",
+    "posta",
+    "postar",
+    "bastidor",
+    "portfolio",
+    "dia a dia",
+    "conteudo",
+    "trabalhos",
+    "fotos"
+   ]
+  },
+  {
+   "nome": "conceito",
+   "motions": [
+    "m30"
+   ],
+   "gatilhos": [
+    "significa",
+    "quer dizer",
+    "ou seja",
+    "funciona assim",
+    "o segredo",
+    "conceito",
+    "metodo",
+    "estrategia"
+   ]
+  },
+  {
+   "nome": "marca",
+   "motions": [
+    "m20"
+   ],
+   "gatilhos": [
+    "minha marca",
+    "sua marca",
+    "minha empresa",
+    "logo",
+    "marca pessoal"
+   ]
+  },
+  {
+   "nome": "impacto",
+   "motions": [
+    "texto"
+   ],
+   "gatilhos": [
+    "a verdade",
+    "ninguem",
+    "nunca",
+    "pare de",
+    "para de",
+    "o problema",
+    "o erro",
+    "cuidado",
+    "atencao",
+    "insano",
+    "absurdo",
+    "simples assim"
+   ]
+  }
+ ],
+ "max_por_video": 2
+}

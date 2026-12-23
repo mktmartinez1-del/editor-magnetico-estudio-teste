@@ -1,0 +1,91 @@
+<!doctype html><html><head><meta charset="utf-8"><title>M13 · Gráfico que sobe</title>
+<link rel="stylesheet" href="../motor/motor3d.css">
+<style>
+.gl{position:absolute;border-radius:56px;background:color-mix(in srgb,var(--card) 78%,transparent);backdrop-filter:blur(30px);-webkit-backdrop-filter:blur(30px);
+  border:1.5px solid var(--cardline);box-shadow:var(--cardsh),inset 0 2px 0 rgba(255,255,255,.28);overflow:hidden}
+.gl .ref{position:absolute;inset:0;mix-blend-mode:screen;pointer-events:none;z-index:5}
+.hd{position:absolute;left:60px;top:56px;right:60px;display:flex;align-items:flex-start;justify-content:space-between;gap:20px}
+.hd b{display:block;font-size:50px;font-weight:800;letter-spacing:-.04em;line-height:1.04}
+.hd i{display:flex;align-items:center;gap:12px;font-style:normal;font-size:26px;font-weight:700;color:var(--sub);margin-top:12px}
+.cr{flex:none;display:flex;align-items:center;gap:12px;padding:14px 24px;border-radius:999px;background:var(--ac);color:var(--onac);font-size:36px;font-weight:800;letter-spacing:-.02em;box-shadow:0 16px 44px var(--acglow)}
+.cr i,.up{width:0;height:0;border-left:11px solid transparent;border-right:11px solid transparent;border-bottom:17px solid currentColor;display:inline-block}
+.ch{position:absolute;left:60px;top:300px;width:740px;height:500px}
+.gr{position:absolute;left:0;width:740px;height:0;border-top:2px dashed var(--cardline)}
+.bar{position:absolute;bottom:0;border-radius:20px 20px 8px 8px;transform-origin:50% 100%;background:linear-gradient(180deg,color-mix(in srgb,var(--ac) 38%,transparent),color-mix(in srgb,var(--ac) 10%,transparent))}
+.bar.last{background:linear-gradient(180deg,var(--ac2),var(--ac));box-shadow:0 20px 60px var(--acglow)}
+.mes{position:absolute;top:516px;width:100px;margin-left:-50px;text-align:center;font-size:24px;font-weight:700;color:var(--sub)}
+svg{position:absolute;left:0;top:0;overflow:visible}
+.pt{position:absolute;width:34px;height:34px;margin:-17px 0 0 -17px;border-radius:50%;background:var(--ac);border:7px solid var(--card);box-shadow:0 0 0 3px var(--ac),0 0 40px 10px var(--acglow);z-index:3}
+.pr{position:absolute;width:34px;height:34px;margin:-17px 0 0 -17px;border-radius:50%;border:4px solid var(--ac);z-index:2}
+.tt{position:absolute;z-index:4;padding:16px 26px;border-radius:24px;background:var(--ink);color:var(--bg);font-size:42px;font-weight:800;letter-spacing:-.03em;white-space:nowrap;font-variant-numeric:tabular-nums;box-shadow:0 20px 50px rgba(0,0,0,.25)}
+.tt:after{content:'';position:absolute;right:46px;bottom:-14px;border-left:14px solid transparent;border-right:14px solid transparent;border-top:16px solid var(--ink)}
+.rf{position:absolute;left:60px;right:60px;top:880px;font-size:36px;font-weight:700;letter-spacing:-.025em;line-height:1.2;color:var(--sub);text-wrap:balance}
+.rf b{color:var(--ink)}
+</style></head><body>
+<div id="stage"><div id="cena">
+  <div id="world"><div class="obj" id="o">
+    <div class="gl" id="card" style="left:-430px;top:-520px;width:860px;height:1040px">
+      <div class="hd"><div><b id="tit"></b><i id="per"></i></div><div class="cr" id="cr"></div></div>
+      <div class="ch" id="ch"></div>
+      <div class="rf" id="rf"></div>
+      <div class="ref" id="ref"></div>
+    </div>
+  </div></div>
+</div></div>
+<script src="../motor/temas3d.js"></script>
+<script src="../motor/motor3d.js"></script>
+<script>
+// Conteúdo trocável (o editor preenche window.CONTEUDO antes do motor)
+const PADRAO={tema:'claro-laranja',dur:6,
+  titulo:'Faturamento da loja',periodo:'Jan – Jun · 2026',
+  valores:[18,22,19,27,34,46],meses:['Jan','Fev','Mar','Abr','Mai','Jun'],
+  prefixo:'R$ ',sufixo:' mil',casas:0,
+  rotulo_final:'Junho foi o <b>melhor mês</b> da história da loja'};
+const W=740,H=500;
+Studio.iniciar(PADRAO,C=>{
+  const v=C.valores,n=v.length,mx=Math.max(...v)*1.22,cw=W/n,bw=cw*.5;
+  $('tit').textContent=C.titulo;$('per').textContent=C.periodo||'';
+  const g=v[n-1]/v[0]-1;C._cresc=isFinite(g)&&g>0?Math.round(g*100):null;
+  $('cr').innerHTML=C._cresc?`<i></i>+${C._cresc}%`:'';if(!C._cresc)$('cr').style.display='none';
+  $('rf').innerHTML=C.rotulo_final;
+  C._pts=v.map((x,i)=>[cw*i+cw/2,H-x/mx*H]);
+  let h='';for(let i=1;i<=4;i++)h+=`<div class="gr" style="top:${(H*i/4.6).toFixed(0)}px"></div>`;
+  v.forEach((x,i)=>{h+=`<div class="bar${i===n-1?' last':''}" id="b${i}" style="left:${(cw*i+(cw-bw)/2).toFixed(1)}px;width:${bw.toFixed(1)}px;height:${(x/mx*H).toFixed(1)}px"></div>`;
+    h+=`<div class="mes" style="left:${(cw*i+cw/2).toFixed(1)}px">${(C.meses||[])[i]||''}</div>`;});
+  const d=C._pts.map((p,i)=>(i?'L':'M')+p[0].toFixed(1)+' '+p[1].toFixed(1)).join(' ');
+  h+=`<svg width="${W}" height="${H}" viewBox="0 0 ${W} ${H}"><defs><linearGradient id="ga" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="var(--ac)" stop-opacity=".35"/><stop offset="1" stop-color="var(--ac)" stop-opacity="0"/></linearGradient></defs>
+    <path id="ar" d="${d} L${C._pts[n-1][0]} ${H} L${C._pts[0][0]} ${H} Z" fill="url(#ga)"/>
+    <path id="lnG" d="${d}" fill="none" stroke="var(--ac)" stroke-width="16" stroke-linecap="round" stroke-linejoin="round" opacity=".35" style="filter:blur(10px)"/>
+    <path id="ln" d="${d}" fill="none" stroke="var(--ac)" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/></svg>`;
+  const L=C._pts[n-1];
+  h+=`<div class="pr" id="pr" style="left:${L[0]}px;top:${L[1]}px"></div><div class="pt" id="pt" style="left:${L[0]}px;top:${L[1]}px"></div><div class="tt" id="tt"></div>`;
+  $('ch').innerHTML=h;
+  C._len=$('ln').getTotalLength();
+},(t,C)=>{
+  const D=C.dur,v=C.valores,n=v.length,L=C._pts[n-1];
+  // ponto final em coordenadas do objeto (para o mergulho da câmera)
+  const fx=-430+60+L[0],fy=-520+300+L[1];
+  const P=K([[0,[0,300,-100,24,-22,-6,.9]],[.7,[0,30,0,12,-18,-2,.96]],[1.9,[0,10,40,8,-8,0,.98]],
+    [2.55,[-fx*.9,-fy*.9+40,300,6,-14,-1,1.05]],[3.45,[-fx*.8,-fy*.8+40,320,4,-8,0,1.07]],[4.05,[-10,0,0,8,6,1,.93]],[D,[-10,-10,-30,6,0,0,.9]]]);
+  const p=P(t).slice();p[4]+=Math.sin(t*1.7)*1.2;$('o').style.transform=TR(p);
+  // barras em onda
+  for(let i=0;i<n;i++){const b=$('b'+i),k=sp(t-(.5+i*.11),20,.62);b.style.transform=`scaleY(${Math.max(0,k).toFixed(4)})`;b.style.opacity=cl((t-(.5+i*.11))/.1);}
+  // linha desenhando + área
+  const kl=e3(cl((t-1.0)/1.1)),len=C._len;
+  for(const id of['ln','lnG']){const e=$(id);e.style.strokeDasharray=len;e.style.strokeDashoffset=(len*(1-kl)).toFixed(1);e.style.visibility=kl<.005?'hidden':'visible';}
+  $('ar').style.clipPath=`inset(0 ${(100*(1-kl)).toFixed(2)}% 0 0)`;
+  // ponto final, pulso e tooltip contando
+  const kp=sp(t-2.1,22,.5);$('pt').style.transform=`scale(${Math.max(0,kp).toFixed(3)})`;show($('pt'),cl(kp*2));
+  const pd=((t-2.2)%1.1+1.1)%1.1;$('pr').style.transform=`scale(${(1+2.6*eo(pd/1.1)).toFixed(3)})`;$('pr').style.opacity=t>2.2?(1-pd/1.1).toFixed(3):0;
+  const tt=$('tt');tt.textContent=(C.prefixo||'')+count(t,2.2,3.2,0,v[n-1],C.casas||0)+(C.sufixo||'');
+  const kt=sp(t-2.25,22,.6);tt.style.left=(L[0]+70)+'px';tt.style.top=(L[1]-36)+'px';
+  tt.style.transform=`translate(-100%,-100%) translateY(${((1-kt)*30).toFixed(1)}px) scale(${(.7+.3*cl(kt)).toFixed(3)})`;tt.style.transformOrigin='85% 100%';show(tt,cl(kt*1.6));
+  // cabeçalho, chip de crescimento e rótulo final
+  rise($('tit'),t,.25,30);rise($('per'),t,.4,24);
+  pop($('cr'),t,3.0);
+  rise($('rf'),t,3.75,36);
+  specSweep($('ref'),t,24,.3);
+  flash(t,3.0,.12,.2);
+  fundo(t,{dof:cl((t-2.4)/.3)*(1-cl((t-3.6)/.4))*.9});
+},6);
+</script></body></html>
