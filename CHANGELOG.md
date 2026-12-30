@@ -16,6 +16,7 @@
 - Só os motions mais fortes entram sozinhos (3D real, celulares, interfaces, números); os outros continuam guardados e entram quando você pede.
 - Cartões com texto não saem mais cortados na borda da tela.
 - O instalador não oferece mais a Lemo-Opuscar (licença de uso não comercial).
+- Instalador do Mac: usa o Python 3.10 a 3.13 (com o 3.15 do Homebrew, os cortes automáticos não instalavam), e a verificação testa os cortes de verdade.
 - Novo `motor/estilos.py` (os 3 estilos num comando), `motor/referencia.py`, `painel/abrir.py`, `painel/esperar_aprovacao.py`; o r01 agora renderiza em pedaços.
 - Higgsfield opcional: com ele conectado, o Editor Magnético Pro oferece B-roll gerado sob medida, sempre mostrando o custo em créditos e perguntando antes.
 

@@ -23,7 +23,7 @@ if [ -f "$S/editor-magnetico-estudio/SKILL.md" ]; then
 else
   echo "✗ Skill do Editor Magnético Pro  →  rode o instalador com --skill"; ok=0
 fi
-opc "[ -x '$S/corte-viral/.venv/bin/python' ]" "Cortes automáticos" "rode o instalador de novo"
+opc "'$S/corte-viral/.venv/bin/python' -c 'import yaml, jsonschema, cv2, faster_whisper'" "Cortes automáticos" "rode o instalador de novo"
 opc "command -v yt-dlp" "Baixar vídeo por link (yt-dlp)" "brew install yt-dlp"
 opc "[ -f '$S/gsap-core/SKILL.md' ]" "Skills do GSAP" "rode o instalador de novo"
 opc "[ -f '$S/talking-head-b-roll/SKILL.md' ] && [ -f '$S/animation-principles/SKILL.md' ] && [ -f '$S/motion-art-direction/SKILL.md' ] && [ -f '$S/animated-infographic/SKILL.md' ] && [ -f '$S/chart-animation/SKILL.md' ]" "Motion skills (b-roll, princípios, direção, infográfico, gráficos)" "rode o instalador de novo"

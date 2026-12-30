@@ -34,11 +34,18 @@ case "$(ffv)" in ''|*[!0-9]*) ;; *) [ "$(ffv)" -ge 8 ] || { echo "   FFmpeg $(ff
 ffmpeg -hide_banner -encoders 2>/dev/null | grep -q libx264 || aviso "este FFmpeg não tem o libx264 (H.264); instale o do Homebrew: brew install ffmpeg"
 command -v git    >/dev/null 2>&1 || brew install git     || aviso "o git não instalou (ele baixa os efeitos sonoros do Earshot)"
 command -v yt-dlp >/dev/null 2>&1 || brew install yt-dlp  || aviso "o yt-dlp não instalou (baixar vídeo por link)"
+# Python 3.10 a 3.13: os cortes automáticos ainda não funcionam nos mais novos (o "python3" do Homebrew já é o 3.15)
+PYOK='import sys; sys.exit(0 if (3,10) <= sys.version_info[:2] <= (3,13) else 1)'
 PY=""
 for c in python3.12 python3.13 python3.11 python3.10 python3; do
-  p="$(command -v $c 2>/dev/null || true)"; [ -n "$p" ] && "$p" -c 'import sys; sys.exit(0 if sys.version_info >= (3,10) else 1)' 2>/dev/null && { PY="$p"; break; }
+  p="$(command -v $c 2>/dev/null || true)"; [ -n "$p" ] && "$p" -c "$PYOK" 2>/dev/null && { PY="$p"; break; }
 done
 [ -n "$PY" ] || { brew install python@3.12 && PY="$(brew --prefix)/bin/python3.12"; }
+ambiente() {   # ambiente <pasta>: usa o que já existe; se for de um Python que não serve, guarda o antigo e cria outro
+  [ -x "$1/bin/python" ] && "$1/bin/python" -c "$PYOK" 2>/dev/null && return 0
+  [ -e "$1" ] && mv "$1" "$1-antigo-$(date +%Y%m%d-%H%M%S)"
+  "$PY" -m venv "$1"
+}
 [ -x "$PY" ] || { echo "ERRO: o Python 3.12 não instalou."; exit 1; }
 
 echo "-- motor de vídeo (HyperFrames) e navegador de renderização"
@@ -54,7 +61,7 @@ CV="$SKILLS/corte-viral"
 mkdir -p "$CV"
 rsync -a --exclude .venv "$PKG/extras/corte-viral/" "$CV/"
 chmod +x "$CV/vch" "$CV/verificar.py" 2>/dev/null || true
-if [ -x "$CV/.venv/bin/python" ] || "$PY" -m venv "$CV/.venv"; then
+if ambiente "$CV/.venv"; then
   "$CV/.venv/bin/python" -m pip install --quiet --upgrade pip >/dev/null 2>&1
   "$CV/.venv/bin/python" -m pip install --quiet -r "$CV/requirements.txt" || aviso "parte dos cortes automáticos não instalou"
 else aviso "o ambiente Python dos cortes automáticos não foi criado"; fi
@@ -80,7 +87,7 @@ rm -rf "$TMP"
 
 echo "-- Earshot (efeitos sonoros gerados em código), num ambiente separado"
 EV="$PROG/earshot-venv"
-if [ -x "$EV/bin/python" ] || "$PY" -m venv "$EV"; then
+if ambiente "$EV"; then
   "$EV/bin/python" -m pip install --quiet --upgrade pip >/dev/null 2>&1
   # do GitHub: o "earshot" do PyPI é OUTRO projeto
   "$EV/bin/python" -m pip install --quiet --upgrade "earshot @ git+https://github.com/Leonxlnx/earshot" || aviso "o Earshot não instalou; o Editor Magnético Pro usa os sons do pacote"
@@ -105,7 +112,7 @@ if mkdir -p "$TMP/ce" && curl -fsSL "https://codeload.github.com/ishaanobvious/c
 else aviso "o Copy Effect não baixou; o modo referência usa a medida do Editor Magnético Pro"; fi
 rm -rf "$TMP"
 YV="$PROG/eyes-venv"
-if [ -x "$YV/bin/python" ] || "$PY" -m venv "$YV"; then
+if ambiente "$YV"; then
   "$YV/bin/python" -m pip install --quiet --upgrade pip >/dev/null 2>&1
   # sem "eyes setup --fix": ele mexeria no FFmpeg do computador
   if "$YV/bin/python" -m pip install --quiet --upgrade "claude-eyes @ https://codeload.github.com/moritzkremb/claude-eyes/tar.gz/$EYES_V"; then
@@ -116,7 +123,7 @@ else aviso "o ambiente do Claude Eyes não foi criado (opcional)"; fi
 echo "-- Manim (animações matemáticas), num ambiente separado"
 brew list pango >/dev/null 2>&1 || brew install pango pkg-config cairo || aviso "pango/cairo não instalaram (o Manim precisa deles)"
 MV="$PROG/manim-venv"
-if [ -x "$MV/bin/python" ] || "$PY" -m venv "$MV"; then
+if ambiente "$MV"; then
   "$MV/bin/python" -m pip install --quiet --upgrade pip >/dev/null 2>&1
   "$MV/bin/python" -m pip install --quiet manim || aviso "o Manim não instalou (opcional)"
 else aviso "o ambiente do Manim não foi criado (opcional)"; fi
