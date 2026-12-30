@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Perfis de marca salvos: a pessoa preenche uma vez (cores, fonte, logo, @, nome e cargo) e o Estúdio usa em todo vídeo:
+"""Perfis de marca salvos: a pessoa preenche uma vez (cores, fonte, logo, @, nome e cargo) e o Editor Magnético Pro usa em todo vídeo:
 motions (cores + uma fonte só), tela dividida r02, etiqueta de nome m39, CTAs m21/m35, capa (agente-capa) e legenda (agente-publicacao).
 
 Onde fica: ~/Constancy-Videos/marcas/<id>/marca.json (+ logo.png e fonte.ttf/otf, se houver); a marca em uso: marcas/ativa.txt.
@@ -99,6 +99,8 @@ def carregar(i=None):
     if not i:
         return None
     f = os.path.join(MARCAS, i, "marca.json")
+    if not os.path.isfile(f):  # a marca de exemplo que vem no pacote (studio/marcas-exemplo/<id>)
+        f = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "marcas-exemplo", i, "marca.json")
     if not os.path.isfile(f):
         return None
     m = completar(json.load(open(f, encoding="utf-8"))); m["id"] = i; m["_pasta"] = os.path.dirname(f)
@@ -171,8 +173,8 @@ def ficha(m, pasta=None):
               "## O que a pessoa deve sentir no 1º segundo", q("sensacao"), "",
               "## Cores (hex) e para que serve cada uma"] + \
              [f"- `{v}` {k}: {PAPEIS.get(k, '')}" for k, v in K.items()] + ["",
-              "## Fonte", f"{f.get('familia') or 'Inter'} ({'arquivo ' + f['arquivo'] if f.get('arquivo') else 'do Estúdio'}), uma fonte só em tudo (títulos, motions 3D, capa).", "",
-              "## Movimento (padrão do Estúdio)",
+              "## Fonte", f"{f.get('familia') or 'Inter'} ({'arquivo ' + f['arquivo'] if f.get('arquivo') else 'do Editor Magnético Pro'}), uma fonte só em tudo (títulos, motions 3D, capa).", "",
+              "## Movimento (padrão do Editor Magnético Pro)",
               "- 30 fps; entra com ease-out em 0,3–0,5 s, segura enquanto a frase é dita, sai em 0,25 s. Sem quique, sem confete.",
               "- Título nunca aparece antes da palavra ser dita. Textos dentro da zona segura do Reels.", "",
               "## Nunca", q("nunca"), "- Nunca inventar número, depoimento ou @. Usar só o que a pessoa deu.", "",

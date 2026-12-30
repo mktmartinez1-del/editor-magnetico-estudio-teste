@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Efeitos sonoros do Estúdio com o Earshot (github.com/Leonxlnx/earshot, MIT): cada efeito é uma "tomada" nova,
+"""Efeitos sonoros do Editor Magnético Pro com o Earshot (github.com/Leonxlnx/earshot, MIT): cada efeito é uma "tomada" nova,
 gerada em código na CPU, em vez de repetir sempre o mesmo arquivo do pacote.
 
 Uso:  python3 sons_earshot.py <pasta-do-projeto>
@@ -17,7 +17,7 @@ import json, os, re, subprocess, sys
 PROG = os.path.join(os.path.expanduser("~"), "Constancy-Videos", ".programa", "earshot-venv")
 EARSHOT = os.path.join(PROG, "Scripts", "earshot.exe") if os.name == "nt" else os.path.join(PROG, "bin", "earshot")
 
-# apelido do Estúdio -> (pedido em palavras, design do Earshot, onde o pico cai: "pico" no quadro | "inicio" no quadro)
+# apelido do Editor Magnético Pro -> (pedido em palavras, design do Earshot, onde o pico cai: "pico" no quadro | "inicio" no quadro)
 MAPA = {
     "whoosh":        ("a soft whoosh for a transition", "whoosh/soft", "pico"),
     "whoosh-rapido": ("a fast whoosh", "whoosh/fast", "pico"),
@@ -89,6 +89,6 @@ def converter(pasta):
 
 if __name__ == "__main__":
     if len(sys.argv) < 2: print(__doc__); sys.exit(1)
-    if not disponivel(): print("Earshot não instalado (rode o instalador do Estúdio); fica o som do pacote."); sys.exit(0)
+    if not disponivel(): print("Earshot não instalado (rode o instalador do Editor Magnético Pro); fica o som do pacote."); sys.exit(0)
     lst, n = converter(sys.argv[1])
     print(f"ok: {n} de {len(lst)} efeitos gerados pelo Earshot -> audio/cues-earshot.json")

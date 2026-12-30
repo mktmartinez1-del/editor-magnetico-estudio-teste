@@ -1,0 +1,144 @@
+{
+ "id": "006-podcast-dinamico-com-colagem",
+ "nome": "Podcast dinâmico com colagem",
+ "tags": [
+  "podcast",
+  "motion",
+  "colagem",
+  "lettering",
+  "dinâmico",
+  "2D",
+  "escuro",
+  "marketing"
+ ],
+ "usar_quando": "corte de podcast ou entrevista, conselho de marketing ou negócios, uma ou duas pessoas falando de perto",
+ "origem": "Pinterest",
+ "ritmo": {
+  "cortes_por_minuto": 31.9,
+  "plano_medio_s": 1.76,
+  "plano_mediano_s": 0.83,
+  "plano_curto_s": 0.4,
+  "plano_longo_s": 4.3,
+  "cortes_nos_3s": 3
+ },
+ "gancho": "O plano abre bem perto e recua enquanto o ícone do assunto pula para o lugar embaixo da palavra; perto de 1,7 s, colagem de imagens que trocam por batida.",
+ "legenda": {
+  "resumo": "1 a 2 palavras por vez, grande, no meio",
+  "palavras_por_vez": 2.1,
+  "altura": 0.45,
+  "tamanho": 0.053,
+  "caixa": "normal, com a palavra forte em caixa alta",
+  "peso": "serifa fina e elegante no apoio, sem serifa pesada na palavra forte",
+  "destaque": "palavra forte na cor de destaque com brilho, riscada, em caixa ou com ícone ao lado"
+ },
+ "enquadramento": {
+  "resumo": "pessoa em tela cheia, rosto bem perto",
+  "zoom": "recuo rápido na entrada do plano; depois quase parado, rosto bem perto"
+ },
+ "motion": {
+  "tipos": [
+   "colagem de fotos que se trocam",
+   "ícone que pula com a palavra",
+   "palavra riscada e trocada por outra",
+   "contador de seguidores",
+   "cartão vertical com faixa diagonal atrás",
+   "rosto dentro de um círculo desenhado"
+  ],
+  "densidade": "alta: algo novo a cada 1 a 2 s, sempre ligado à palavra dita"
+ },
+ "transicoes": "corte seco para fundo escuro com grade e textura; texto sobe em onda, palavra por palavra",
+ "broll": "em cartão vertical de cantos arredondados, com texto em cima e embaixo",
+ "energia": "alta e confiante",
+ "som": {
+  "volume_lufs": -17.1,
+  "musica": "não medido"
+ },
+ "como_fazer": {
+  "estilo": "podcast",
+  "motions": [
+   "m07",
+   "m25",
+   "m17",
+   "m36"
+  ],
+  "roteiro": {
+   "zoom": "seco",
+   "textoAni": "composto",
+   "corte": "impulso"
+  },
+  "passos": "Pessoa bem perto com o corpo sumindo no escuro embaixo, onde ficam as letras. Um elemento novo por ideia: ícone, palavra riscada (m07), colagem (m25), notificação (m17). Cartão de B-roll nas frases com imagem."
+ },
+ "cores_e_fontes": "Cores e fontes vêm da marca ou da escolha da pessoa, nunca da referência.",
+ "medidas": {
+  "plano_medio": 1.76,
+  "movimento": 9.23,
+  "palavras_por_vez": 2.1,
+  "legenda_y": 0.45,
+  "legenda_tam": 0.053,
+  "rosto_em": 0.75,
+  "rosto_tam": 0.261,
+  "rosto_y": 0.29,
+  "texto_em": 1.0
+ },
+ "o_que_importa": {
+  "peso_extra": [
+   "clima de podcast",
+   "dinamismo"
+  ],
+  "pesos": {
+   "plano_medio": 2,
+   "rosto_tam": 1.5
+  }
+ },
+ "som_design": {
+  "ouvido": false,
+  "nota": "Os efeitos sonoros da referência não foram ouvidos nem identificados: só o volume geral foi medido. Os eventos são a nossa sugestão, no segundo do que se vê na tela.",
+  "eventos": [
+   {
+    "quando": "ícone pula",
+    "som": "pop"
+   },
+   {
+    "quando": "cada imagem da colagem",
+    "som": "tick"
+   },
+   {
+    "quando": "palavra riscada",
+    "som": "swipe"
+   },
+   {
+    "quando": "contador de seguidores",
+    "som": "blip"
+   }
+  ]
+ },
+ "camera": [
+  {
+   "movimento": "recuo rápido no começo do plano",
+   "no_estudio": "corte impulso"
+  },
+  {
+   "movimento": "imagens da colagem em profundidades diferentes",
+   "no_estudio": "m25 e m19 chegam perto"
+  }
+ ],
+ "tipografia": {
+  "carater": "serifa display fina e condensada junto de sem serifa geométrica pesada",
+  "uso": "Só quando a pessoa deixa a escolha com o Claude. Com marca ou fonte escolhida, usar a da pessoa."
+ },
+ "motor": {
+  "pronto": [
+   "palavra que troca",
+   "grade de fotos",
+   "notificações e contador",
+   "zoom seco",
+   "letreiro composto",
+   "corte com impulso"
+  ],
+  "falta": [
+   "broll-cartao",
+   "colagem-recortes",
+   "fundo-textura"
+  ]
+ }
+}

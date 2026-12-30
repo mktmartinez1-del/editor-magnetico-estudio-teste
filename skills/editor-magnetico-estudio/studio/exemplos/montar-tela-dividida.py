@@ -3,11 +3,13 @@ Copie para <projeto>/studio/montar.py e troque PROJETO, MARCA, as CENAS (uma por
 Antes: preparar.py (transcrição em assets/transcript.json e assets/fala.json), o vídeo da fala em assets/video/fala.webm
 e a trilha do rosto (enquadrar.py assets/video/fala.mp4 assets/video/fala.rosto.json).
 Depois: mixar.py (cliques) e o render em pedaços com render_partes.py."""
-import json, pathlib, sys
+import json, os, pathlib, sys
 H = pathlib.Path.home()
 PROJETO = H / 'Constancy-Videos/projetos/AAAA-MM-DD_nome-do-video'   # troque
 MARCA = 'exemplo'                                                     # id em ~/Constancy-Videos/marcas (ou o exemplo do pacote)
-SK = pathlib.Path(__file__).resolve().parents[2] if (pathlib.Path(__file__).resolve().parents[1] / 'templates').is_dir() else H / '.claude/skills/editor-magnetico-estudio'
+AQUI = pathlib.Path(__file__).resolve()
+# a skill: a pasta de onde este exemplo veio, ou ESTUDIO_SKILL, ou a instalada em ~/.claude/skills
+SK = pathlib.Path(os.environ['ESTUDIO_SKILL']) if os.environ.get('ESTUDIO_SKILL') else (AQUI.parents[2] if (AQUI.parents[1] / 'templates').is_dir() else H / '.claude/skills/editor-magnetico-estudio')
 sys.path.insert(0, str(SK / 'studio/motor')); import marca as MP
 T = SK / 'studio/templates'
 P = PROJETO

@@ -24,7 +24,7 @@ A skill é invocável pelo modelo — "corta esse podcast", "o que vira Short di
 "deixa vertical". Diretamente:
 
 ```text
-/corte-viral /Users/paul/Videos/podcast.mp4 --mode full
+/corte-viral ~/Videos/podcast.mp4 --mode full
 ```
 
 ## Onde as runs ficam
@@ -33,7 +33,7 @@ Sempre no projeto, nunca dentro da skill:
 
 ```bash
 ~/.claude/skills/corte-viral/vch init VIDEO.mp4 LEGENDA.vtt \
-  --mode full --workspace /Users/paul/Downloads/Canal/PROJETO/runs
+  --mode full --workspace ~/Downloads/Canal/PROJETO/runs
 ```
 
 Sem `--workspace`, a run cai em `~/.claude/skills/corte-viral/workspace/runs/` e

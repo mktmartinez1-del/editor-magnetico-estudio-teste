@@ -1,4 +1,4 @@
-// Editor Magnético Studio · 20 animações de texto (letreiros)
+// Editor Magnético Studio · 23 animações de texto (letreiros)
 // Uso no r01 (ou em qualquer template): letras:[{ini,fim,texto:'*SORTE*',ani:'cacaniquel',y,tam,camada}]
 // TXA.montar(el,L) monta o HTML uma vez; TXA.quadro(el,L,t) desenha o quadro t (determinístico).
 // Regra da marca: texto sobre vídeo nunca preto: branco com borda preta, destaque (*x*) em lima.
@@ -14,7 +14,8 @@ const letras=s=>partes(s).flatMap(p=>[...p.tx].map(c=>({c,ac:p.ac})));
 const palavras=s=>{const out=[];partes(s).forEach(p=>p.tx.split(/(\s+)/).forEach(w=>{if(w.trim())out.push({w,ac:p.ac});}));return out;};
 const spanC=(l,cls='c')=>`<span class="${cls}${l.ac?' ac':''}">${esc(l.c)}</span>`;
 const plano=s=>partes(s).map(p=>p.tx).join('');
-const ACC='#CEFA20';
+const ACC=window.TXA_COR||'#CEFA20',ACR=[1,3,5].map(i=>parseInt(ACC.slice(i,i+2),16)).join(',');  // cor de destaque da marca
+const des=(s,k,o,px=16,sobe=.16)=>{const e=eo5(k);s.style.opacity=(cl(k*1.6)*(1-o)).toFixed(3);s.style.filter=(k<1||o>0)?`blur(${((1-e)*px+o*px*.8).toFixed(1)}px)`:'none';s.style.transform=`translateY(${((1-e)*sobe-o*.08).toFixed(3)}em)`;};
 
 // CSS das animações (uma vez)
 if(!document.getElementById('txa-css')){const st=document.createElement('style');st.id='txa-css';st.textContent=`
@@ -25,12 +26,29 @@ if(!document.getElementById('txa-css')){const st=document.createElement('style')
 .txa .slot{overflow:hidden;height:1.1em;line-height:1.1em;vertical-align:bottom;padding:0 .02em}.txa .slot>span{display:block}.txa .slot>span>span{display:block;height:1.1em;line-height:1.1em}
 .txa .cort{position:absolute;top:-.1em;bottom:-.1em;width:52%;background:${ACC};-webkit-text-stroke:0}
 .txa .fat{position:absolute;left:0;right:0;top:0}
+.txa-composto,.txa-desfoque{-webkit-text-stroke:0;text-shadow:0 .02em .08em rgba(0,0,0,.55),0 0 .45em rgba(0,0,0,.4)}
+.txa-composto em,.txa-desfoque em{background:none!important;box-shadow:none!important;padding:0!important}
+.txa .cmp{display:inline-block;text-align:left}.txa .cmp.cen{text-align:center}
+.txa .ln{display:block;width:max-content}.txa .cen .ln{margin-left:auto;margin-right:auto}
+.txa .ln.ap{font-size:.38em;font-weight:500;letter-spacing:-.02em;line-height:1.12;padding-left:.12em;text-shadow:0 0 .06em rgba(0,0,0,.7),0 .03em .22em rgba(0,0,0,.65),0 0 .9em rgba(0,0,0,.5)}
+.txa .ln.ft .w+span{width:.2em}.txa .ln.ft{font-size:1em;font-weight:900;letter-spacing:-.055em;line-height:.94}
+.txa .ser .ln.ft,.txa .ser .ln.ft span{font-family:SerifaForte,Georgia,serif!important}
+.txa .ser .ln.ft{font-style:italic;font-weight:400;letter-spacing:-.03em;font-size:1.2em;line-height:.86}
+.txa .ln.ft .ac{text-shadow:0 .03em .12em rgba(0,0,0,.45),0 0 .3em rgba(${ACR},.35)}
+.txa.txa-gigante{-webkit-text-stroke:0;text-shadow:none;color:var(--tinta,#fff);text-align:left!important;box-sizing:border-box;padding-left:80px;font-weight:500}
+.txa.txa-gigante.meio{text-align:center!important;padding-left:0}
+.txa-gigante em{background:none!important;box-shadow:none!important;padding:0!important}
+.txa .gg{display:inline-block;text-align:left}.txa .gg.cen{text-align:center}
+.txa .gg .l{display:block;width:max-content;font-size:var(--ap,60px);font-weight:500;letter-spacing:-.045em;line-height:1.1}.txa .gg.cen .l{margin:0 auto}
+.txa .gg .l.md{font-weight:750}
+.txa .gg .l.gt{font-size:1em;font-weight:750;letter-spacing:-.065em;line-height:.92;color:${ACC};filter:drop-shadow(0 0 .12em rgba(${ACR},.28))}
+.txa .gg.som .l{text-shadow:0 0 .08em rgba(0,0,0,.6),0 .03em .3em rgba(0,0,0,.6)}
 .txa .kar{padding:.06em .22em;border-radius:.25em;margin:0 .06em}
 .txa .car{display:inline-block;width:.08em;height:.9em;background:${ACC};vertical-align:-.08em;margin-left:.04em;-webkit-text-stroke:0}
 .txa .selo{padding:.1em .3em;border:.09em solid ${ACC};border-radius:.18em;color:${ACC};-webkit-text-stroke:.03em #000}
 .txa .ring{position:relative;display:inline-block}
 .txa .ring span{position:absolute;left:50%;top:50%;font-size:.34em;transform-origin:0 0}
-.txa .dot{position:absolute;left:50%;top:50%;border-radius:50%;background:${ACC};-webkit-text-stroke:0;box-shadow:0 0 .4em rgba(206,250,32,.6)}
+.txa .dot{position:absolute;left:50%;top:50%;border-radius:50%;background:${ACC};-webkit-text-stroke:0;box-shadow:0 0 .4em rgba(${ACR},.6)}
 .txa .mq{display:block;overflow:visible;white-space:nowrap}
 .txa .cubo{position:relative;display:inline-block;perspective:8em;height:1.05em}
 .txa .cubo>span{position:relative;display:inline-block;transform-style:preserve-3d;height:1.05em}
@@ -53,7 +71,7 @@ A.cacaniquel={m:L=>letras(L.texto).map((l,i)=>{if(l.c===' ')return'<span> </span
 // 04 neon acendendo: pisca e acende com brilho
 A.neon={m:L=>letras(L.texto).map(l=>spanC(l)).join(''),
   q:(el,L,u,o)=>{el.querySelectorAll('.c').forEach((s,i)=>{const t0=i*.03,f=u<t0?0:u<t0+.5?(hs(i,Math.floor(u*24))>.45?1:.15):1,on=f*(1-o);
-    s.style.opacity=on.toFixed(3);const g=s.classList.contains('ac')?'206,250,32':'255,255,255';s.style.textShadow=`0 0 .08em rgba(${g},${.9*on}),0 0 .3em rgba(${g},${.7*on}),0 0 .7em rgba(${g},${.45*on})`;});}};
+    s.style.opacity=on.toFixed(3);const g=s.classList.contains('ac')?ACR:'255,255,255';s.style.textShadow=`0 0 .08em rgba(${g},${.9*on}),0 0 .3em rgba(${g},${.7*on}),0 0 .7em rgba(${g},${.45*on})`;});}};
 // 05 brilho passando: uma faixa de luz atravessa as letras
 A.brilho={m:L=>`<span class="br">${partes(L.texto).map(p=>p.ac?`<span class="ac">${esc(p.tx)}</span>`:esc(p.tx)).join('')}</span>`,
   q:(el,L,u,o)=>{const s=el.querySelector('.br'),x=(-40+cl((u-.2)/.9)*180);s.style.backgroundImage=`linear-gradient(105deg,transparent ${x-14}%,rgba(255,255,255,.95) ${x}%,transparent ${x+14}%)`;
@@ -115,6 +133,27 @@ A.cubo={m:L=>{const f=(L.faces||plano(L.texto)).split('|');return `<span class="
 // 19 imagem dentro do texto
 A.imagem={m:L=>`<span class="img" style="background-image:url('${L.img||''}');font-weight:900">${esc(plano(L.texto))}</span>`,
   q:(el,L,u,o)=>{const s=el.querySelector('.img'),k=e5(cl(u/.45));s.style.backgroundSize=`${(160-40*cl(u/Math.max(1,L.fim-L.ini))).toFixed(1)}% auto`;s.style.opacity=(k*(1-o)).toFixed(3);s.style.transform=`scale(${(.85+.15*k).toFixed(3)})`;}};
+// 21 desfoque: cada palavra surge borrada, entra em foco e some do mesmo jeito. tempos (opcional) = segundo de cada palavra
+A.desfoque={m:L=>palavras(L.texto).map(p=>`<span class="w${p.ac?' ac':''}">${esc(p.w)}</span>`).join('<span> </span>'),
+  q:(el,L,u,o)=>el.querySelectorAll('.w').forEach((s,i)=>des(s,cl((u-(L.tempos?Math.max(0,L.tempos[i]-L.ini):i*.08))/.36),o))};
+// 22 composto: linhas coladas separadas por '|': apoio fino e pequeno + palavra forte (*entre asteriscos*) grande com brilho suave
+//    campos: tempos (segundo de cada palavra), forte:'serifa' (só quando a pessoa deixou a letra com o Claude), alinha:'centro'|'esq'
+A.composto={m:L=>`<span class="cmp${L.alinha==='centro'?' cen':''}${L.forte==='serifa'?' ser':''}">`+String(L.texto).split('|').map(x=>{const f=/\*/.test(x);return`<span class="ln ${f?'ft':'ap'}">`+palavras(x.trim()).map(p=>`<span class="w${p.ac?' ac':''}">${esc(p.w)}</span>`).join('<span> </span>')+'</span>';}).join('')+'</span>',
+  q:(el,L,u,o)=>{const ls=[...el.querySelectorAll('.ln')];
+    if(!el._cabe&&document.fonts.status==='loaded'){el._cabe=1;ls.forEach(l=>{l.style.fontSize='';const w=l.offsetWidth;if(w>930)l.style.fontSize=(parseFloat(getComputedStyle(l).fontSize)*930/w).toFixed(1)+'px';});} // nunca passa da área segura
+    let i=0;ls.forEach(l=>{const ft=l.classList.contains('ft');l.querySelectorAll('.w').forEach(s=>{const k=cl((u-(L.tempos?Math.max(0,L.tempos[i]-L.ini):i*.1))/(ft?.42:.34));i++;des(s,k,o,ft?22:12,ft?.1:.3);if(ft)s.style.transform+=` scale(${(1.1-.1*eo5(k)).toFixed(4)})`;});});
+    el.querySelector('.cmp').style.transform=`scale(${(1+.025*cl(u/Math.max(.5,L.fim-L.ini))).toFixed(4)})`;}};
+// 23 gigante (padrão do Editor Magnético): apoio pequeno no segundo da fala + palavra gigante que sobe letra por letra, para ficar atrás da pessoa
+//    linhas por '|': normal = apoio leve, _linha_ = apoio forte, *linha* = gigante. campos: tempos, apoio (px), alinha:'centro', sombra (sobre vídeo real)
+A.gigante={m:L=>`<span class="gg${L.alinha==='centro'?' cen':''}${L.sombra?' som':''}" style="--ap:${L.apoio||60}px">`+String(L.texto).split('|').map(x=>{x=x.trim();const g=x[0]==='*',m=x[0]==='_',tx=x.replace(/^[*_]|[*_]$/g,'');
+    return `<span class="l${g?' gt':m?' md':''}">`+tx.split(/\s+/).map(w=>g?`<span class="w">${[...w].map(c=>`<span class="c">${esc(c)}</span>`).join('')}</span>`:`<span class="w">${esc(w)}</span>`).join('<span> </span>')+'</span>';}).join('')+'</span>',
+  q:(el,L,u,o)=>{const ls=[...el.querySelectorAll('.l')];
+    if(!el._cabe&&document.fonts.status==='loaded'){el._cabe=1;ls.forEach(l=>{l.style.fontSize='';const w=l.offsetWidth,mx=L.larg||920;if(w>mx)l.style.fontSize=(parseFloat(getComputedStyle(l).fontSize)*mx/w).toFixed(1)+'px';});}
+    let i=0;ls.forEach(l=>{const g=l.classList.contains('gt');l.querySelectorAll('.w').forEach(s=>{const a=u-(L.tempos?Math.max(0,L.tempos[i]-L.ini):i*.1);i++;
+      if(!g){des(s,cl(a/.3),o,9,.22);return;}
+      s.querySelectorAll('.c').forEach((c,j)=>{const b=a-j*.026,k=sp(b,17,.74),sai=Math.pow(cl(o*1.25-j*.03),2);c.style.opacity=(cl(b/.09)*(1-sai)).toFixed(3);
+        c.style.transform=`translateY(${((1-k)*.62+sai*.3).toFixed(3)}em) rotate(${((1-Math.min(1,k))*7).toFixed(2)}deg)`;const bl=Math.max((1-cl(b/.2))*14,sai*16);c.style.filter=bl>.2?`blur(${bl.toFixed(1)}px)`:'none';});});});
+    el.querySelector('.gg').style.transform=`scale(${(1+.02*cl(u/Math.max(.5,L.fim-L.ini))).toFixed(4)})`;}};
 // 20 atravessar a tela: vem do fundo, para, e passa pela câmera
 A.atravessa={m:L=>`<span class="tv">${partes(L.texto).map(p=>p.ac?`<span class="ac">${esc(p.tx)}</span>`:esc(p.tx)).join('')}</span>`,
   q:(el,L,u,o)=>{const s=el.querySelector('.tv'),k=eo5(cl(u/.45)),ko=Math.pow(cl(o*.25/.3),2.2);const sc=lerp(.08,1,k)*(1+ko*9);
@@ -122,8 +161,8 @@ A.atravessa={m:L=>`<span class="tv">${partes(L.texto).map(p=>p.ac?`<span class="
 
 const NOMES={mascara:'Máscara subindo',pop:'Pop por letra',cacaniquel:'Caça-níquel',neon:'Neon acendendo',brilho:'Brilho passando',contorno:'Contorno se desenhando',
   cortina:'Cortina abrindo',fatiado:'Fatiado',encaixe:'Letras se encaixando',explosao:'Explosão de letras',digita:'Digita e corrige',karaoke:'Legenda karaokê',
-  foco:'Foco que anda',rastro:'Efeito rastro',carimbo:'Carimbo',circulo:'Texto em círculo',letreiro:'Letreiro correndo',cubo:'Cubo girando',imagem:'Imagem dentro do texto',atravessa:'Atravessar a tela'};
-function montar(el,L){const a=A[L.ani];if(!a)return false;el.classList.add('txa','txa-'+L.ani);el.innerHTML=a.m(L);return true;}
+  foco:'Foco que anda',rastro:'Efeito rastro',carimbo:'Carimbo',circulo:'Texto em círculo',letreiro:'Letreiro correndo',cubo:'Cubo girando',imagem:'Imagem dentro do texto',desfoque:'Entra e sai em desfoque',composto:'Letreiro composto',gigante:'Palavra gigante atrás',atravessa:'Atravessar a tela'};
+function montar(el,L){const a=A[L.ani];if(!a)return false;el.classList.add('txa','txa-'+L.ani);el.innerHTML=a.m(L);if(L.alinha==='centro')el.classList.add('meio');return true;}
 // o: saída de 0 a 1 (0,35 s depois do fim; o atravessa usa a saída mais longa)
 function quadro(el,L,t){const a=A[L.ani];if(!a)return;const u=t-L.ini,dur=L.ani==='atravessa'||L.ani==='explosao'?.5:.3;a.q(el,L,Math.max(0,u),cl((t-L.fim)/dur));}
 window.TXA={montar,quadro,nomes:NOMES,lista:Object.keys(NOMES)};

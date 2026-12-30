@@ -2,6 +2,7 @@
 <link rel="stylesheet" href="../motor/motor3d.css">
 <style>
 @font-face{font-family:Inter;src:url(../../assets/fonts/Inter.ttf);font-weight:100 900}
+@font-face{font-family:SerifaForte;src:url(../../assets/fonts/InstrumentSerif-Italic.ttf);font-style:italic}
 #stage,#stage *{font-family:Inter,Arial,Helvetica,sans-serif}
 video{position:absolute;object-fit:cover;display:block}
 .cam{position:absolute;inset:0;transform-origin:50% 40%}
@@ -66,11 +67,12 @@ video{position:absolute;object-fit:cover;display:block}
 <div id="stage"><div id="cena">
   <div id="sq"><div id="sqg"></div></div>
   <div id="ref"><div class="img" id="refi"></div><video id="refv" muted playsinline preload="auto"></video></div>
-  <div id="pv"><div class="cam" id="cam">
+  <div id="palco" style="position:absolute;inset:0;display:none"></div>
+  <div id="pv"><div class="cam" id="imp"><div class="cam" id="cam">
     <video id="vb" muted playsinline preload="auto"></video>
     <div id="atr"></div>
     <video id="vp" muted playsinline preload="auto"></video>
-  </div></div>
+  </div></div></div>
   <div id="div"></div><div id="refTag">REACT</div>
   <div id="frt"></div>
   <div id="comp"><div class="cc a" id="ca"></div><div class="cc b" id="cb"></div><div id="vs">VS</div></div>
@@ -84,13 +86,17 @@ video{position:absolute;object-fit:cover;display:block}
 <script src="../motor/temas3d.js"></script>
 <script src="../motor/motor3d.js"></script>
 <script src="../motor/textanim.js"></script>
+<script src="../motor/tela.js"></script>
 <script>
 // formato: 'react-dividida' | 'react-janela' | 'comparativo' | 'dor-solucao'
 // video: a pessoa (webm VP9). pessoa: recorte com alfa (webm VP9 yuva420p), mesmo tempo. ref: vídeo (webm) ou imagem do React.
-// palavras: [[ini,fim,'palavra'],...] (legenda). letras: [{ini,fim,texto,camada:'atras'|'frente',y,tam,ani?}] (ani = uma das 20 animações de motor/textanim.js) (*palavra* = destaque lima).
-// camera: [[t,escala,dx,dy],...] keyframes suaves de zoom na pessoa.
+// palavras: [[ini,fim,'palavra',grupo?],...] (legenda; o grupo aparece junto). letras: [{ini,fim,texto,camada:'atras'|'frente',y,tam,ani?}] (ani = uma das 23 animações de motor/textanim.js) (*palavra* = destaque lima).
+// camera: [[t,escala,dx,dy],...] keyframes suaves de zoom na pessoa. impulsos / claroes: ver motor/tela.js. legAni:'desfoque' = legenda entra e sai borrada.
+// ins[i].troca:'travessia' (padrão) = a câmera mergulha no motion e sai por dentro dele.
+// ins[i].troca:'impulso' = o motion entra em corte seco com impulso e sai em corte seco (padrão: abre em círculo).
 const PADRAO={tema:'marca-estudio',dur:8,formato:'comparativo',video:'',pessoa:'',ref:'',refTipo:'imagem',refRotulo:'REACT',
-  palavras:[],legenda:true,ins:[],num:[],off:0,legY:1270,letras:[],camera:[[0,1,0,0]],
+  palavras:[],legenda:true,ins:[],num:[],off:0,legY:1270,letras:[],camera:[[0,1,0,0]],impulsos:[],claroes:[],legAni:'',
+  recorte:null,props:[],selos:[], // recorte = padrão do Editor Magnético: {cores:{bg,ink,ac,onac,card}, cenario:'palco'|'real', dy} (precisa de pessoa com alfa)
   comp:{a:{h:'ALUGUEL',v:'$2.800',itens:[]},b:{h:'COMPRA',v:'$2.900',itens:[]},ini:1,revelaA:2,revelaB:3,ate:99},
   ds:{chip:'',dor:'',sol:'',iniDor:3,iniSol:5,ate:99,anel:[0,3]}};
 const esc=s=>String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;');
@@ -125,6 +131,16 @@ Studio.iniciar(PADRAO,C=>{
   const mk=(L,i)=>`<div class="let ${L.camada}" id="L${i}" style="top:${L.y}px;font-size:${L.tam}px;${L.cor?'color:'+L.cor:''}">`+(L.camada==='frente'?'<em>':'')+String(L.texto).split(/(\*[^*]+\*)/).map(p=>{const ac=p.startsWith('*'),tx=ac?p.slice(1,-1):p;return[...tx].map(c=>`<span${ac?' class="ac"':''}>${c===' '?'&nbsp;':esc(c)}</span>`).join('');}).join('')+(L.camada==='frente'?'</em>':'')+`</div>`;
   $('atr').innerHTML=C.letras.map((L,i)=>L.camada!=='frente'?mk(L,i):'').join('');
   $('frt').innerHTML=C.letras.map((L,i)=>L.camada==='frente'?mk(L,i):'').join('');
+  // padrão: fundo de palco, palavra gigante entre o fundo e a pessoa, objetos em camadas, selos de etapa
+  if(C.recorte){const R=C.recorte;TELA.cores($('stage'),R.cores);
+    if(C.pessoa){const c2=document.createElement('div');c2.className='cam';c2.id='cam2';const pa=document.createElement('div');pa.id='pAtras';
+      $('imp').append(pa,$('atr'),c2);c2.append($('vp'));$('vp').style.filter=`contrast(1.04) saturate(1.06) drop-shadow(0 0 20px color-mix(in srgb,${R.cores.ac} 17%,transparent))`;
+      if(R.cenario!=='real'){TELA.palco($('palco'),R.cores);$('palco').style.display='block';$('vb').style.display='none';VIDS=VIDS.filter(v=>v.id!=='vb');
+        $('imp').insertAdjacentHTML('beforeend',`<div style="position:absolute;left:0;right:0;bottom:0;height:420px;background:linear-gradient(transparent,${R.cores.bg} 92%)"></div>`);}}
+    const fr=document.createElement('div');fr.id='pFrente';($('cam2')?$('imp'):$('cena')).append(fr);TELA.montarProps(C.props,fr,$('pAtras')||fr);
+    C.letras.forEach((L,i)=>{if(L.camada==='peito')($('cam2')?$('imp'):$('frt')).append($('L'+i));}); // o resto da frase fica no peito e anda com a pessoa
+    if($('vig'))$('vig').style.opacity=.4;
+    const top=document.createElement('div');top.id='topo';top.style.cssText='position:absolute;inset:0;z-index:55;pointer-events:none';$('cena').append(top);top.append($('frt'));TELA.montarSelos(C.selos,top);}
   C.letras.forEach((L,i)=>{if(L.ani&&window.TXA)TXA.montar($('L'+i),L);});
   // comparativo
   const card=(c,lado)=>`<div class="h">${esc(c.h)}</div><div class="v">${esc(c.v)}</div>`+c.itens.map((it,j)=>`<div class="it" id="i${lado}${j}"><i>${lado==='a'?'✕':'✓'}</i><span>${esc(it[0])}</span></div>`).join('')+`<div class="veil" id="veil${lado}">?</div>`;
@@ -137,6 +153,11 @@ Studio.iniciar(PADRAO,C=>{
   // câmera: keyframes suaves (zoom in / zoom out) na pessoa
   const cam=K(C.camera.map(([a,s,x,y])=>[a,[s,x,y],e3]))(t);
   $('cam').style.transform=`translate(${cam[1].toFixed(1)}px,${cam[2].toFixed(1)}px) scale(${cam[0].toFixed(4)})`;
+  if(C.recorte){if($('cam2'))$('cam2').style.transform=`translate(${cam[1].toFixed(1)}px,${(cam[2]+(C.recorte.dy||0)).toFixed(1)}px) scale(${cam[0].toFixed(4)})`;TELA.quadroProps(C.props,t,cam[0]);TELA.quadroSelos(C.selos,t);
+    // a pessoa sai e volta pela lente em cada motion de tela cheia
+    const cs=[];C.ins.filter(I=>(I.modo||'cheia')==='cheia'&&I.troca==='travessia').forEach(I=>{const u=cs[cs.length-1];if(u&&I.ini-u.fim<.35)u.fim=I.fim;else cs.push({ini:I.ini,fim:I.fim});});const ant=cs.filter(I=>I.fim<=t+.3).pop(),sg=cs.find(I=>I.ini>=(ant?ant.fim-.05:-1));
+    if(cs.length)TELA.viagem($('pv'),t,ant?ant.fim:null,sg?sg.ini:null);}
+  TELA.aplicar($('imp'),t,C.impulsos);TELA.clarao(t,C.claroes,$('cena'));
   // letreiros: atrás da cabeça (grandes, sobem letra a letra, respiram) e na frente (pop)
   C.letras.forEach((L,i)=>{const el=$('L'+i);if(!el)return;
     if(L.ani&&window.TXA){const on=t>=L.ini-.05&&t<L.fim+.6;el.style.visibility=on?'visible':'hidden';if(on)TXA.quadro(el,L,t);return;}
@@ -171,9 +192,10 @@ Studio.iniciar(PADRAO,C=>{
     $('dor').style.transform=`translateY(${((1-kd)*-200+sw*-40).toFixed(1)}px) scale(${(1-sw*.1).toFixed(3)})`;show($('dor'),cl((t-d.iniDor)/.12)*(1-sw*.75)*(1-out));
     $('sol').style.transform=`translateY(${((1-ks)*200+sw*170).toFixed(1)}px)`;show($('sol'),cl((t-d.iniSol)/.12)*(1-out));}
   // inserções de motion: tela cheia abre em círculo; cartão desce flutuando em 3D
-  C.ins.forEach((I,i)=>{const el=$('I'+i),on=t>=I.ini&&t<I.fim+.4;el.style.visibility=on?'visible':'hidden';if(!on)return;
+  C.ins.forEach((I,i)=>{const el=$('I'+i);if(I.troca==='travessia'&&(I.modo||'cheia')==='cheia'){TELA.viagem(el,t,I.ini,I.fim>=C.dur-.1?null:I.fim,{janela:true});return;}const im=I.troca==='impulso',on=t>=I.ini&&t<I.fim+(im?0:.4);el.style.visibility=on?'visible':'hidden';if(!on)return;
     const ki=e5(cl((t-I.ini)/.5)),ko=e3(cl((t-I.fim)/.4));
-    if((I.modo||'cheia')==='cheia'){el.style.clipPath=`circle(${(ki*120*(1-ko)).toFixed(2)}% at 50% 45%)`;el.querySelector('video').style.transform=`scale(${(1.25-.25*ki+ko*.1).toFixed(4)})`;}
+    if(im&&(I.modo||'cheia')==='cheia'){TELA.aplicar(el,t,[{t:I.ini,forca:.14}]);}
+    else if((I.modo||'cheia')==='cheia'){el.style.clipPath=`circle(${(ki*120*(1-ko)).toFixed(2)}% at 50% 45%)`;el.querySelector('video').style.transform=`scale(${(1.25-.25*ki+ko*.1).toFixed(4)})`;}
     else{const k=sp(t-I.ini,16,.72);el.style.transform=`perspective(1600px) rotateX(${(8*(1-Math.min(1,k))+Math.sin(t*.7)*1.6).toFixed(2)}deg) rotateY(${(Math.sin(t*.5)*3).toFixed(2)}deg) translateY(${((1-k)*-420+ko*-500).toFixed(1)}px) scale(${(1-ko*.15).toFixed(3)})`;el.style.opacity=(1-ko).toFixed(3);}});
   // cartões de vidro: número conta até o valor, barras sobem
   C.num.forEach((N,i)=>{const el=$('N'+i),on=t>=N.ini-.05&&t<N.fim+.35;el.style.visibility=on?'visible':'hidden';if(!on)return;
@@ -182,10 +204,11 @@ Studio.iniciar(PADRAO,C=>{
     $('Nn'+i).textContent=(N.pre||'')+Math.round(N.valor*u).toLocaleString('pt-BR').replace(/,/g,'.');
     el.querySelectorAll('.bars i').forEach((b,j)=>{const kb=sp(t-N.ini-.25-j*.07,18,.7);b.style.height=(+b.dataset.h*Math.max(0,kb)).toFixed(1)+'px';});});
   // legenda cinética (palavra atual em lima), 3 palavras por vez
-  if(C.legenda&&C.palavras.length){const P=C.palavras;let i=P.findIndex(w=>t<w[1]);if(i<0)i=P.length-1;const g0=Math.floor(i/3)*3,grp=P.slice(g0,g0+3);
+  if(C.legenda&&C.palavras.length){const P=C.palavras;let i=P.findIndex(w=>t<w[1]);if(i<0)i=P.length-1;const grp=P[i].length>3?P.filter(w=>w[3]===P[i][3]):P.slice(Math.floor(i/3)*3,Math.floor(i/3)*3+3); // 4º campo = grupo (estilos.py)
     const vis=t>=grp[0][0]-.05&&t<=grp[grp.length-1][1]+.25;
-    $('lg').innerHTML=vis?grp.map((w,j)=>{const k=sp(t-w[0],26,.7),on=t>=w[0]&&t<w[1];return`<span class="${on?'on':''}" style="transform:translateY(${((1-k)*24).toFixed(1)}px) scale(${(on?1.06:1).toFixed(3)});opacity:${cl((t-w[0]+.05)/.08).toFixed(3)}">${esc(w[2])}</span>`;}).join(''):'';
+    $('lg').innerHTML=vis?grp.map((w,j)=>{const k=sp(t-w[0],26,.7),on=t>=w[0]&&t<w[1],bl=C.legAni==='desfoque'?Math.max(12*Math.pow(1-cl((t-w[0]+.05)/.26),2),12*cl((t-grp[grp.length-1][1]-.02)/.2)):0;return`<span class="${on?'on':''}" style="${bl>.2?`filter:blur(${bl.toFixed(1)}px);`:''}transform:translateY(${((1-k)*24).toFixed(1)}px) scale(${(on?1.06:1).toFixed(3)});opacity:${cl((t-w[0]+.05)/.08).toFixed(3)}">${esc(w[2])}</span>`;}).join(''):'';
     $('lg').style.top=C.legY+'px';}
   fundo(t,{dof:0,glow:F==='react-janela'?.5:.2});
 },8);
-</script></body></html>
+</script><script>// ?de=8&ate=16 renderiza só esse trecho (render em pedaços)
+(()=>{const q=new URLSearchParams(location.search),d=+(q.get('de')||0),a=q.get('ate');if(!a)return;const s=window.seek;window.DURATION=+a-d;window.seek=t=>s(t+d);})();</script></body></html>

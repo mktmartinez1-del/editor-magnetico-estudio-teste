@@ -1,7 +1,6 @@
 #!/bin/bash
-# Editor Magnético Estúdio · instalador para Mac. Rode no Terminal:  bash instalar-mac.sh [--skill] [--cinema] [--blender]
-#   --skill    coloca a skill do Estúdio no Claude (~/.claude/skills/editor-magnetico-estudio)
-#   --cinema   OPCIONAL: instala a Lemo-Opuscar (estilos "Cinema premium"). Só use se a pessoa disser sim.
+# Editor Magnético Pro · instalador para Mac. Rode no Terminal:  bash instalar-mac.sh [--skill] [--blender]
+#   --skill    coloca a skill do Editor Magnético Pro no Claude (~/.claude/skills/editor-magnetico-estudio)
 #   --blender  OPCIONAL: Blender + Blender Skills + Blender MCP (cenas 3D realistas, ~1 GB). Só use se a pessoa disser sim.
 # Se um item opcional falhar, aparece um aviso e a instalação continua.
 AQUI="$(cd "$(dirname "$0")" && pwd)"
@@ -10,10 +9,10 @@ SKILLS="$HOME/.claude/skills"
 PROG="$HOME/Constancy-Videos/.programa"
 AVISOS=()
 aviso() { echo "aviso: $1"; AVISOS+=("$1"); }
-QUER_SKILL=0; QUER_CINEMA=0; QUER_BLENDER=0
-for a in "$@"; do case "$a" in --skill) QUER_SKILL=1;; --cinema) QUER_CINEMA=1;; --blender) QUER_BLENDER=1;; esac; done
+QUER_SKILL=0; QUER_BLENDER=0
+for a in "$@"; do case "$a" in --skill) QUER_SKILL=1;; --blender) QUER_BLENDER=1;; esac; done
 
-echo "== Editor Magnético Estúdio 1.4.0-teste: preparando seu Mac =="
+echo "== Editor Magnético Pro 1.5.0: preparando seu Mac =="
 if ! command -v brew >/dev/null 2>&1; then
   for b in /opt/homebrew/bin/brew /usr/local/bin/brew; do [ -x "$b" ] && eval "$($b shellenv)"; done
 fi
@@ -29,7 +28,11 @@ mkdir -p "$HOME/Constancy-Videos/"{videos-brutos,projetos,exportacao,cortes,pedi
 echo "-- programas básicos (Node, FFmpeg, Python 3.12, yt-dlp, git)"
 command -v node   >/dev/null 2>&1 || brew install node    || { echo "ERRO: o Node.js não instalou."; exit 1; }
 command -v ffmpeg >/dev/null 2>&1 || brew install ffmpeg  || { echo "ERRO: o FFmpeg não instalou."; exit 1; }
-command -v git    >/dev/null 2>&1 || brew install git     || aviso "o git não instalou (só faz falta no Cinema premium)"
+# FFmpeg 8 ou mais novo (o 9 também serve), com o codificador H.264 (libx264) para a exportação em alta qualidade
+ffv() { ffmpeg -version 2>/dev/null | head -1 | sed -E 's/^ffmpeg version n?([0-9]+).*/\1/'; }
+case "$(ffv)" in ''|*[!0-9]*) ;; *) [ "$(ffv)" -ge 8 ] || { echo "   FFmpeg $(ffv) é antigo: atualizando"; brew upgrade ffmpeg || brew install ffmpeg || aviso "não consegui atualizar o FFmpeg (precisa do 8 ou mais novo)"; } ;; esac
+ffmpeg -hide_banner -encoders 2>/dev/null | grep -q libx264 || aviso "este FFmpeg não tem o libx264 (H.264); instale o do Homebrew: brew install ffmpeg"
+command -v git    >/dev/null 2>&1 || brew install git     || aviso "o git não instalou (ele baixa os efeitos sonoros do Earshot)"
 command -v yt-dlp >/dev/null 2>&1 || brew install yt-dlp  || aviso "o yt-dlp não instalou (baixar vídeo por link)"
 PY=""
 for c in python3.12 python3.13 python3.11 python3.10 python3; do
@@ -80,8 +83,8 @@ EV="$PROG/earshot-venv"
 if [ -x "$EV/bin/python" ] || "$PY" -m venv "$EV"; then
   "$EV/bin/python" -m pip install --quiet --upgrade pip >/dev/null 2>&1
   # do GitHub: o "earshot" do PyPI é OUTRO projeto
-  "$EV/bin/python" -m pip install --quiet --upgrade "earshot @ git+https://github.com/Leonxlnx/earshot" || aviso "o Earshot não instalou; o Estúdio usa os sons do pacote"
-else aviso "o ambiente do Earshot não foi criado; o Estúdio usa os sons do pacote"; fi
+  "$EV/bin/python" -m pip install --quiet --upgrade "earshot @ git+https://github.com/Leonxlnx/earshot" || aviso "o Earshot não instalou; o Editor Magnético Pro usa os sons do pacote"
+else aviso "o ambiente do Earshot não foi criado; o Editor Magnético Pro usa os sons do pacote"; fi
 TMP="$(mktemp -d)"
 if mkdir -p "$TMP/e" && curl -fsSL "https://codeload.github.com/Leonxlnx/earshot/tar.gz/HEAD" | tar xz -C "$TMP/e" --strip-components 1; then
   for n in earshot real-sound; do [ -d "$TMP/e/skills/$n" ] && rsync -a --delete "$TMP/e/skills/$n/" "$SKILLS/$n/"; done
@@ -92,6 +95,24 @@ if mkdir -p "$TMP/m" && curl -fsSL "https://codeload.github.com/charlie947/motio
 else aviso "as Motion Graphics Skills não baixaram (opcionais)"; fi
 rm -rf "$TMP"
 
+echo "-- Copiar o estilo de uma referência (Copy Effect e Claude Eyes, MIT)"
+# versões fixas, já revisadas; para atualizar, revise o código novo e troque o número
+CE_V=c9a4449d167ee802ec116cfc7066e1843bc02e6b
+EYES_V=a5409613b2bfba96147efbebb6c92b400fe305c8
+TMP="$(mktemp -d)"
+if mkdir -p "$TMP/ce" && curl -fsSL "https://codeload.github.com/ishaanobvious/copy-effect/tar.gz/$CE_V" | tar xz -C "$TMP/ce" --strip-components 1 && [ -f "$TMP/ce/SKILL.md" ]; then
+  rsync -a --delete "$TMP/ce/" "$SKILLS/copy-effect/"
+else aviso "o Copy Effect não baixou; o modo referência usa a medida do Editor Magnético Pro"; fi
+rm -rf "$TMP"
+YV="$PROG/eyes-venv"
+if [ -x "$YV/bin/python" ] || "$PY" -m venv "$YV"; then
+  "$YV/bin/python" -m pip install --quiet --upgrade pip >/dev/null 2>&1
+  # sem "eyes setup --fix": ele mexeria no FFmpeg do computador
+  if "$YV/bin/python" -m pip install --quiet --upgrade "claude-eyes @ https://codeload.github.com/moritzkremb/claude-eyes/tar.gz/$EYES_V"; then
+    "$YV/bin/eyes" install-skill --to "$SKILLS" >/dev/null || aviso "a skill do Claude Eyes não foi copiada"
+  else aviso "o Claude Eyes não instalou; o modo referência usa a medida do Editor Magnético Pro"; fi
+else aviso "o ambiente do Claude Eyes não foi criado (opcional)"; fi
+
 echo "-- Manim (animações matemáticas), num ambiente separado"
 brew list pango >/dev/null 2>&1 || brew install pango pkg-config cairo || aviso "pango/cairo não instalaram (o Manim precisa deles)"
 MV="$PROG/manim-venv"
@@ -101,20 +122,12 @@ if [ -x "$MV/bin/python" ] || "$PY" -m venv "$MV"; then
 else aviso "o ambiente do Manim não foi criado (opcional)"; fi
 
 if [ $QUER_SKILL = 1 ]; then   # instalação pelo PDF: coloca a skill (já com o motor 3D e o painel) no Claude
-  echo "-- skill do Editor Magnético Estúdio"
+  echo "-- skill do Editor Magnético Pro"
   rsync -a --delete --exclude chaves-estudio.json "$PKG/skills/editor-magnetico-estudio/" "$SKILLS/editor-magnetico-estudio/"
   mkdir -p "$HOME/.claude/agents" && cp "$PKG"/agents/*.md "$HOME/.claude/agents/" || aviso "os agentes da entrega (capa, publicação, revisor) não foram copiados"
   [ -f "$SKILLS/editor-magnetico-estudio/studio/chaves-estudio.json" ] || echo '{}' > "$SKILLS/editor-magnetico-estudio/studio/chaves-estudio.json"
-fi
-
-if [ $QUER_CINEMA = 1 ]; then  # OPCIONAL: Lemo-Opuscar (CC BY-NC, uso não comercial), instalada do GitHub deles
-  echo "-- Cinema premium (Lemo-Opuscar, opcional, uso não comercial)"
-  L="$SKILLS/lemo-opuscar"; RAW="https://raw.githubusercontent.com/lemomo-ai/lemo-opuscar/main/plugin/skills/lemo-opuscar"
-  mkdir -p "$L/scripts"
-  if curl -fsSL "$RAW/SKILL.md" -o "$L/SKILL.md" && curl -fsSL "$RAW/scripts/setup.sh" -o "$L/scripts/setup.sh"; then
-    # o setup.sh deles clona a biblioteca em ~/lemo-opuscar; "deps" instala os pacotes básicos
-    { sh "$L/scripts/setup.sh" && sh "$L/scripts/setup.sh" deps; } || aviso "a Lemo-Opuscar não terminou de instalar; rode com --cinema de novo"
-  else aviso "não consegui baixar a Lemo-Opuscar"; fi
+  # comando /editor-magnetico: abre a página do Editor Magnético Pro direto no navegador
+  mkdir -p "$HOME/.claude/commands" && sed "s|<skill>|$SKILLS/editor-magnetico-estudio|g" "$PKG/commands/editor-magnetico.md" > "$HOME/.claude/commands/editor-magnetico.md" || aviso "o comando /editor-magnetico não foi criado"
 fi
 
 if [ $QUER_BLENDER = 1 ]; then  # OPCIONAL: Blender + Blender Skills (MIT) + Blender MCP (GPL-3), tudo baixado dos sites deles
@@ -139,4 +152,4 @@ fi
 bash "$AQUI/verificar.sh"
 echo
 if [ ${#AVISOS[@]} -gt 0 ]; then echo "Instalado com avisos:"; for a in "${AVISOS[@]}"; do echo "  - $a"; done; fi
-echo "Pronto! Abra uma conversa nova no Claude Code e digite:  /editor-magnetico-estudio"
+echo "Pronto! Abra uma conversa nova no Claude Code e digite:  /editor-magnetico"

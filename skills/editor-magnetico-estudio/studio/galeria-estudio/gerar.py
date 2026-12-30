@@ -1,4 +1,4 @@
-"""Gera index.html da galeria do Estúdio a partir de studio/indice.json e das amostras em motions/ e reels/.
+"""Gera index.html da galeria do Editor Magnético Pro a partir de studio/indice.json e das amostras em motions/ e reels/.
 uso: python3 gerar.py"""
 import json, pathlib, html
 G = pathlib.Path(__file__).parent
@@ -23,7 +23,7 @@ for m in IDX['motions']:
     gat = ' · '.join(m.get('gatilhos', [])[:2])
     mot += f'<figure><video src="motions/{f.name}" muted loop playsinline preload="none"></video><figcaption><b>{n}. {e(m["nome"])}</b><span>Peça: "{e(gat)}"</span></figcaption></figure>'
 ree = ''.join(f'<figure><video src="reels/{k}.mp4" muted loop playsinline preload="none"></video><figcaption><b>{i}. {e(t)}</b><span>{e(d)}</span></figcaption></figure>' for i, (k, t, d) in enumerate(REELS, 1))
-page = f"""<!doctype html><html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Editor Magnético Estúdio</title><style>
+page = f"""<!doctype html><html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Editor Magnético Pro</title><style>
 @font-face{{font-family:Inter;src:url(../../assets/fonts/Inter.ttf);font-weight:100 900}}
 *{{box-sizing:border-box}}body{{margin:0;background:#090B0A;color:#E7E9EC;font:15px/1.5 Inter,system-ui,sans-serif}}
 header{{position:sticky;top:0;z-index:5;background:rgba(9,11,10,.92);backdrop-filter:blur(10px);border-bottom:1px solid #1d2321;padding:16px 28px;display:flex;align-items:center;gap:28px;flex-wrap:wrap}}
@@ -45,7 +45,7 @@ ol.passos{{color:#C9CDD2;max-width:720px}}ol.passos li{{margin:8px 0}}code{{colo
    .extras{{margin-top:22px;background:#121614;border:1px solid #23292A;border-radius:16px;padding:16px 20px;color:#C9CDD2;max-width:980px}}.extras b{{color:#CEFA20}}
 .dica{{border:1px solid #CEFA20;border-radius:14px;padding:14px 18px;max-width:720px;margin-top:20px}}
 </style></head><body>
-<header><img src="../assets/marca/horizontal-principal.svg" alt="Editor Magnético Estúdio"><nav>
+<header><img src="../assets/marca/horizontal-principal.svg" alt="Editor Magnético Pro"><nav>
 <button data-t="inicio" class="on">Começar</button><button data-t="motion">Motion 3D</button><button data-t="reels">Formatos de Reels</button><button data-t="cortes">Cortes</button><button data-t="classico">Estilos clássicos</button></nav></header>
 <main>
 <section id="inicio" class="on"><h1>O que vamos <b>criar hoje?</b></h1><p class="sub">Responda no Claude com o número. Se você já mandou o vídeo ou a copy, eu sigo daqui.</p>

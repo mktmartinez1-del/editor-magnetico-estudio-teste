@@ -1,5 +1,5 @@
 {
-  "_sobre": "Ganchos fortes para os 3 primeiros segundos (Editor Magnético Estúdio). Cada gancho tem o texto da tela, como o motion entra e um exemplo de fala. 'atras' = palavra grande atrás da cabeça; 'frente' = linha curta na frente.",
+  "_sobre": "Ganchos fortes para os 3 primeiros segundos (Editor Magnético Pro). Cada gancho tem o texto da tela, como o motion entra e um exemplo de fala. 'atras' = palavra grande atrás da cabeça; 'frente' = linha curta na frente.",
   "ganchos": [
     {"id": "g01", "tipo": "Erro comum", "tela": {"frente": "você está fazendo", "atras": "ERRADO"}, "motion": "palavra gigante sobe atrás da cabeça + zoom in", "fala": "Você está postando vídeo do jeito errado."},
     {"id": "g02", "tipo": "Erro comum", "tela": {"frente": "pare de", "atras": "PAGAR ALUGUEL"}, "motion": "texto atrás da cabeça + câmera aproxima", "fala": "Para de pagar aluguel em Orlando."},

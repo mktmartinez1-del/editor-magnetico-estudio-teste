@@ -1,4 +1,4 @@
-<!doctype html><html lang="pt-BR"><head><meta charset="utf-8"><title>Editor Magnético Estúdio</title>
+<!doctype html><html lang="pt-BR"><head><meta charset="utf-8"><title>Editor Magnético Pro</title>
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <style>
 @font-face{font-family:Inter;src:url(/s/assets/fonts/Inter.ttf);font-weight:100 900}
@@ -64,13 +64,13 @@ header p{margin:4px 0 0;color:var(--sub);font-size:14px}
 </style></head><body>
 <div id="esq"><div id="prevBox"><iframe id="ifr"></iframe></div><div id="ctl"><button id="play" title="Tocar">▶</button><span id="tempo"></span></div></div>
 <div id="dir">
-  <header><div><h1>Editor Magnético <b>Estúdio</b></h1><p>Toque numa parte para mudar o texto ou a animação. Tudo se salva sozinho.</p></div><span id="salvo"></span></header>
+  <header><div><h1>Editor Magnético <b>Pro</b></h1><p>Toque numa parte para mudar o texto ou a animação. Tudo se salva sozinho.</p></div><span id="salvo"></span></header>
   <div id="lista"></div>
 </div>
 <div id="rod"><button id="gerar">Pronto, gerar meu vídeo</button></div>
 <div id="modal"><div class="cx"><h3 id="mT"></h3><p id="mP"></p><div class="barra" id="mB"><i></i></div><div class="acoes" style="justify-content:center" id="mA"></div></div></div>
 <script>
-// Editor do Estúdio (modo simples): cada parte do vídeo vira um cartão. A pessoa só troca textos, troca a animação ou tira a parte.
+// Editor Magnético Pro (ajustes) (modo simples): cada parte do vídeo vira um cartão. A pessoa só troca textos, troca a animação ou tira a parte.
 // Tempos, telas cheias e cliques ficam com o editor (Claude). Lê e salva studio/edicao.json pelo servir.py.
 const $=id=>document.getElementById(id);
 const TIPOS={casa:['🏠','Imóvel com preço'],mapa:['📍','Mapa com distância'],parcelas:['🔑','Parcelas até as chaves'],saldo:['💰','Dinheiro subindo'],proposta:['💬','Mensagem com clique'],preco:['🏷️','Preço que sobe'],contas:['🧾','Contas para pagar'],

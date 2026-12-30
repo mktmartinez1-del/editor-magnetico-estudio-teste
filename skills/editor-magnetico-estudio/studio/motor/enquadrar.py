@@ -56,7 +56,7 @@ def amostrar(video, ts):
             except (ValueError, KeyError):
                 return []
         return out
-    # Windows/Linux: detector leve do OpenCV (vem no ambiente de imagem do Estúdio)
+    # Windows/Linux: detector leve do OpenCV (vem no ambiente de imagem do Editor Magnético Pro)
     py = None
     H = os.path.expanduser("~")
     for c in (H + "/MOTION/ferramentas/rvm-env/bin/python", H + "/.claude/skills/corte-viral/.venv/bin/python",

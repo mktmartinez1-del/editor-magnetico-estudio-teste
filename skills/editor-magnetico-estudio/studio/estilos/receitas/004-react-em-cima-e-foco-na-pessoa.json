@@ -1,0 +1,138 @@
+{
+ "id": "004-react-em-cima-e-foco-na-pessoa",
+ "nome": "Foco na pessoa e react em cima",
+ "tags": [
+  "dividida",
+  "react",
+  "podcast",
+  "B-roll",
+  "storytelling",
+  "cinematográfico",
+  "retenção"
+ ],
+ "usar_quando": "história contada, reflexão longa, comportamento, react a cenas ou imagens, vídeo de 90 a 180 s",
+ "origem": "Pinterest",
+ "ritmo": {
+  "cortes_por_minuto": 27.6,
+  "plano_medio_s": 2.14,
+  "plano_mediano_s": 1.07,
+  "plano_curto_s": 0.4,
+  "plano_longo_s": 11.8,
+  "cortes_nos_3s": 2
+ },
+ "gancho": "Frase digitada letra por letra no peito da pessoa, enquanto uma cena do assunto se abre em mancha no fundo atrás dela; perto de 2,6 s, clarão branco para um plano mais próximo; antes de 4 s a tela já divide com a primeira imagem.",
+ "legenda": {
+  "resumo": "frases curtas por vez, média, em cima",
+  "palavras_por_vez": 2.8,
+  "altura": 0.33,
+  "tamanho": 0.031,
+  "caixa": "normal; caixa alta no gancho",
+  "peso": "serifa pequena com sombra; no gancho, letra de máquina de escrever bem espaçada",
+  "destaque": "quase sem destaque de cor; o destaque é o letreiro do gancho"
+ },
+ "enquadramento": {
+  "resumo": "pessoa em tela cheia, plano médio",
+  "zoom": "alterna plano aberto (corpo inteiro na cena) e médio a cada frase"
+ },
+ "motion": {
+  "tipos": [
+   "fundo que se abre em mancha",
+   "frase digitada",
+   "tratamento em preto e branco com facho de luz em momentos fortes"
+  ],
+  "densidade": "média: volta sempre para a pessoa entre uma imagem e outra"
+ },
+ "transicoes": "clarão branco e desfoque curto; o painel de cima entra com a borda de baixo esfumada",
+ "broll": "sim, o coração do estilo: cena em vídeo no terço de cima ou na metade de cima, pessoa reagindo embaixo, 2 a 4 s por vez",
+ "energia": "íntima, cinematográfica, em tensão crescente",
+ "som": {
+  "volume_lufs": -30.3,
+  "musica": "não medido"
+ },
+ "como_fazer": {
+  "estilo": "dividida",
+  "motions": [
+   "m10",
+   "m19"
+  ],
+  "roteiro": {
+   "textoAni": "composto",
+   "corte": "impulso",
+   "clarao": "auto"
+  },
+  "passos": "Usar muitos trechos em \"cheia\" (rosto em tela cheia) e dividir só quando há imagem para mostrar, por 2 a 4 s, com B-roll em cima (compor.py, modo dividido). Nunca dois painéis seguidos sem voltar para a pessoa."
+ },
+ "cores_e_fontes": "Cores e fontes vêm da marca ou da escolha da pessoa, nunca da referência.",
+ "medidas": {
+  "plano_medio": 2.14,
+  "movimento": 15.6,
+  "palavras_por_vez": 2.8,
+  "legenda_y": 0.33,
+  "legenda_tam": 0.031,
+  "rosto_em": 0.92,
+  "rosto_tam": 0.104,
+  "rosto_y": 0.42,
+  "texto_em": 1.0
+ },
+ "o_que_importa": {
+  "peso_extra": [
+   "alternar foco na pessoa e tela dividida com a imagem do assunto",
+   "prender a atenção"
+  ],
+  "pesos": {
+   "plano_medio": 1.5,
+   "rosto_em": 1.5
+  }
+ },
+ "som_design": {
+  "ouvido": false,
+  "nota": "Os efeitos sonoros da referência não foram ouvidos nem identificados: só o volume geral foi medido. Os eventos são a nossa sugestão, no segundo do que se vê na tela.",
+  "eventos": [
+   {
+    "quando": "frase digitada",
+    "som": "digitar"
+   },
+   {
+    "quando": "clarão branco",
+    "som": "whoosh-rapido"
+   },
+   {
+    "quando": "tela divide",
+    "som": "swipe"
+   },
+   {
+    "quando": "momento em preto e branco",
+    "som": "impacto-suave"
+   }
+  ]
+ },
+ "camera": [
+  {
+   "movimento": "troca de plano aberto para médio",
+   "no_estudio": "zoom seco, se o vídeo original permitir"
+  },
+  {
+   "movimento": "clarão para o plano próximo",
+   "no_estudio": "clarao auto"
+  }
+ ],
+ "tipografia": {
+  "carater": "serifa clássica pequena na fala; letra de máquina de escrever espaçada no gancho",
+  "uso": "Só quando a pessoa deixa a escolha com o Claude. Com marca ou fonte escolhida, usar a da pessoa."
+ },
+ "motor": {
+  "pronto": [
+   "tela dividida com respiros em tela cheia",
+   "B-roll no painel de cima",
+   "texto digitado",
+   "recorte da pessoa",
+   "clarão entre planos",
+   "corte com impulso",
+   "letreiro composto"
+  ],
+  "falta": [
+   "fundo-trocado",
+   "tratamento-cena"
+  ]
+ }
+}

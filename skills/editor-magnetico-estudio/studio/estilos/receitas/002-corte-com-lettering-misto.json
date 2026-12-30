@@ -1,0 +1,133 @@
+{
+ "id": "002-corte-com-lettering-misto",
+ "nome": "Corte seco com lettering misto",
+ "tags": [
+  "podcast",
+  "lettering",
+  "cortes rápidos",
+  "frase de impacto",
+  "sem motion",
+  "2D",
+  "premium",
+  "sons"
+ ],
+ "usar_quando": "frase de efeito, reflexão, opinião forte, corte curto de podcast ou entrevista, vídeo de até 20 s",
+ "origem": "Pinterest",
+ "ritmo": {
+  "cortes_por_minuto": 32.0,
+  "plano_medio_s": 1.67,
+  "plano_mediano_s": 1.62,
+  "plano_curto_s": 0.63,
+  "plano_longo_s": 4.17,
+  "cortes_nos_3s": 3
+ },
+ "gancho": "O plano abre desfocado e entra em foco enquanto uma linha pequena e fina aparece; em meio segundo a palavra forte entra grande logo abaixo. Perto de 1,7 s, corte para uma tela escura só com a palavra.",
+ "legenda": {
+  "resumo": "1 a 2 palavras por vez, grande, no meio",
+  "palavras_por_vez": 1.5,
+  "altura": 0.51,
+  "tamanho": 0.05,
+  "caixa": "normal, com a palavra forte em caixa alta em algumas cenas",
+  "peso": "linha de apoio fina e pequena, palavra forte pesada ou em serifa itálica",
+  "destaque": "palavra forte bem maior, com brilho, na cor de destaque"
+ },
+ "enquadramento": {
+  "resumo": "pessoa em tela cheia, plano médio",
+  "zoom": "plano médio parado; o impulso vem na entrada de cada corte; uma troca para ângulo lateral"
+ },
+ "motion": {
+  "tipos": [
+   "tela escura só com a palavra",
+   "palavra que se completa da esquerda para a direita"
+  ],
+  "densidade": "baixa: só letras, cerca de um terço do tempo sem a pessoa"
+ },
+ "transicoes": "corte seco; cada plano novo da pessoa começa desfocado e assenta em menos de meio segundo; respiros de tela preta",
+ "broll": "nenhum",
+ "energia": "tensa e segura, com pausas",
+ "som": {
+  "volume_lufs": -14.9,
+  "musica": "não medido"
+ },
+ "como_fazer": {
+  "estilo": "podcast",
+  "motions": [
+   "m08",
+   "m07"
+  ],
+  "roteiro": {
+   "zoom": "seco",
+   "textoAni": "composto",
+   "legAni": "desfoque",
+   "corte": "impulso"
+  },
+  "passos": "Pessoa em tela cheia com cortes curtos; nas 2 ou 3 palavras mais fortes, tela escura com texto animado (m08) no lugar da pessoa. Letreiro no meio da tela, na altura do peito."
+ },
+ "cores_e_fontes": "Cores e fontes vêm da marca ou da escolha da pessoa, nunca da referência.",
+ "medidas": {
+  "plano_medio": 1.67,
+  "movimento": 10.53,
+  "palavras_por_vez": 1.5,
+  "legenda_y": 0.51,
+  "legenda_tam": 0.05,
+  "rosto_em": 0.67,
+  "rosto_tam": 0.178,
+  "rosto_y": 0.33,
+  "texto_em": 0.83
+ },
+ "o_que_importa": {
+  "peso_extra": [
+   "letras",
+   "cortes",
+   "efeitos sonoros"
+  ],
+  "pesos": {
+   "plano_medio": 2,
+   "palavras_por_vez": 1.5,
+   "legenda_tam": 1.5
+  }
+ },
+ "som_design": {
+  "ouvido": false,
+  "nota": "Os efeitos sonoros da referência não foram ouvidos nem identificados: só o volume geral foi medido. Os eventos são a nossa sugestão, no segundo do que se vê na tela.",
+  "eventos": [
+   {
+    "quando": "entrada de cada plano desfocado",
+    "som": "whoosh"
+   },
+   {
+    "quando": "palavra forte aparece",
+    "som": "impacto-suave"
+   },
+   {
+    "quando": "corte para a tela escura",
+    "som": "batida"
+   }
+  ]
+ },
+ "camera": [
+  {
+   "movimento": "entrada desfocada e um pouco ampliada que assenta",
+   "no_estudio": "corte impulso"
+  },
+  {
+   "movimento": "troca de ângulo",
+   "no_estudio": "só se a pessoa gravou dois ângulos; senão, zoom seco"
+  }
+ ],
+ "tipografia": {
+  "carater": "mistura de sem serifa larga e pesada com serifa itálica de alto contraste; apoio em sem serifa fina",
+  "uso": "Só quando a pessoa deixa a escolha com o Claude. Com marca ou fonte escolhida, usar a da pessoa."
+ },
+ "motor": {
+  "pronto": [
+   "cortes por frase e zoom seco",
+   "tela escura com texto animado",
+   "letreiro composto",
+   "texto que entra e sai em desfoque",
+   "corte com impulso",
+   "som automático em cada entrada"
+  ],
+  "falta": []
+ }
+}

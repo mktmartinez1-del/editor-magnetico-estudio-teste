@@ -1,0 +1,134 @@
+{
+ "id": "010-cortes-premium-com-duas-fontes",
+ "nome": "Cortes premium com duas fontes",
+ "tags": [
+  "podcast",
+  "cortes",
+  "premium",
+  "lettering",
+  "motion",
+  "entrevista",
+  "redes sociais",
+  "dados"
+ ],
+ "usar_quando": "corte de podcast com uma ou duas pessoas, conselho com números, marketing e redes sociais",
+ "origem": "Pinterest",
+ "ritmo": {
+  "cortes_por_minuto": 20.5,
+  "plano_medio_s": 2.66,
+  "plano_mediano_s": 2.3,
+  "plano_curto_s": 0.9,
+  "plano_longo_s": 5.92,
+  "cortes_nos_3s": 2
+ },
+ "gancho": "O plano entra bem perto e recua em cerca de meio segundo; a frase se monta em três linhas, cada uma com uma letra diferente. Clarão curto perto de 2 s e, antes de 3 s, a primeira cena de motion.",
+ "legenda": {
+  "resumo": "1 a 2 palavras por vez, grande, no meio",
+  "palavras_por_vez": 2.0,
+  "altura": 0.49,
+  "tamanho": 0.062,
+  "caixa": "normal",
+  "peso": "serifa itálica em uma linha, sem serifa pesada na outra",
+  "destaque": "a linha mais importante na cor de destaque; o resto na cor do texto"
+ },
+ "enquadramento": {
+  "resumo": "pessoa em tela cheia, rosto bem perto",
+  "zoom": "cada corte muda um pouco o tamanho do rosto; recuo suave na entrada"
+ },
+ "motion": {
+  "tipos": [
+   "figura recortada em fundo claro com ícones em volta ligados por linha",
+   "painel de números sobre o peito que atualiza com a fala"
+  ],
+  "densidade": "média: uma cena em tela cheia no começo e dois painéis; o resto é corte e letra"
+ },
+ "transicoes": "a câmera mergulha na figura e sai em desfoque lateral já no próximo plano; clarão curto; no meio da fala, corte seco com mudança de tamanho",
+ "broll": "nenhum; o motion faz esse papel",
+ "energia": "conversa segura, acabamento limpo",
+ "som": {
+  "volume_lufs": -14.4,
+  "musica": "não medido"
+ },
+ "como_fazer": {
+  "estilo": "podcast",
+  "motions": [
+   "m38",
+   "m33",
+   "m13"
+  ],
+  "roteiro": {
+   "zoom": "seco",
+   "textoAni": "composto",
+   "legAni": "desfoque",
+   "corte": "impulso",
+   "clarao": "auto"
+  },
+  "passos": "Cortar as pausas da fala e mudar o zoom em cada corte. Painel m38 em cartão sobre o peito quando há números; uma cena em tela cheia (m33) antes de 3 s."
+ },
+ "cores_e_fontes": "Cores e fontes vêm da marca ou da escolha da pessoa, nunca da referência.",
+ "medidas": {
+  "plano_medio": 2.66,
+  "movimento": 20.08,
+  "palavras_por_vez": 2.0,
+  "legenda_y": 0.49,
+  "legenda_tam": 0.062,
+  "rosto_em": 1.0,
+  "rosto_tam": 0.249,
+  "rosto_y": 0.34,
+  "texto_em": 1.0
+ },
+ "o_que_importa": {
+  "peso_extra": [
+   "cortes"
+  ],
+  "pesos": {
+   "plano_medio": 2.5
+  }
+ },
+ "som_design": {
+  "ouvido": false,
+  "nota": "Os efeitos sonoros da referência não foram ouvidos nem identificados: só o volume geral foi medido. Os eventos são a nossa sugestão, no segundo do que se vê na tela.",
+  "eventos": [
+   {
+    "quando": "mergulho entre cenas",
+    "som": "whoosh-rapido"
+   },
+   {
+    "quando": "ícones entram",
+    "som": "pop"
+   },
+   {
+    "quando": "número do painel muda",
+    "som": "tick"
+   }
+  ]
+ },
+ "camera": [
+  {
+   "movimento": "mergulho que atravessa para o próximo plano",
+   "no_estudio": "corte impulso"
+  },
+  {
+   "movimento": "mudança de tamanho a cada corte",
+   "no_estudio": "zoom seco"
+  }
+ ],
+ "tipografia": {
+  "carater": "serifa itálica de alto contraste junto de sem serifa pesada e justa",
+  "uso": "Só quando a pessoa deixa a escolha com o Claude. Com marca ou fonte escolhida, usar a da pessoa."
+ },
+ "motor": {
+  "pronto": [
+   "zoom seco por corte",
+   "painel de números em cartão",
+   "posts em órbita",
+   "letreiro composto",
+   "texto que entra e sai em desfoque",
+   "clarão entre planos",
+   "corte com impulso"
+  ],
+  "falta": [
+   "colagem-recortes"
+  ]
+ }
+}

@@ -12,7 +12,7 @@ Os outros seis (`clip-builder`, `feed-psychologist`, `blind-reviewer`,
 `clip-deduplicator`, `edit-director`, `quality-controller`) são de fases que
 você ainda não abriu.
 
-> **Pedido do painel do Estúdio.** Se a run tiver `00-brief.yaml` com `origem: painel-estudio`
+> **Pedido do painel do Editor Magnético Pro.** Se a run tiver `00-brief.yaml` com `origem: painel-estudio`
 > (criado por `studio/motor/cortes.py`), ele manda na seleção: procure primeiro os
 > `perfis_preferidos`, mantenha cada corte dentro de `duracao_segundos` (o perfil pode
 > esticar até 10 s se o payoff pedir) e trate `quantidade` como teto. Diga ao usuário

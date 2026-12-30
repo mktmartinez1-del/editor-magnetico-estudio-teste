@@ -1,0 +1,141 @@
+{
+ "id": "009-lettering-em-camadas-com-clarao",
+ "nome": "Lettering em camadas com clarão",
+ "tags": [
+  "podcast",
+  "lettering",
+  "cortes",
+  "dinâmico",
+  "tipografia",
+  "gancho",
+  "sem motion",
+  "2D",
+  "sons"
+ ],
+ "usar_quando": "dica curta de criação de conteúdo, gancho com quebra de expectativa, vídeo de 15 a 25 s com a pessoa só",
+ "origem": "Pinterest",
+ "ritmo": {
+  "cortes_por_minuto": 12.9,
+  "plano_medio_s": 3.73,
+  "plano_mediano_s": 3.76,
+  "plano_curto_s": 2.24,
+  "plano_longo_s": 5.48,
+  "cortes_nos_3s": 1
+ },
+ "gancho": "Pergunta direta com a pessoa bem perto e apontando; duas linhas quase encostadas entram letra por letra em desfoque; o plano entra ampliado e assenta. Perto de 2,3 s, clarão quente que toma a tela.",
+ "legenda": {
+  "resumo": "1 a 2 palavras por vez, grande, no meio",
+  "palavras_por_vez": 1.3,
+  "altura": 0.51,
+  "tamanho": 0.089,
+  "caixa": "minúscula",
+  "peso": "extra pesada, alternando reta e itálica; uma palavra manuscrita de vez em quando",
+  "destaque": "segunda linha na cor de destaque com brilho; ponto final colorido"
+ },
+ "enquadramento": {
+  "resumo": "pessoa em tela cheia, plano médio",
+  "zoom": "aproxima no gancho e abre aos poucos ao longo do vídeo"
+ },
+ "motion": {
+  "tipos": [
+   "duas linhas sobrepostas de tamanhos diferentes",
+   "janela pequena com replay do próprio vídeo"
+  ],
+  "densidade": "baixa em motion, alta em letras: uma dupla nova a cada 1 s"
+ },
+ "transicoes": "clarão quente até o branco entre blocos; dentro do bloco, corte escondido",
+ "broll": "nenhum",
+ "energia": "alta, curiosa, conversa com quem assiste",
+ "som": {
+  "volume_lufs": -19.4,
+  "musica": "não medido"
+ },
+ "como_fazer": {
+  "estilo": "podcast",
+  "motions": [
+   "m07"
+  ],
+  "roteiro": {
+   "zoom": "suave",
+   "textoAni": "composto",
+   "legAni": "desfoque",
+   "corte": "impulso",
+   "clarao": "auto"
+  },
+  "passos": "Só a pessoa e as letras. Letreiros em duplas de 2 a 4 palavras no peito, trocando a cada segundo; efeito zoom-digital na primeira palavra forte."
+ },
+ "cores_e_fontes": "Cores e fontes vêm da marca ou da escolha da pessoa, nunca da referência.",
+ "medidas": {
+  "plano_medio": 3.73,
+  "movimento": 21.4,
+  "palavras_por_vez": 1.3,
+  "legenda_y": 0.51,
+  "legenda_tam": 0.089,
+  "rosto_em": 0.92,
+  "rosto_tam": 0.197,
+  "rosto_y": 0.35,
+  "texto_em": 0.92
+ },
+ "o_que_importa": {
+  "peso_extra": [
+   "cortes",
+   "dinamismo",
+   "entrada das letras",
+   "fontes"
+  ],
+  "pesos": {
+   "plano_medio": 1.5,
+   "palavras_por_vez": 2,
+   "legenda_tam": 1.5
+  }
+ },
+ "som_design": {
+  "ouvido": false,
+  "nota": "Os efeitos sonoros da referência não foram ouvidos nem identificados: só o volume geral foi medido. Os eventos são a nossa sugestão, no segundo do que se vê na tela.",
+  "eventos": [
+   {
+    "quando": "som forte na primeira pergunta",
+    "som": "impacto"
+   },
+   {
+    "quando": "clarão",
+    "som": "revelar"
+   },
+   {
+    "quando": "segunda linha entra",
+    "som": "whoosh-rapido"
+   }
+  ]
+ },
+ "camera": [
+  {
+   "movimento": "entrada ampliada que assenta",
+   "no_estudio": "corte impulso"
+  },
+  {
+   "movimento": "abertura lenta",
+   "no_estudio": "zoom suave"
+  },
+  {
+   "movimento": "tranco no gancho",
+   "no_estudio": "efeito zoom-digital"
+  }
+ ],
+ "tipografia": {
+  "carater": "sem serifa larga extra pesada, reta e itálica da mesma família, com uma manuscrita como tempero",
+  "uso": "Só quando a pessoa deixa a escolha com o Claude. Com marca ou fonte escolhida, usar a da pessoa."
+ },
+ "motor": {
+  "pronto": [
+   "tranco de zoom na palavra",
+   "zoom suave",
+   "letreiros por palavra",
+   "letreiro composto",
+   "texto que entra e sai em desfoque",
+   "clarão entre planos",
+   "corte com impulso",
+   "som automático em cada entrada"
+  ],
+  "falta": []
+ }
+}

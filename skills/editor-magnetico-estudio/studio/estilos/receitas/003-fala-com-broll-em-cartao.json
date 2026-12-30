@@ -1,0 +1,137 @@
+{
+ "id": "003-fala-com-broll-em-cartao",
+ "nome": "Fala com B-roll em cartão",
+ "tags": [
+  "podcast",
+  "B-roll",
+  "lista",
+  "finanças",
+  "explicação",
+  "elegante",
+  "pessoa",
+  "2D"
+ ],
+ "usar_quando": "lista de sinais ou erros, explicação com exemplos, história, educação, vídeo de 60 a 120 s",
+ "origem": "Pinterest",
+ "ritmo": {
+  "cortes_por_minuto": 13.8,
+  "plano_medio_s": 4.18,
+  "plano_mediano_s": 3.24,
+  "plano_curto_s": 1.23,
+  "plano_longo_s": 15.63,
+  "cortes_nos_3s": 2
+ },
+ "gancho": "A pessoa conta nos dedos e um número aparece ao lado de cada dedo; perto de 1,7 s o fundo atrás dela vira uma cena do assunto; o nome do problema se escreve letra por letra em duas linhas. Tudo antes de 4 s.",
+ "legenda": {
+  "resumo": "1 a 2 palavras por vez, média, embaixo",
+  "palavras_por_vez": 2.4,
+  "altura": 0.63,
+  "tamanho": 0.035,
+  "caixa": "normal",
+  "peso": "serifa de peso médio, pequena, com sombra",
+  "destaque": "nas palavras fortes, letreiro composto em serifa: palavras pesadas em itálico junto de palavras finas, com brilho"
+ },
+ "enquadramento": {
+  "resumo": "pessoa em tela cheia, plano médio",
+  "zoom": "aproxima e afasta devagar, alternando plano médio e mais aberto entre as frases"
+ },
+ "motion": {
+  "tipos": [
+   "números presos aos dedos",
+   "letreiro composto que se escreve por letra",
+   "fundo trocado atrás da pessoa"
+  ],
+  "densidade": "média: a pessoa domina, com B-roll a cada 8 a 12 s nos trechos de exemplo"
+ },
+ "transicoes": "corte seco para o cartão de B-roll; clarão de luz em trocas fortes",
+ "broll": "sim, sempre do que está sendo dito: vídeo quase quadrado de cantos arredondados sobre fundo liso claro, legenda por cima; às vezes em tela cheia",
+ "energia": "próxima e didática",
+ "som": {
+  "volume_lufs": -19.3,
+  "musica": "não medido"
+ },
+ "como_fazer": {
+  "estilo": "podcast",
+  "motions": [
+   "m11",
+   "m07"
+  ],
+  "roteiro": {
+   "zoom": "suave",
+   "textoAni": "composto",
+   "legAni": "desfoque",
+   "clarao": "auto"
+  },
+  "passos": "Pessoa em tela cheia; para cada exemplo citado, um B-roll de 2 a 3 s (broll.py buscar, com o termo exato do que é dito) pelo compor.py. Letreiro composto só em 1 frase a cada 10 s; no resto, legenda pequena."
+ },
+ "cores_e_fontes": "Cores e fontes vêm da marca ou da escolha da pessoa, nunca da referência.",
+ "medidas": {
+  "plano_medio": 4.18,
+  "movimento": 18.0,
+  "palavras_por_vez": 2.4,
+  "legenda_y": 0.63,
+  "legenda_tam": 0.035,
+  "rosto_em": 1.0,
+  "rosto_tam": 0.185,
+  "rosto_y": 0.37,
+  "texto_em": 0.92
+ },
+ "o_que_importa": {
+  "peso_extra": [
+   "estilo de edição",
+   "B-roll que mostra o que é dito"
+  ],
+  "pesos": {
+   "plano_medio": 1.5,
+   "rosto_em": 1.5
+  }
+ },
+ "som_design": {
+  "ouvido": false,
+  "nota": "Os efeitos sonoros da referência não foram ouvidos nem identificados: só o volume geral foi medido. Os eventos são a nossa sugestão, no segundo do que se vê na tela.",
+  "eventos": [
+   {
+    "quando": "cada número nos dedos",
+    "som": "pop"
+   },
+   {
+    "quando": "cartão de B-roll entra",
+    "som": "swipe"
+   },
+   {
+    "quando": "clarão",
+    "som": "whoosh-rapido"
+   }
+  ]
+ },
+ "camera": [
+  {
+   "movimento": "aproximação e recuo lentos na pessoa",
+   "no_estudio": "zoom suave"
+  },
+  {
+   "movimento": "fundo trocado com a pessoa na frente",
+   "no_estudio": "efeito tela-verde, sem o encolhimento da pessoa: precisa de ajuste"
+  }
+ ],
+ "tipografia": {
+  "carater": "serifa de alto contraste em peso médio e itálica pesada, tudo da mesma família",
+  "uso": "Só quando a pessoa deixa a escolha com o Claude. Com marca ou fonte escolhida, usar a da pessoa."
+ },
+ "motor": {
+  "pronto": [
+   "busca de B-roll pelo que é dito",
+   "B-roll em tela cheia ou dividido",
+   "zoom suave por frase",
+   "recorte da pessoa",
+   "letreiro composto",
+   "texto que entra e sai em desfoque",
+   "clarão entre planos"
+  ],
+  "falta": [
+   "broll-cartao",
+   "fundo-trocado",
+   "texto-preso"
+  ]
+ }
+}

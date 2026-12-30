@@ -817,14 +817,14 @@
   {
    "id": "m29",
    "arquivo": "m29-assinatura-marca.html",
-   "nome": "Assinatura da marca (Estúdio)",
+   "nome": "Assinatura da marca (Editor Magnético Pro)",
    "familia": "marca",
    "tecnicas": [
     "LOGO-ANIMADO",
     "POP"
    ],
    "gatilhos": [
-    "anúncio do Editor Magnético Estúdio",
+    "anúncio do Editor Magnético Pro",
     "assinatura da marca",
     "Adquirir agora"
    ],
@@ -1192,6 +1192,35 @@
     "foto (opcional)",
     "y (altura, padrão 1190)",
     "tSai"
+   ]
+  },
+  {
+   "id": "m40",
+   "arquivo": "m40-mapa-prova.html",
+   "nome": "Mapa com alfinete · prova de lugar",
+   "familia": "dados",
+   "motor": "motor3d",
+   "tecnicas": [
+    "MAPA",
+    "DESENHA",
+    "MERGULHO"
+   ],
+   "gatilhos": [
+    "moro em Orlando",
+    "aqui em São Paulo",
+    "nos Estados Unidos",
+    "no Brasil"
+   ],
+   "modos": [
+    "cheia",
+    "metade"
+   ],
+   "dur": 4,
+   "campos": [
+    "lugar (cidade de motor/mapas.js)",
+    "regiao, lat, lon (se a cidade não estiver na lista)",
+    "rotulo",
+    "tPin (segundo em que o lugar é dito)"
    ]
   }
  ]

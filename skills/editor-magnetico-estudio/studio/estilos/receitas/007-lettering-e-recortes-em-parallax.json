@@ -1,0 +1,133 @@
+{
+ "id": "007-lettering-e-recortes-em-parallax",
+ "nome": "Lettering gigante com recortes",
+ "tags": [
+  "motion",
+  "lettering",
+  "sem rosto",
+  "2D",
+  "parallax",
+  "frase",
+  "poesia",
+  "tipografia"
+ ],
+ "usar_quando": "frase inspiradora, texto narrado sem mostrar a pessoa, reflexão sobre dinheiro ou vida, abertura de tema",
+ "origem": "Pinterest",
+ "ritmo": {
+  "cortes_por_minuto": 28.8,
+  "plano_medio_s": 1.89,
+  "plano_mediano_s": 2.03,
+  "plano_curto_s": 1.3,
+  "plano_longo_s": 3.0,
+  "cortes_nos_3s": 2
+ },
+ "gancho": "A palavra começa enorme, maior que a tela e meio apagada, e a câmera recua até ela caber; a figura recortada sobe na frente das letras. Pronto em cerca de 0,7 s.",
+ "legenda": {
+  "resumo": "1 a 2 palavras por vez, grande, em cima",
+  "palavras_por_vez": 1.8,
+  "altura": 0.31,
+  "tamanho": 0.149,
+  "caixa": "caixa alta na palavra forte, normal na linha de cima",
+  "peso": "condensada pesada na palavra forte, mesma família pequena no apoio",
+  "destaque": "a palavra forte ocupa a largura toda; a figura cobre a base das letras"
+ },
+ "enquadramento": {
+  "resumo": "pessoa em tela cheia, plano médio",
+  "zoom": "a câmera nunca para: chega rápido e continua devagar até a próxima frase"
+ },
+ "motion": {
+  "tipos": [
+   "palavra gigante atrás de uma figura recortada",
+   "objetos soltos nos cantos em outra profundidade",
+   "linha tracejada que liga uma cena à outra"
+  ],
+  "densidade": "o vídeo inteiro: uma cena de cerca de 2 s por frase"
+ },
+ "transicoes": "a câmera viaja pela linha tracejada até a próxima palavra, que entra torta e endireita; na saída, a tela esvazia antes da próxima",
+ "broll": "nenhum; figuras recortadas em um tom só",
+ "energia": "solene, com impulso em cada palavra",
+ "som": {
+  "volume_lufs": -25.1,
+  "musica": "não medido"
+ },
+ "como_fazer": {
+  "estilo": "so-motion",
+  "motions": [
+   "m09",
+   "m07",
+   "m10",
+   "m27"
+  ],
+  "roteiro": {},
+  "passos": "Uma frase por cena, palavra forte em m09 ou m07, linha de apoio pequena em cima. Sair sempre no mesmo sentido em que a próxima entra."
+ },
+ "cores_e_fontes": "Cores e fontes vêm da marca ou da escolha da pessoa, nunca da referência.",
+ "medidas": {
+  "plano_medio": 1.89,
+  "movimento": 35.04,
+  "palavras_por_vez": 1.8,
+  "legenda_y": 0.31,
+  "legenda_tam": 0.149,
+  "rosto_em": 0.33,
+  "rosto_tam": 0.112,
+  "rosto_y": 0.59,
+  "texto_em": 0.92
+ },
+ "o_que_importa": {
+  "peso_extra": [
+   "entrada do lettering",
+   "saída do lettering"
+  ],
+  "pesos": {
+   "legenda_tam": 2,
+   "movimento": 1.5
+  }
+ },
+ "som_design": {
+  "ouvido": false,
+  "nota": "Os efeitos sonoros da referência não foram ouvidos nem identificados: só o volume geral foi medido. Os eventos são a nossa sugestão, no segundo do que se vê na tela.",
+  "eventos": [
+   {
+    "quando": "palavra chega",
+    "som": "impacto-suave"
+   },
+   {
+    "quando": "câmera viaja",
+    "som": "whoosh"
+   },
+   {
+    "quando": "figura sobe",
+    "som": "swipe"
+   }
+  ]
+ },
+ "camera": [
+  {
+   "movimento": "recuo a partir de dentro da palavra",
+   "no_estudio": "m09 faz a câmera atravessar palavras"
+  },
+  {
+   "movimento": "viagem contínua entre cenas com leve rotação",
+   "no_estudio": "falta: camera-continua"
+  },
+  {
+   "movimento": "profundidade entre letra, figura e objetos",
+   "no_estudio": "falta: colagem-recortes"
+  }
+ ],
+ "tipografia": {
+  "carater": "display condensada e alta, com detalhe decorativo; uma família só",
+  "uso": "Só quando a pessoa deixa a escolha com o Claude. Com marca ou fonte escolhida, usar a da pessoa."
+ },
+ "motor": {
+  "pronto": [
+   "palavras 3D com câmera que atravessa",
+   "palavra que troca",
+   "gravura editorial"
+  ],
+  "falta": [
+   "colagem-recortes",
+   "camera-continua"
+  ]
+ }
+}

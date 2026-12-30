@@ -1,0 +1,106 @@
+{
+ "id": "estudio-tela-dividida",
+ "nome": "Tela dividida",
+ "tags": [
+  "dividida",
+  "motion",
+  "pessoa",
+  "explicação",
+  "dinâmico"
+ ],
+ "usar_quando": "explicação, aula, dica de valor, comparação, dados, muita informação para mostrar",
+ "origem": "Editor Magnético Pro",
+ "ritmo": {
+  "cortes_por_minuto": 16.0,
+  "plano_medio_s": 3.12,
+  "plano_mediano_s": 1.5,
+  "plano_curto_s": 0.1,
+  "plano_longo_s": 13.81,
+  "cortes_nos_3s": 2
+ },
+ "gancho": "Rosto em tela cheia na primeira frase; a tela se divide quando entra a primeira ideia, perto de 1,7 s.",
+ "legenda": {
+  "resumo": "uma palavra por vez, entre o motion e a pessoa",
+  "palavras_por_vez": 2.2,
+  "altura": 0.41,
+  "tamanho": 0.034,
+  "caixa": "normal",
+  "peso": "extra negrito",
+  "destaque": "palavras-chave na cor de destaque"
+ },
+ "enquadramento": {
+  "resumo": "pessoa num cartão na metade de baixo, rosto seguido automaticamente",
+  "zoom": "respiros com o rosto em tela cheia nas viradas"
+ },
+ "motion": {
+  "tipos": [
+   "notebook 3D",
+   "manchete",
+   "lista de passos",
+   "contador",
+   "cartão 3D"
+  ],
+  "densidade": "alta, um motion por frase"
+ },
+ "transicoes": "o painel de cima troca no segundo da palavra; dividido vira tela cheia nos respiros",
+ "broll": "opcional, no painel de cima",
+ "energia": "dinâmica e didática",
+ "som": {
+  "volume_lufs": -13.8,
+  "musica": "sem música no exemplo; opcional, sempre abaixo da voz"
+ },
+ "como_fazer": {
+  "estilo": "dividida",
+  "motions": [
+   "m03",
+   "m10",
+   "m11",
+   "m12",
+   "m36"
+  ],
+  "roteiro": {},
+  "passos": "Um motion por frase em cima; em \"cheia\", 1 ou 2 respiros com o rosto."
+ },
+ "cores_e_fontes": "Cores e fontes vêm da marca ou da escolha da pessoa, nunca da referência.",
+ "medidas": {
+  "plano_medio": 3.12,
+  "movimento": 14.05,
+  "palavras_por_vez": 2.2,
+  "legenda_y": 0.41,
+  "legenda_tam": 0.034,
+  "rosto_em": 1.0,
+  "rosto_tam": 0.259,
+  "rosto_y": 0.75,
+  "texto_em": 1.0
+ },
+ "o_que_importa": {
+  "peso_extra": [],
+  "pesos": {}
+ },
+ "som_design": {
+  "ouvido": true,
+  "nota": "Sons do próprio Editor Magnético Pro.",
+  "eventos": [
+   {
+    "quando": "cada motion entra",
+    "som": "clique"
+   }
+  ]
+ },
+ "camera": [
+  {
+   "movimento": "respiros com o rosto em tela cheia nas viradas",
+   "no_estudio": "já é assim"
+  }
+ ],
+ "tipografia": {
+  "carater": "a do tema escolhido",
+  "uso": "Só quando a pessoa deixa a escolha com o Claude. Com marca ou fonte escolhida, usar a da pessoa."
+ },
+ "motor": {
+  "pronto": [
+   "tudo: é um dos 3 estilos do Editor Magnético Pro"
+  ],
+  "falta": []
+ }
+}

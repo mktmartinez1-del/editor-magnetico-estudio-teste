@@ -1,6 +1,6 @@
 # Padrão de movimento e acabamento (Polir)
 
-Regras para todo motion do Estúdio parecer feito por um motion designer, e não "gerado". Valem para templates novos, cenas sob medida e ajustes. Inspiradas nas boas práticas de interface (curvas do Emil Kowalski, o "polish" do Impeccable, o "gosto" da Taste Skill), adaptadas para vídeo vertical a 30 fps.
+Regras para todo motion do Editor Magnético Pro parecer feito por um motion designer, e não "gerado". Valem para templates novos, cenas sob medida e ajustes. Inspiradas nas boas práticas de interface (curvas do Emil Kowalski, o "polish" do Impeccable, o "gosto" da Taste Skill), adaptadas para vídeo vertical a 30 fps.
 
 ## 0. Linguagem de movimento única (vale para o vídeo inteiro; teste A/B de 21/12/2026)
 Um vídeo = uma linguagem. Escolha no começo e não misture:

@@ -1,7 +1,7 @@
-# Direção de arte no motion (padrão do Estúdio)
+# Direção de arte no motion (padrão do Editor Magnético Pro)
 
 O que separa motion "com cara de IA" de motion com direção de arte: nomear e aplicar o **mecanismo exato**.
-Estes 12 mecanismos valem para todo motion do Estúdio. O template `m30-conceito-cartao` (tema `noite-amarelo`)
+Estes 12 mecanismos valem para todo motion do Editor Magnético Pro. O template `m30-conceito-cartao` (tema `noite-amarelo`)
 mostra todos juntos; use como régua de qualidade.
 
 | # | Mecanismo | Como aplicar aqui |
@@ -22,7 +22,7 @@ mostra todos juntos; use como régua de qualidade.
 **Visual da referência estudada (estilo "noite"):** fundo quase preto com grade de pontos, poeira e luz suave atrás do
 foco; cartões de interface escuros com etiqueta em fonte monoespaçada e ponto na cor ("● TERMOS DE MOTION");
 título grande em Inter 800 com letras juntas; círculo desenhado à mão em volta da palavra do título; legenda central.
-Aprendemos a linguagem, não copiamos a arte: cores, textos, logo e ilustrações são sempre do Estúdio ou da pessoa.
+Aprendemos a linguagem, não copiamos a arte: cores, textos, logo e ilustrações são sempre do Editor Magnético Pro ou da pessoa.
 
 **Sequência de vários conceitos:** um m30 por conceito (4–6 s cada), mudando a `demo`; entre eles, corte seco ou wipe,
 e mantenha a mesma luz e o mesmo lugar do cartão (match cut). Para vídeo com a pessoa falando, use `dividido`.

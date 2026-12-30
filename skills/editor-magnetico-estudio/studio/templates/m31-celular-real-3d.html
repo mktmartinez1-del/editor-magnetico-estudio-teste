@@ -49,13 +49,15 @@ Studio.iniciar(PADRAO,C=>{
   const r2=new T.PointLight(G.cor('ac'),120,40,1.6);r2.position.set(-7,-5,-4);G.scene.add(r2);
 },(t,C)=>{
   const D=C.dur,[c0,c1]=C.tempos.conta;
+  // sem avisos (ou tempos faltando): marcas de tempo no fim, para a câmera não quebrar
+  const TA=(C.tempos.avisos||[]).length>=3?C.tempos.avisos:[Math.max(c1+.4,D*.6),Math.max(c1+.6,D*.68),Math.max(c1+.8,D*.76)];
   // pose do celular: entra girando de baixo, assenta, mergulho no número, órbita, recuo
   const P=K([[0,[0,-9,-6,-38,200,-14]],[.9,[0,-.3,0,4,-16,-3]],[c0+.2,[0,-.2,0,2,-10,-1]],[c1,[0,-.1,.6,0,-4,0]],
-    [C.tempos.avisos[0]-.1,[0,-.2,0,4,14,2]],[C.tempos.avisos[2]+.5,[0,-.3,0,3,8,1]],[D,[0,-.4,-.4,6,-12,-2]]]);
+    [TA[0]-.1,[0,-.2,0,4,14,2]],[TA[2]+.5,[0,-.3,0,3,8,1]],[D,[0,-.4,-.4,6,-12,-2]]]);
   const p=P(t),d2r=Math.PI/180;
   PH.position.set(p[0],p[1],p[2]);PH.rotation.set(p[3]*d2r,p[4]*d2r,p[5]*d2r);
   // câmera: aproxima no cartão do número e recua para mostrar os avisos
-  const Cm=K([[0,[38,1.1]],[.9,[36,1.12]],[c0+.3,[35,1.1]],[c1-.2,[21,2.2]],[C.tempos.avisos[0]-.2,[35,1.0]],[D,[37,1.0]]]);
+  const Cm=K([[0,[38,1.1]],[.9,[36,1.12]],[c0+.3,[35,1.1]],[c1-.2,[21,2.2]],[TA[0]-.2,[35,1.0]],[D,[37,1.0]]]);
   const c=Cm(t);G.orbita([0,c[1],0],c[0],0,0);
   REF.material.map.offset.set(0,((t*.22)%1.4)-.7);
   words($('tit'),[[C.titulo,.2],[`<span class="se ac" style="font-weight:400;font-size:102px">${C.destaque}</span>`,.5]],t,D-.35,18);

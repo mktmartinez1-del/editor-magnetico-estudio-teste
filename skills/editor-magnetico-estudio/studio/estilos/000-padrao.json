@@ -1,0 +1,150 @@
+{
+ "id": "000-padrao",
+ "nome": "Padrão do Editor Magnético",
+ "tipo": "padrao",
+ "resumo": "Edição em camadas: a pessoa recortada sobre o fundo da marca, uma palavra gigante atrás dela, a prova do que é dito aparecendo no segundo certo e uma câmera que entra de uma cena na outra.",
+ "origem": "vídeo de referência escolhido para ser a base do Editor Magnético Pro",
+ "vale_para": [
+  "dinamica",
+  "podcast",
+  "dividida",
+  "so-motion",
+  "modo referência"
+ ],
+ "ordem": "padrão < receita do banco < roteiro. A referência da pessoa muda só o que ela mostra diferente; o resto continua no padrão.",
+ "cores_e_fontes": "Cores e fontes vêm da marca ou da escolha da pessoa, nunca da referência.",
+ "regras": [
+  {
+   "id": "mostrar",
+   "de": "ensina",
+   "regra": "Mostre o que está sendo dito, não só quem está dizendo.",
+   "no_motor": "padrao.py planejar alterna pessoa e cena; conferir acusa trecho parado"
+  },
+  {
+   "id": "recorte",
+   "de": "ensina",
+   "regra": "Cada pessoa e cada objeto é uma camada recortada, com espaço entre elas.",
+   "no_motor": "recorte da pessoa automático, fundo de palco na cor da marca, props na frente e atrás"
+  },
+  {
+   "id": "gigante",
+   "de": "ensina",
+   "regra": "Uma palavra gigante, só a que importa, e ela fica atrás da pessoa.",
+   "no_motor": "letreiro 'gigante' entre o fundo e a pessoa; no máximo uma por batida"
+  },
+  {
+   "id": "prova",
+   "de": "ensina",
+   "regra": "Falou de um lugar, mostre o mapa. Falou de uma notícia, mostre a manchete.",
+   "no_motor": "m40 (mapa com alfinete) e m10 (manchete), escolhidos pela fala"
+  },
+  {
+   "id": "camera",
+   "de": "ensina",
+   "regra": "A câmera passeia por dentro da cena, de uma camada para a outra.",
+   "no_motor": "corte 'travessia': a cena que sai passa pela lente e a próxima cresce de dentro dela"
+  },
+  {
+   "id": "gancho",
+   "de": "mostra",
+   "regra": "Abra com a pessoa bem perto; a câmera recua quando a palavra forte entra.",
+   "no_motor": "câmera do gancho automática no podcast"
+  },
+  {
+   "id": "fala",
+   "de": "mostra",
+   "regra": "O texto é a própria fala, palavra por palavra no segundo em que é dita: começo leve, final mais forte.",
+   "no_motor": "letreiro automático sincronizado, no lugar da legenda comum"
+  },
+  {
+   "id": "etapas",
+   "de": "mostra",
+   "regra": "Em listas, anuncie quantas são e marque cada etapa com um número no topo.",
+   "no_motor": "selos de etapa"
+  },
+  {
+   "id": "ritmo",
+   "de": "mostra",
+   "regra": "Troque de cena a cada 3 a 4 segundos e faça algo novo entrar a cada segundo, mais ou menos.",
+   "no_motor": "limites conferidos por padrao.py conferir"
+  },
+  {
+   "id": "fundo",
+   "de": "mostra",
+   "regra": "Um fundo só do começo ao fim, poucas cores e uma única cor forte para o que importa.",
+   "no_motor": "palco e motions no mesmo fundo da marca"
+  },
+  {
+   "id": "pedido",
+   "de": "mostra",
+   "regra": "Um pedido curto no meio do vídeo e outro no final, cada um com um gesto só.",
+   "no_motor": "padrao.py planejar marca a batida; m21 para seguir"
+  },
+  {
+   "id": "som",
+   "de": "nosso",
+   "regra": "Um som discreto em cada entrada, sempre abaixo da voz.",
+   "no_motor": "som automático: passagem, palavra gigante, objeto, etapa e alfinete"
+  }
+ ],
+ "sequencia": [
+  "gancho com a pessoa e a palavra forte",
+  "apresenta o assunto com uma cena própria",
+  "contexto curto, com prova (mapa, manchete ou número)",
+  "diz quantas partes vêm",
+  "uma cena por parte, com número no topo",
+  "pedido curto no meio",
+  "a parte final junta tudo",
+  "pedido final"
+ ],
+ "ritmo": {
+  "cenas_por_minuto": 15,
+  "cena_media_s": 3.9,
+  "algo_novo_a_cada_s": 0.8,
+  "nota": "contado nos quadros do vídeo, valor aproximado; a medição automática de cortes não enxerga passagens sem corte seco"
+ },
+ "letras": {
+  "apoio": "pequeno, leve, minúsculo, alinhado à esquerda; a última linha mais forte",
+  "gigante": "larga, na cor de destaque, sobe letra por letra, parte escondida atrás da cabeça",
+  "posicao": "no alto, acima da cabeça; o que sobra da frase vai no peito"
+ },
+ "som": {
+  "ouvido": false,
+  "nota": "Os efeitos sonoros do vídeo não foram identificados: só o volume geral foi medido (-14,1 LUFS). O desenho de som é escolha nossa."
+ },
+ "limites": {
+  "sem_novidade_s": 2.6,
+  "cena_max_s": 4.6,
+  "gigante_letras": 12
+ },
+ "roteiro": {
+  "recorte": true,
+  "cenario": "palco",
+  "corte": "travessia",
+  "legenda": "letreiro",
+  "sons": "auto",
+  "zoom": "padrao",
+  "clarao": "nenhum"
+ },
+ "estilos": {
+  "dinamica": {
+   "zoom": "dinamico",
+   "limites": {
+    "sem_novidade_s": 1.8,
+    "cena_max_s": 3.2
+   }
+  },
+  "podcast": {},
+  "dividida": {},
+  "so-motion": {
+   "recorte": false
+  }
+ },
+ "falta": [
+  "manchete em jornal com trecho grifado",
+  "objetos do assunto recortados de fotos (hoje usa os ícones 3D do pacote)",
+  "câmera que anda por dentro de uma cena montada em várias profundidades",
+  "palavra repetida em pilha que acende uma só",
+  "número que gira até o ano certo"
+ ]
+}

@@ -1,4 +1,4 @@
-"""Editor Magnético Estúdio · aba Cortes.
+"""Editor Magnético Pro · aba Cortes.
 Liga o pedido do painel (aba Cortes) ao cortador de verdade: a skill corte-viral.
 
 Fluxo do painel (simples): a pessoa só manda o vídeo ou o link. Tudo o resto é automático:
@@ -103,7 +103,7 @@ def main():
     perfis = sorted({p for t in tipos for p in PERFIS.get(t, [])})
     brief = base / 'brief.yaml'
     brief.write_text('\n'.join([
-        '# Pedido da aba Cortes do Editor Magnético Estúdio. A corte-viral respeita isto nas fases 1 e 3.',
+        '# Pedido da aba Cortes do Editor Magnético Pro. A corte-viral respeita isto nas fases 1 e 3.',
         'origem: painel-estudio',
         f'fonte: "{fonte}"',
         'tipos: [' + ', '.join(f'"{t}"' for t in tipos) + ']',

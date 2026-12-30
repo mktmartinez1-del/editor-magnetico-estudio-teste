@@ -1,0 +1,106 @@
+{
+ "id": "estudio-so-motion",
+ "nome": "Só motion",
+ "tags": [
+  "motion",
+  "3D",
+  "sem rosto",
+  "narração",
+  "dinâmico"
+ ],
+ "usar_quando": "a pessoa não quer aparecer, narração, explicação de produto, anúncio, números",
+ "origem": "Editor Magnético Pro",
+ "ritmo": {
+  "cortes_por_minuto": 25.7,
+  "plano_medio_s": 2.08,
+  "plano_mediano_s": 1.87,
+  "plano_curto_s": 0.11,
+  "plano_longo_s": 4.8,
+  "cortes_nos_3s": 2
+ },
+ "gancho": "Texto animado com a primeira frase e um motion 3D antes dos 2 s.",
+ "legenda": {
+  "resumo": "uma a três palavras por vez, embaixo do motion",
+  "palavras_por_vez": 2.7,
+  "altura": 0.52,
+  "tamanho": 0.04,
+  "caixa": "alta",
+  "peso": "extra negrito",
+  "destaque": "uma palavra por vez na cor de destaque"
+ },
+ "enquadramento": {
+  "resumo": "a pessoa não aparece",
+  "zoom": "a câmera anda dentro de cada motion"
+ },
+ "motion": {
+  "tipos": [
+   "notebook ou celular 3D",
+   "manchete",
+   "lista de passos",
+   "contador",
+   "cartão 3D"
+  ],
+  "densidade": "o vídeo inteiro, um motion por frase"
+ },
+ "transicoes": "corte seco no começo de cada frase, com clique discreto",
+ "broll": "opcional, em tela cheia, para 1 a 3 frases fortes",
+ "energia": "dinâmica",
+ "som": {
+  "volume_lufs": -13.8,
+  "musica": "sem música no exemplo; opcional, sempre abaixo da voz"
+ },
+ "como_fazer": {
+  "estilo": "so-motion",
+  "motions": [
+   "m03",
+   "m10",
+   "m11",
+   "m12",
+   "m36"
+  ],
+  "roteiro": {},
+  "passos": "Um motion por frase; o que ficar sem motion vira texto animado (m08)."
+ },
+ "cores_e_fontes": "Cores e fontes vêm da marca ou da escolha da pessoa, nunca da referência.",
+ "medidas": {
+  "plano_medio": 2.08,
+  "movimento": 9.06,
+  "palavras_por_vez": 2.7,
+  "legenda_y": 0.52,
+  "legenda_tam": 0.04,
+  "rosto_em": 0.0,
+  "rosto_tam": 0,
+  "rosto_y": null,
+  "texto_em": 1.0
+ },
+ "o_que_importa": {
+  "peso_extra": [],
+  "pesos": {}
+ },
+ "som_design": {
+  "ouvido": true,
+  "nota": "Sons do próprio Editor Magnético Pro.",
+  "eventos": [
+   {
+    "quando": "cada motion entra",
+    "som": "clique"
+   }
+  ]
+ },
+ "camera": [
+  {
+   "movimento": "a câmera anda dentro de cada motion",
+   "no_estudio": "já é assim"
+  }
+ ],
+ "tipografia": {
+  "carater": "a do tema escolhido",
+  "uso": "Só quando a pessoa deixa a escolha com o Claude. Com marca ou fonte escolhida, usar a da pessoa."
+ },
+ "motor": {
+  "pronto": [
+   "tudo: é um dos 3 estilos do Editor Magnético Pro"
+  ],
+  "falta": []
+ }
+}

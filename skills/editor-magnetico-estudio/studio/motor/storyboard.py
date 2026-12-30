@@ -1,4 +1,4 @@
-"""Editor Magnético Estúdio · storyboard antes de renderizar.
+"""Editor Magnético Pro · storyboard antes de renderizar.
 Mostra cada bloco do blocos.json como quadros parados já encaixados na pessoa (dividido, tela cheia ou transparente),
 com o que ela fala naquele trecho, para aprovar ANTES de gastar tempo renderizando os motions.
 

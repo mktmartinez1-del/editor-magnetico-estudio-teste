@@ -63,7 +63,7 @@ def ler_palavras(projeto):
 
 
 def transcrever(video, pasta):
-    """sem projeto: transcreve o próprio vídeo com o motor do Estúdio (HyperFrames)"""
+    """sem projeto: transcreve o próprio vídeo com o motor do Editor Magnético Pro (HyperFrames)"""
     wav = os.path.join(pasta, ".voz.wav")
     sh(["ffmpeg", "-v", "error", "-y", "-i", video, "-vn", "-ac", "1", "-ar", "16000", wav])
     for eng in (["--engine", "parakeet"], ["--engine", "whisper", "--model", "large-v3", "--language", "pt"]):
@@ -242,7 +242,7 @@ def render_capa(pasta, headline, destaque, t, ac=None):
         if os.path.isdir(cand):
             nome_pw = cand
     if not nome_pw:
-        sys.exit("falta o playwright-core do Estúdio (rode o instalador)")
+        sys.exit("falta o playwright-core do Editor Magnético Pro (rode o instalador)")
     saidas = []
     # 9:16: texto embaixo, dentro do recorte 4:5 do perfil (y até ~1635) e acima da barra do Reels
     for nome, H, base, fs, gi, gf in (("capa.png", 1920, 400, 124, 34, 74), ("capa-feed.png", 1350, 110, 104, 38, 82)):
@@ -450,7 +450,7 @@ def revisar(pasta):
         plano = [{"entra": c["ini"], "motion": c.get("tipo"), "palavra": (c.get("h2") or c.get("h1") or "")[:30]} for c in cs if c.get("ini", 0) > 0.5 and c.get("tipo")]
     elif os.path.isfile(pm):
         plano = [f for f in json.load(open(pm, encoding="utf-8")).get("frases", []) if f.get("motion")]
-    if plano is not None:
+    if plano:
         ruins = []
         for f in plano:
             e = float(f["entra"])

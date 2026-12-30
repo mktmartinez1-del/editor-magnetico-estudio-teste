@@ -5,8 +5,8 @@
     {
       "name": "editor-magnetico-estudio",
       "source": "./",
-      "description": "Editor Magnético Estúdio: motions 3D, formatos de Reels e cortes automáticos.",
-      "version": "1.4.0-teste"
+      "description": "Editor Magnético Pro: motions 3D, formatos de Reels e cortes automáticos.",
+      "version": "1.5.0"
     }
   ]
 }

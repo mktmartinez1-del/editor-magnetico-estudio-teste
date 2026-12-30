@@ -55,21 +55,20 @@ Para objetos 3D de verdade (metal que reflete, vidro, sombra, câmera que gira e
 Inclua `<script src="../motor/textanim.js"></script>`; monte com `TXA.montar(el,L)` uma vez e desenhe com `TXA.quadro(el,L,t)` a cada quadro (L = {ini,fim,texto,ani,...}). `TXA.lista` dá as 20 chaves e `TXA.nomes` os nomes para a pessoa. Nova animação: acrescente `A.<chave>={m:L=>html, q:(el,L,u,o)=>{...}}` (u = segundos desde `ini`, o = 0→1 na saída), sempre determinística (nada de Math.random ou tempo real) e confira com `quadros.js` no meio da entrada, parada e saída.
 
 ## Cenas novas com GSAP (padrão para cenas sob medida)
-Para uma cena criada na hora para a fala (ex.: stories do dia a dia, gráfico que explode, post com engajamento), escreva a animação com **GSAP** (`motor/vendor/gsap.min.js`, já vem no Estúdio; licença gratuita inclusive comercial, ver `vendor/gsap-LICENSE.txt`). É mais rápido de escrever e ajustar do que as contas à mão (`sp`, `e5`, `cl`).
+Para uma cena criada na hora para a fala (ex.: stories do dia a dia, gráfico que explode, post com engajamento), escreva a animação com **GSAP** (`motor/vendor/gsap.min.js`, já vem no Editor Magnético Pro; licença gratuita inclusive comercial, ver `vendor/gsap-LICENSE.txt`). É mais rápido de escrever e ajustar do que as contas à mão (`sp`, `e5`, `cl`).
 - Uma timeline pausada e determinística: `gsap.defaults({ease:'expo.out',duration:.4}); const tl=gsap.timeline({paused:true});` e no render `window.seek=t=>tl.seek(t,false)` (nada de `requestAnimationFrame` nem tempo real).
 - Posições da timeline = segundos da fala (tirados da transcrição): estrutura em `t-0.2`, fato em `t`, resultado depois.
 - Siga a linguagem única de `../referencias/movimento.md` (seção 0): `expo.out` entra, `power3.in` sai, `power3.inOut` câmera, múltiplos de 0,4 s, um "uau" por vídeo.
-- Modelos prontos no Estúdio (GSAP + motor, todos os temas e formatos): `m35` a `m39`. Neles a timeline é montada no `montar(C)` e o `quadro(t)` só chama `TL.seek(t,false)`, conta os números com `count()` e desenha o `fundo(t)`. O destaque em serifa (`.se`) vira a mesma fonte quando o CONTEUDO tem `fonte:'uma'`.
-- Exemplo completo: `~/Constancy-Videos/projetos/teste-ab-B/studio/pagina.html` (troque o caminho do GSAP por `../motor/vendor/gsap.min.js` relativo à página).
+- Modelos prontos no Editor Magnético Pro (GSAP + motor, todos os temas e formatos): `m35` a `m39`. Neles a timeline é montada no `montar(C)` e o `quadro(t)` só chama `TL.seek(t,false)`, conta os números com `count()` e desenha o `fundo(t)`. O destaque em serifa (`.se`) vira a mesma fonte quando o CONTEUDO tem `fonte:'uma'`.
 - Skills de apoio, se instaladas: `gsap-core`, `gsap-timeline`, `talking-head-b-roll`, `motion-art-direction`.
 
 
 ## Ideias das Motion Graphics Skills (charlie947, MIT)
 
-O instalador baixa o pacote do GitHub para `~/.claude/skills` (não vai dentro do Estúdio). O que o Estúdio usa dele:
+O instalador baixa o pacote do GitHub para `~/.claude/skills` (não vai dentro do Editor Magnético Pro). O que o Editor Magnético Pro usa dele:
 
 - **Ficha da marca (brand-intake):** cada perfil salvo gera `~/Constancy-Videos/marcas/<id>/marca.md` (quem é, público, oferta com link, sensação, cores com o papel de cada uma, fonte, movimento, o que nunca fazer). O que a pessoa não informou fica "PERGUNTE": nunca adivinhe. Leia a ficha antes de criar um motion novo para a marca.
-- **Exportação do Reels (reel-export):** a revisão final confere H.264, yuv420p, BT.709 em faixa limitada, áudio AAC e faststart, mantendo alta qualidade (acima de 8 Mb/s). Vídeo de celular costuma vir em HEVC e faixa cheia: o Estúdio sempre exporta um H.264 novo.
+- **Exportação do Reels (reel-export):** a revisão final confere H.264, yuv420p, BT.709 em faixa limitada, áudio AAC e faststart, mantendo alta qualidade (acima de 8 Mb/s). Vídeo de celular costuma vir em HEVC e faixa cheia: o Editor Magnético Pro sempre exporta um H.264 novo.
 - **Número que importa (milestone-reveal), alternativa ao m36:** milhares de pontos que se juntam no número real e se espalham de novo. Regras que valem para m36 e m38: o número é o real da pessoa, com a fonte (print ou link); nunca arredondar, nunca "+", nunca meta no lugar de resultado; tudo calculado a partir do tempo (sem `Math.random()` solto), com semente fixa.
 - **Gráfico animado (animated-chart), alternativa ao m38:** quatro estados (início, uma mudança só, segura com o valor principal marcado, volta); título, rótulos e eixo não se mexem, só o gráfico muda; dado de exemplo leva o selo "Dados ilustrativos" em todos os quadros.
 - **Referência → motion próprio (reference-to-motion):** para transformar um reel de que você gosta num motion seu. Separe o que é MOVIMENTO (ritmo, troca de cena, como as palavras chegam, a ideia central) do que é VISUAL (cores, fontes). Do vídeo de referência, leve só o movimento; nunca logo, texto, cores ou personagens dele. Escreva em 5 linhas (ritmo, troca, tipo, cor e luz, a ideia) e só então crie o template `mNN` com as cores e a fonte da marca salva.

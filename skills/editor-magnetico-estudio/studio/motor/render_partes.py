@@ -69,8 +69,9 @@ def main():
     if not D:
         sys.exit("a página não tem CONTEUDO.dur")
     # o template sem o CONTEUDO: se o template muda, tudo muda
-    tpl_hash = hashlib.sha1(re.sub(r"window\.CONTEUDO=\{.*?\};</script>", "", html, flags=re.S).encode()).hexdigest()[:12]
-    pasta = os.path.join(proj, "studio", "out", "pedacos"); os.makedirs(pasta, exist_ok=True)
+    tpl_hash = hashlib.sha1(re.sub(r"window\.CONTEUDO=\{.*?\};</script>", "", html, flags=re.S).encode() + b"".join(
+        open(f, "rb").read() for f in (os.path.join(os.path.dirname(pag), m) for m in re.findall(r'<script src="([^":]+)"', html)) if os.path.isfile(f))).hexdigest()[:12]  # e os scripts do motor
+    pasta = os.environ.get("PEDACOS") or os.path.join(proj, "studio", "out", "pedacos"); os.makedirs(pasta, exist_ok=True)  # PEDACOS: outra pasta (ex.: um estilo por pasta)
     reg_f = os.path.join(pasta, "pedacos.json")
     reg = json.load(open(reg_f)) if os.path.isfile(reg_f) else {}
     n = int((D - 1e-6) // PED) + 1

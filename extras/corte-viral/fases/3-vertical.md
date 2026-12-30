@@ -17,7 +17,7 @@ com ordem real dos segmentos, layout e crop anchor, punch-ins motivados, cortes
 e pausas removíveis, cards, chunks de legenda, mix de áudio, categoria e nome de
 saída.
 
-> **Pedido do painel do Estúdio.** Com `00-brief.yaml` de `origem: painel-estudio`, use o
+> **Pedido do painel do Editor Magnético Pro.** Com `00-brief.yaml` de `origem: painel-estudio`, use o
 > `layout` dele como padrão (`split` só onde 2–3 pessoas dividem o plano; fonte vertical
 > fica em `cover`). `autoframe: false` = crop reto no centro, sem seguir o locutor.
 

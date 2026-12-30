@@ -1,0 +1,117 @@
+<!doctype html><html><head><meta charset="utf-8"><title>A04 · Exemplos dos estilos (tela inicial)</title>
+<link rel="stylesheet" href="../motor/motor3d.css">
+<style>
+#world{position:absolute;inset:0}#vig{display:none}
+#fundo,.cam{position:absolute;inset:0}
+#fundo{background:radial-gradient(1000px 1100px at 50% 50%,#3d5212 0,#18220c 46%,#090b0a 80%)}
+.tx{position:absolute;left:0;width:1080px;font-family:Inter,sans-serif;letter-spacing:-.045em;line-height:.94;color:#eef1ea;white-space:nowrap;font-weight:600}
+.g{color:#cefa20;font-weight:800;letter-spacing:-.06em}
+.tx span{display:inline-block;will-change:transform,filter}
+.cart{position:absolute;border-radius:56px;background:linear-gradient(160deg,#1e2420,#111512);box-shadow:0 0 0 3px #323a33,0 60px 120px #000a;font-family:Inter,sans-serif;color:#eef1ea;overflow:hidden}
+#pes{position:absolute;left:0;top:0;width:1080px;height:1920px;transform-origin:50% 100%}#pes img{position:absolute;width:100%;height:100%;filter:drop-shadow(0 0 34px #cefa2045) contrast(1.03)}#luz{position:absolute;inset:0;mix-blend-mode:screen}
+#chao{position:absolute;left:0;right:0;bottom:0;height:420px;background:linear-gradient(transparent,#090b0a)}
+</style></head><body>
+<div id="stage"><div id="cena"><div id="world"></div></div></div>
+<script src="../motor/temas3d.js"></script>
+<script src="../motor/motor3d.js"></script>
+<script src="../motor/vendor/three-estudio.js"></script>
+<script src="../motor/cena3d.js"></script>
+<script>
+// Os 4 exemplos da tela inicial: o mesmo anúncio de exemplo (“Seu negócio no automático”) editado em cada estilo. ?estilo=so-motion|dinamica|podcast|dividida
+// Personagem: assets/img/personagem/<estilo>.png (864x1536, fundo transparente).
+{
+const EST=new URLSearchParams(location.search).get('estilo')||'dinamica',D=5;
+const k01=x=>Math.max(0,Math.min(1,x)),mix=(a,b,k)=>a+(b-a)*k,sai=k=>1-Math.pow(1-k01(k),4),vai=k=>{k=k01(k);return k<.5?4*k*k*k:1-Math.pow(-2*k+2,3)/2;};
+const el=(c,p,css,h='')=>{const d=document.createElement('div');d.className=c;d.style.cssText=css||'';d.innerHTML=h;p.append(d);return d;};
+const vis=(e,on)=>{e.style.visibility=on?'visible':'hidden';};
+// texto que entra letra por letra (gigante) ou palavra por palavra
+const texto=(p,s,css,gig)=>{const e=el('tx'+(gig?' g':''),p,css,(gig?[...s]:s.split(' ')).map(x=>`<span>${x===' '?'&nbsp;':x}${gig?'':'&nbsp;'}</span>`).join(''));e._g=gig;return e;};
+const mostra=(e,t,a,b,passo)=>{const on=t>=a&&t<b;vis(e,on);if(!on)return;const o=1-k01((t-b+.16)/.16);[...e.children].forEach((x,i)=>{const k=sai((t-a-i*(passo??(e._g?.035:.13)))/.42);x.style.opacity=(Math.min(1,k*1.4)*o).toFixed(3);x.style.transform=`translateY(${((1-k)*(e._g?.5:.28)).toFixed(3)}em)`;x.style.filter=k<.98||o<1?`blur(${((1-k)*18+(1-o)*14).toFixed(1)}px)`:'none';});};
+let P={};
+Studio.iniciar({tema:'marca-estudio',dur:D},C=>{
+  const w=document.getElementById('world');w.style.transform='none';el('',w).id='fundo';
+  const cam=P.cam=el('cam',w),T0=P.T0=el('cam',cam),A=P.A=el('cam',cam),B=P.B=el('cam',cam),F=P.F=el('cam',w,'z-index:9');
+  A.id='cA';if(EST==='dinamica')cam.append(A);
+  // celular 3D com o aplicativo do anúncio
+  const G=P.G=Cena3D({dentro:'cA',id:'glA',fov:26,z:1,exposicao:1.1}),T=G.THREE,AC=new T.Color('#cefa20'),ph=P.ph=new T.Group();G.scene.add(ph);
+  const metal=new T.MeshPhysicalMaterial({color:0x3a413c,metalness:1,roughness:.26,clearcoat:.6});ph.add(new T.Mesh(bloco(5.4,11.1,.92,.38,.12),metal));
+  const vd=new T.Mesh(placa(5.2,10.9,.82),new T.MeshPhysicalMaterial({color:0x050606,roughness:.06,clearcoat:1}));vd.position.z=.312;ph.add(vd);
+  const Z=P.Z=G.tela(1000,2140),tl=new T.Mesh(placa(5.0,10.7,.68),new T.MeshBasicMaterial({map:Z.tx,toneMapped:false}));tl.position.z=.316;ph.add(tl);
+  const br=G.tela(256,512);{const x=br.ctx,g=x.createLinearGradient(0,0,256,512);g.addColorStop(.4,'rgba(255,255,255,0)');g.addColorStop(.5,'rgba(255,255,255,.2)');g.addColorStop(.6,'rgba(255,255,255,0)');x.fillStyle=g;x.fillRect(0,0,256,512);br.atualizar();}
+  br.tx.wrapS=br.tx.wrapT=T.RepeatWrapping;P.br=br.tx;const rf=new T.Mesh(placa(5.0,10.7,.68),new T.MeshBasicMaterial({map:br.tx,transparent:true,blending:T.AdditiveBlending,depthWrite:false}));rf.position.z=.32;ph.add(rf);
+  const il=new T.Mesh(placa(1.3,.36,.18),new T.MeshBasicMaterial({color:0}));il.position.set(0,4.95,.322);ph.add(il);
+  const lz=(c,i,x,y,z)=>{const l=new T.PointLight(c,i,60,1.6);l.position.set(x,y,z);G.scene.add(l);},k=new T.DirectionalLight(0xffffff,1.5);k.position.set(-6,9,12);G.scene.add(k);lz(AC,260,7,4,-5);lz(AC,170,-7,-4,-4);
+  const rr=(x,a,b,c,d,r)=>{x.beginPath();x.roundRect(a,b,c,d,r);x.fill();};
+  // conversa atendida sozinha: p = quantas mensagens já chegaram
+  P.app=p=>{const x=Z.ctx;x.fillStyle='#0d110e';x.fillRect(0,0,1000,2140);x.fillStyle='#161c17';x.fillRect(0,0,1000,400);
+    x.fillStyle='#cefa20';x.beginPath();x.arc(130,280,62,0,7);x.fill();x.fillStyle='#0b0d08';x.beginPath();x.moveTo(112,245);x.lineTo(112,315);x.lineTo(166,280);x.fill();
+    x.textAlign='left';x.fillStyle='#eef1ea';x.font='800 78px Inter';x.fillText('Sua empresa',230,272);x.fillStyle='#cefa20';x.font='600 54px Inter';x.fillText('no automático',230,344);
+    [[60,480,720,'Tem horário','amanhã?',0],[240,790,700,'Tenho sim!','Às 15h?',1],[60,1100,460,'Fechado',null,0]].forEach(([a,b,c,l1,l2,m],i)=>{const q=sai(p-i);if(p<=i)return;x.save();x.globalAlpha=q;x.translate(0,(1-q)*90);x.fillStyle=m?'#cefa20':'#242c26';rr(x,a,b,c,l2?250:160,60);x.fillStyle=m?'#0b0d08':'#eef1ea';x.font=(m?700:600)+' 88px Inter';x.fillText(l1,a+54,b+108);if(l2)x.fillText(l2,a+54,b+206);x.restore();});
+    const q=sai(p-3);if(p>3){x.save();x.globalAlpha=q;x.translate(0,(1-q)*140);x.fillStyle='#eef1ea';rr(x,60,1350,880,560,70);x.fillStyle='#4c554d';x.font='600 70px Inter';x.fillText('Venda feita',124,1480);x.fillStyle='#0b0d08';x.font='800 190px Inter';x.fillText('R$ '+Math.round(180*sai((p-3)/1.2)),112,1680);x.fillStyle='#0b0d08';rr(x,124,1745,752,20,10);x.fillStyle='#8fb300';rr(x,124,1745,752*sai((p-3)/1.4),20,10);x.restore();}
+    Z.atualizar();};
+  // personagem: imagem recortada + luz que passa por cima
+  const url='../assets/img/personagem/'+EST+'.png',pes=P.pes=el('',B);pes.id='pes';if(EST==='dividida')pes.style.webkitMaskImage='linear-gradient(90deg,transparent,#000 7%,#000 93%,transparent)';const im=new Image();im.src=url;pes.append(im);const lu=P.lu=el('',pes);lu.id='luz';lu.style.webkitMask=`url(${url}) 0 0/100% 100%`;
+  const an=window.esperar;window.esperar=async()=>{await im.decode().catch(()=>{});await an();};
+  const X=P.X={};
+  const venda=(css,a,b)=>el('cart',F,css+';padding:40px 48px;display:flex;gap:36px;align-items:center;border-radius:60px',`<svg width="120" height="120" viewBox="0 0 24 24" style="flex:none"><circle cx="12" cy="12" r="12" fill="#cefa20"/><path d="M6.8 12.4l3.6 3.5 6.8-7.4" fill="none" stroke="#0b0d08" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg><div style="font-size:66px;font-weight:700;letter-spacing:-.04em;line-height:1.1">${a}<br><span style="color:#cefa20">${b}</span></div>`);
+  if(EST!=='so-motion')X.vc=el('',F,`position:absolute;left:50%;top:${EST==='dinamica'?1560:1735}px;padding:20px 46px 24px;border-radius:80px;background:#eef1ea;color:#0b0d08;font:700 74px/1 Inter;letter-spacing:-.04em;white-space:nowrap`,'você aqui');
+  if(EST==='so-motion'){
+    X.a=texto(F,'seu negócio','left:80px;top:640px;font-size:172px');X.b=texto(F,'no automático','left:74px;top:820px;font-size:156px',1);X.b.style.letterSpacing='-.065em';
+    X.v1=venda('left:40px;top:300px','Nova venda','+ R$ 180');X.v2=venda('right:40px;top:1400px','Agendado','amanhã, 15h');
+    X.c=texto(F,'vende 24h','left:0;top:130px;font-size:226px;text-align:center',1);
+  }
+  if(EST==='dinamica'){
+    X.a=texto(T0,'seu negócio','left:80px;top:190px;font-size:124px');X.b=texto(T0,'vende','left:44px;top:300px;font-size:376px',1);
+    X.c=texto(F,'sozinho','left:0;top:1430px;font-size:290px;text-align:center;text-shadow:0 10px 60px #000',1);
+    X.d=texto(T0,'aberto','left:80px;top:190px;font-size:124px');X.e=texto(T0,'24h','left:150px;top:270px;font-size:480px',1);
+    X.f=texto(F,'comece já','left:0;top:190px;font-size:222px;text-align:center',1);
+    X.p1=venda('left:60px;top:1420px','Nova venda','+ R$ 180');
+  }
+  if(EST==='podcast'){
+    X.cd=el('cart',F,'left:110px;top:120px;width:860px;height:480px');X.cd.append(A);A.style.inset='-720px 0 0 -110px';A.style.width='1080px';A.style.height='1920px';
+    X.l=[['meu negócio',.12,1.35],['roda no',1.35,2.15],['automático',2.15,3.45],['todo dia',3.5,4.85]].map(([s,a,b],i)=>[texto(F,s,'left:0;top:1500px;font-size:180px;font-weight:700;text-align:center;text-shadow:0 8px 40px #000,0 0 90px #000'+(i===2?';color:#cefa20;font-weight:800':'')),a,b]);
+  }
+  if(EST==='dividida'){
+    A.style.cssText='position:absolute;left:0;top:0;width:1080px;height:930px;overflow:hidden;-webkit-mask-image:linear-gradient(#000 86%,transparent)';G.canvas.style.top='-490px';
+    X.ls=el('',F,'position:absolute;left:110px;top:140px;width:860px');['atende','agenda','vende'].forEach(s=>el('cart',X.ls,'position:relative;height:210px;margin-bottom:34px;display:flex;align-items:center;gap:44px;padding:0 50px;font-size:120px;font-weight:700;letter-spacing:-.045em',`<svg width="110" height="110" viewBox="0 0 24 24"><circle cx="12" cy="12" r="12" fill="#cefa20"/><path d="M6.8 12.4l3.6 3.5 6.8-7.4" fill="none" stroke="#0b0d08" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" pathLength="1" stroke-dasharray="1"/></svg>${s}`));
+    X.n=texto(F,'24h','left:0;top:210px;font-size:540px;text-align:center',1);
+    X.t=[['seu negócio',.1,1.6],['no automático',1.7,3.3],['todo dia',3.4,4.85]].map(([s,a,b])=>[texto(F,s,'left:0;top:925px;font-size:132px;text-align:center;font-weight:700;text-shadow:0 0 50px #000'),a,b]);
+    const ch=el('',B,'position:absolute;left:0;right:0;bottom:0;height:300px;background:linear-gradient(transparent,#090b0a)');
+  }else if(EST!=='so-motion')el('',B).id='chao';
+},(t,C)=>{
+  const {G,X}=P,w=t/D*Math.PI*2;
+  const cel=(p,az,dist,y,e,rz=0)=>{P.app(p);P.br.offset.x=-t*.5+.6;P.ph.rotation.z=rz;P.ph.position.y=.12*Math.sin(w*2);G.orbita([0,y,0],dist,az,e);G.render();};
+  // personagem vivo: flutua, respira e inclina (voltas inteiras em 5 s)
+  const gente=(x,y,s)=>{const r=.006*Math.sin(w*4);P.pes.style.transform=`translate(${(x+7*Math.sin(w+.6)).toFixed(2)}px,${(y+9*Math.sin(w*2)).toFixed(2)}px) rotate(${(.8*Math.sin(w*1+1.2)+.35*Math.sin(w*5)).toFixed(3)}deg) scale(${(s*(1-r*.4)).toFixed(4)},${(s*(1+r)).toFixed(4)})`;
+    const q=-40+180*((t/D*1.5)%1);P.lu.style.background=`linear-gradient(105deg,transparent ${(q-16).toFixed(1)}%,rgba(225,255,140,.2) ${q.toFixed(1)}%,transparent ${(q+16).toFixed(1)}%)`;};
+  const entra=(e,t,a,b,dx,dy,r)=>{const k=sai((t-a)/.5),o=1-k01((t-b+.18)/.18);vis(e,t>=a&&t<b);e.style.opacity=(k01(k*1.6)*o).toFixed(3);e.style.transform=`perspective(1600px) translate(${((1-k)*dx).toFixed(1)}px,${((1-k)*dy+9*Math.sin(w*2+dx)).toFixed(1)}px) rotate(${(r*k).toFixed(2)}deg) rotateY(${((1-k)*(dx<0?-50:50)).toFixed(1)}deg)`;e.style.filter=k<.98?`blur(${(14*(1-k)).toFixed(1)}px)`:'none';};
+  if(X.vc){const f=EST==='dinamica'?1.45:4.8,k=sai((t-.5)/.45)*(1-k01((t-f+.15)/.15));X.vc.style.opacity=k01(k*1.4);X.vc.style.transform=`translate(-50%,${((1-k)*70).toFixed(1)}px) scale(${(.9+.1*k).toFixed(3)})`;}
+  if(EST==='so-motion'){
+    mostra(X.a,t,.05,1.5);mostra(X.b,t,.38,1.55);
+    const k=sai((t-1.3)/.9),f=1-k01((t-4.75)/.22);P.A.style.opacity=(k01((t-1.3)/.2)*f).toFixed(3);P.A.style.filter=k<.97?`blur(${(16*(1-k)).toFixed(1)}px)`:'none';
+    const z=vai((t-3.55)/.5);cel((t-1.6)/.45,mix(mix(-85,-20,k)+11*(t-1.4),16,z),mix(mix(16,30,k),49,z),mix(0,-1.9,z),mix(18,5,k),mix(.12,-.05,k));
+    entra(X.v1,t,2.15,3.7,-420,60,-5);entra(X.v2,t,2.6,3.7,420,60,4);mostra(X.c,t,3.7,4.85);
+    vis(P.B,t>3.55);P.B.style.opacity=(k01((t-3.6)/.2)*f).toFixed(3);gente(0,mix(1700,710,sai((t-3.6)/.6)),.8);
+  }
+  if(EST==='dinamica'){
+    const c1=1.6,c2=2.7,c3=3.95,pes=t<c1||(t>=c2&&t<c3);vis(P.B,pes);P.B.style.opacity=t<c1?k01(t/.18):1;P.A.style.opacity=pes?0:(t>=c3?1-k01((t-4.8)/.2):1);gente(0,420,1);
+    let z=1;if(t<c1)z=mix(1.32,1,vai((t-.32)/.4))+.03*k01((t-.8)/.8)+1.5*Math.pow(k01((t-c1+.2)/.2),3);else if(t>=c2&&t<c3)z=1.1+.05*(t-c2)+.5*Math.pow(1-k01((t-c2)/.2),3);else if(t<c2)z=1+.55*Math.pow(1-k01((t-c1)/.28),3);
+    P.cam.style.transform=`scale(${z.toFixed(4)})`;P.cam.style.transformOrigin='50% 46%';const bl=Math.max(k01((t-c1+.18)/.18)*(t<c1),(1-k01((t-c1)/.22))*(t>=c1&&t<c2));P.cam.style.filter=bl>.02?`blur(${(18*bl).toFixed(1)}px)`:'none';
+    mostra(X.a,t,.08,c1);mostra(X.b,t,.4,c1);mostra(X.c,t,c1+.2,c2);mostra(X.d,t,c2+.02,c3);mostra(X.e,t,c2+.16,c3);mostra(X.f,t,c3+.08,4.95);
+    if(!pes)t<c2?cel(1.2+(t-c1)*1.2,-30+20*(t-c1),17-2*(t-c1),1.2,8,.1):cel(5,26-16*(t-c3),31-1.5*(t-c3),1.6,6,-.05);else G.render();
+    entra(X.p1,t,c2+.4,c3,-420,60,-4);
+  }
+  if(EST==='podcast'){
+    P.cam.style.transform=`scale(${(1.03+.03*Math.sin(w-1.57)).toFixed(4)})`;P.cam.style.transformOrigin='58% 62%';gente(-50,440,1.12);P.B.style.opacity=1;
+    const k=sai((t-1.0)/.55)*(1-vai((t-4.3)/.45));X.cd.style.opacity=k01(k*1.5);X.cd.style.transform=`perspective(1800px) translateY(${((1-k)*-260).toFixed(1)}px) rotateX(${((1-k)*-40).toFixed(1)}deg) scale(${(.86+.14*k).toFixed(3)})`;
+    cel((t-.9)/.55,-26+9*t,22-.4*t,mix(1.3,-1.9,vai((t-2.5)/.8)),6,.06);X.l.forEach(([e,a,b])=>mostra(e,t,a,b,.09));
+  }
+  if(EST==='dividida'){
+    gente(0,425,.72);P.B.style.clipPath='inset(925px 0 0 0)';
+    const a=1-vai((t-1.5)/.4),z=vai((t-4.72)/.28);P.A.style.opacity=Math.max(a,z).toFixed(3);P.A.style.transform=`translateX(${(-1080*(1-a)*(z>0?0:1)).toFixed(1)}px)`;cel(z>0?.01:.4+t/.42,-20+(z>0?0:14*t),20,z>0?1.4:mix(1.4,-1.2,vai((t-.7)/.7)),6,.05);
+    vis(X.ls,t>1.5&&t<3.5);X.ls.style.transform=`translateX(${(-1080*vai((t-3.15)/.35)).toFixed(1)}px)`;[...X.ls.children].forEach((e,i)=>{const k=sai((t-1.6-i*.3)/.5);e.style.opacity=k01(k*1.5);e.style.transform=`translateX(${((1-k)*420).toFixed(1)}px)`;e.querySelector('path').style.strokeDashoffset=1-sai((t-1.95-i*.3)/.4);});
+    mostra(X.n,t,3.35,4.85);X.t.forEach(([e,a,b])=>mostra(e,t,a,b,.1));
+  }
+});
+}
+</script></body></html>

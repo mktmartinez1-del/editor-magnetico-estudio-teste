@@ -4,7 +4,12 @@
   python3 status.py <id> "Transcrevendo a sua fala…"          etapa atual
   python3 status.py <id> --pronto <video.mp4> "legenda…"       vídeo pronto (copia para ~/Constancy-Videos/exportacao)
   python3 status.py <id> --entrega <pasta_entrega>             vídeo pronto + capa, legenda e revisão (pasta <video>_entrega)
+  python3 status.py <id> --pergunta "Quais cores você quer?"   a tela avisa que há uma pergunta no chat do Claude (o próximo status comum tira o aviso)
   python3 status.py <id> --erro "o que aconteceu, em palavras simples"
+  python3 status.py <id> --estilo <estilo.json>                o "Estilo entendido" da referência, para a pessoa aprovar no painel
+      estilo.json = {"resumo": "...", "ritmo": "...", "cortes": "...", "legenda": "...", "cores_texto": "de onde vêm as cores (marca / escolha)",
+                     "motion": "...", "enquadramento": "...", "quadros": "<png da folha de contato, opcional>"}
+      depois: python3 esperar_aprovacao.py <id>  (espera o botão Aprovar)
 <id> pode ser "ultimo" (o pedido mais recente)."""
 import glob, json, os, shutil, sys
 
@@ -55,11 +60,27 @@ elif a[1] == '--entrega':
         'capa_feed': rel + '/capa-feed.png' if os.path.isfile(os.path.join(p, 'capa-feed.png')) else '',
         'revisao': ler('revisao.md'), 'criticos': rv.get('criticos', []),
         'atencao': sum(1 for k, _ in itens if k == 'ATENÇÃO'), 'ok': sum(1 for k, _ in itens if k == 'OK')})
+elif a[1] == '--estilo':
+    e = json.load(open(a[2], encoding='utf-8')) if len(a) > 2 and os.path.isfile(a[2]) else None
+    if not isinstance(e, dict):
+        sys.exit('passe o estilo.json')
+    e.pop('cores', None)  # cores da referência nunca: o vídeo usa as cores da pessoa
+    q = e.get('quadros')
+    if q and os.path.isfile(q):  # a folha de contato vai para a pasta das prévias do painel
+        extra = os.path.join(PEDIDOS, 'extra'); os.makedirs(extra, exist_ok=True)
+        dst = os.path.join(extra, d['id'] + '-referencia.jpg'); shutil.copy2(q, dst); e['quadros'] = os.path.basename(dst)
+    else:
+        e.pop('quadros', None)
+    e['aprovado'] = False
+    d.update(estado='aprovar', estilo_ref=e, etapa='Entendi o estilo da referência. Confira e aprove para eu editar.')
+elif a[1] == '--pergunta':
+    d.update(estado='pergunta', pergunta=a[2] if len(a) > 2 else 'Tenho uma pergunta para você')
 elif a[1] == '--erro':
     d.update(estado='erro', etapa=a[2] if len(a) > 2 else 'Algo deu errado na edição.')
 else:
     d['etapa'] = a[1]
-    if d.get('estado') == 'novo':
+    d.pop('pergunta', None)
+    if d.get('estado') in ('novo', 'pergunta'):
         d['estado'] = 'editando'
 tmp = f + '.tmp'
 json.dump(d, open(tmp, 'w', encoding='utf-8'), ensure_ascii=False, indent=1); os.replace(tmp, f)

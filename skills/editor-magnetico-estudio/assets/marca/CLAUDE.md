@@ -1,4 +1,4 @@
-# Editor Magnético Estúdio
+# Editor Magnético Pro
 
 Use estes arquivos como identidade da versão premium. Preserve os acentos, as proporções e as margens de cada arquivo. O lettering está em contornos.
 

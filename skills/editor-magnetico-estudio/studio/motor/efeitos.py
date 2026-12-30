@@ -1,4 +1,4 @@
-"""Editor Magnético Estúdio · efeitos na pessoa.
+"""Editor Magnético Pro · efeitos na pessoa.
 Aplica efeitos no próprio vídeo da pessoa (não só motion por cima), nos segundos certos.
 Roda num Python com cv2, numpy e PIL (o compor.py escolhe: rvm-env ou o ambiente dos cortes automáticos):  <python> efeitos.py blocos.json [saida.mp4]
 
@@ -20,7 +20,7 @@ from PIL import Image, ImageDraw, ImageFont
 AQUI = pathlib.Path(__file__).resolve().parent
 FONTE = AQUI.parent.parent / 'assets/fonts/Manrope.ttf'
 SERIFA = AQUI.parent.parent / 'assets/fonts/InstrumentSerif-Italic.ttf'
-TEMAS = {  # cor de destaque por tema do Estúdio
+TEMAS = {  # cor de destaque por tema do Editor Magnético Pro
     'claro-laranja': (255, 121, 0), 'areia-dourado': (226, 182, 92), 'escuro-laranja': (255, 121, 0), 'neon-azul': (111, 168, 255),
     'cinema-vermelho': (227, 18, 27), 'monocromatico': (240, 240, 240), 'aurora-roxo': (192, 38, 255), 'marca-estudio': (206, 250, 32)}
 SEGURO = dict(topo=250, base=1920 - 420, dir=1080 - 160, esq=60)  # zonas seguras do Instagram

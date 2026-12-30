@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Editor do Estúdio · abre no navegador tudo que foi feito no vídeo (motions, frases, legenda, tela cheia, cliques)
+"""Editor Magnético Pro (ajustes) · abre no navegador tudo que foi feito no vídeo (motions, frases, legenda, tela cheia, cliques)
 para a pessoa mexer de um jeito simples, e gera o vídeo final sem precisar do chat.
 
 Uso:  python3 servir.py <pasta-do-projeto> [--porta 8765] [--sem-abrir]
@@ -168,7 +168,7 @@ for porta in range(PORTA, PORTA + 20):
     except OSError:
         continue
 url = f'http://localhost:{porta}/'
-print(f'Editor do Estúdio aberto em {url}  (Ctrl+C para fechar)', flush=True)
+print(f'Editor Magnético Pro (ajustes) aberto em {url}  (Ctrl+C para fechar)', flush=True)
 if '--sem-abrir' not in args:
     threading.Timer(.6, lambda: webbrowser.open(url)).start()
 srv.serve_forever()

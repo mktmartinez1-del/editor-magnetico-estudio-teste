@@ -1,0 +1,50 @@
+<!doctype html><html><head><meta charset="utf-8"><title>M40 · Mapa com alfinete</title>
+<link rel="stylesheet" href="../motor/motor3d.css">
+<style>
+#mp{position:absolute;left:-540px;top:-520px;width:1080px;height:1040px;overflow:visible}
+#ct{stroke-linejoin:round;stroke-linecap:round}
+#pinw{position:absolute;left:0;top:0;width:0;height:0}
+#pin{position:absolute;left:-52px;top:-132px;width:104px;height:132px;transform-origin:50% 100%}
+#rt{position:absolute;left:0;top:26px;transform:translateX(-50%);white-space:nowrap;padding:12px 26px;border-radius:999px;background:var(--card);border:1px solid var(--cardline);box-shadow:var(--cardsh);font-size:34px;font-weight:700;letter-spacing:-.02em;color:var(--ink)}
+.an{position:absolute;left:-90px;top:-34px;width:180px;height:68px;border-radius:50%;border:4px solid var(--ac)}
+</style></head><body>
+<div id="stage"><div id="cena"><div id="world"><div class="obj" id="o">
+  <div id="cam" style="position:absolute;left:0;top:0;width:0;height:0"><svg id="mp" viewBox="0 0 1080 1040"><path id="fl"/><g id="ln"></g><path id="ct"/></svg>
+    <div id="pinw"><div class="an" id="a1"></div><div class="an" id="a2"></div>
+      <svg id="pin" viewBox="0 0 104 132"><path d="M52 130C22 92 6 74 6 50a46 46 0 0 1 92 0c0 24-16 42-46 80z" style="fill:var(--ac)"/><circle cx="52" cy="49" r="18" style="fill:var(--bg)"/></svg>
+      <div id="rt"></div></div></div>
+</div></div></div></div>
+<script src="../motor/temas3d.js"></script>
+<script src="../motor/motor3d.js"></script>
+<script src="../motor/mapas.js"></script>
+<script>
+// Prova de lugar: o contorno do país se desenha, o alfinete cai na cidade no segundo em que ela é dita (tPin) e a câmera chega perto.
+// lugar = chave de motor/mapas.js (orlando, sao paulo...); ou regiao + lat + lon + rotulo. rotulo vazio = sem etiqueta.
+const PADRAO={tema:'marca-estudio',dur:4,lugar:'orlando',regiao:'',lat:null,lon:null,rotulo:null,tPin:.9,zoom:1.55};
+const nk=s=>String(s).normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase().trim();
+let PX=[540,520],L=1;
+Studio.iniciar(PADRAO,C=>{
+  const cd=MAPAS.cidades[nk(C.lugar)]||[],rg=MAPAS.regioes[C.regiao||cd[1]||'brasil'],lat=C.lat??cd[2],lon=C.lon??cd[3];
+  const xs=rg.contorno.map(p=>p[0]),ys=rg.contorno.map(p=>p[1]),x0=Math.min(...xs),x1=Math.max(...xs),y0=Math.min(...ys),y1=Math.max(...ys);
+  const cs=Math.cos((y0+y1)/2*Math.PI/180),k=Math.min(960/((x1-x0)*cs),900/(y1-y0)),pj=([a,b])=>[540+(a-(x0+x1)/2)*cs*k,520-(b-(y0+y1)/2)*k];
+  const d=(P,f)=>'M'+P.map(p=>pj(p).map(v=>v.toFixed(1)).join(' ')).join('L')+(f?'Z':'');
+  $('fl').setAttribute('d',d(rg.contorno,1));$('ct').setAttribute('d',d(rg.contorno,1));$('ln').innerHTML=rg.linhas.map(l=>`<path d="${d(l)}"/>`).join('');
+  $('fl').style.fill='color-mix(in srgb,var(--ac) 20%,var(--card))';$('ct').style.cssText='fill:none;stroke:var(--ac);stroke-width:5;filter:drop-shadow(0 0 14px var(--acglow))';
+  $('ln').style.cssText='fill:none;stroke:color-mix(in srgb,var(--ink) 34%,transparent);stroke-width:2';
+  L=$('ct').getTotalLength();PX=pj([lon,lat]);
+  $('pinw').style.transform=`translate(${(PX[0]-540).toFixed(1)}px,${(PX[1]-520).toFixed(1)}px)`;
+  $('rt').textContent=C.rotulo??cd[0]??'';if(!$('rt').textContent)$('rt').style.display='none';
+},(t,C)=>{
+  const D=C.dur,a=t-C.tPin,z=lerp(1,C.zoom,e5(cl((a+.35)/1.0)))+.06*cl(t/D),dx=PX[0]-540,dy=PX[1]-520,kz=.8*e5(cl((a+.35)/1.0));
+  // a câmera chega perto do alfinete e deixa ele no meio da tela
+  $('cam').style.transform=`translate(${(-dx*z*kz).toFixed(1)}px,${(-dy*z*kz+30*kz).toFixed(1)}px) scale(${z.toFixed(4)})`;
+  $('o').style.transform=TR([0,20,0,lerp(26,10,e5(cl(t/1.1))),lerp(-9,3,cl(t/D)),0,1]);
+  const u=e3(cl(t/.75));$('ct').style.strokeDasharray=L;$('ct').style.strokeDashoffset=(L*(1-u)).toFixed(1);
+  $('fl').style.opacity=cl((t-.3)/.4).toFixed(3);$('ln').style.opacity=cl((t-.5)/.4).toFixed(3);
+  const q=1/z*1.25,cai=e3(cl((a+.16)/.16)),am=a>0?1-.22*Math.exp(-a*9)*Math.cos(a*26):1;
+  $('pin').style.transform=`translateY(${((1-cai)*-520).toFixed(1)}px) scale(${(q*(2-am)).toFixed(4)},${(q*am).toFixed(4)})`;$('pin').style.opacity=cl((a+.16)/.06).toFixed(3);
+  for(const[i,id]of['a1','a2'].entries()){const r=cl((a-i*.28)/1.0);$(id).style.transform=`scale(${(q*(.2+1.5*eo(r))).toFixed(3)})`;$(id).style.opacity=(a>i*.28?(1-r):0).toFixed(3);}
+  const b=sp(a-.16,20,.7);$('rt').style.transform=`translateX(-50%) scale(${(q*Math.max(0,b)).toFixed(4)})`;$('rt').style.transformOrigin='50% 0';$('rt').style.opacity=cl((a-.16)/.1).toFixed(3);
+  fundo(t,{dof:0,glow:.55});
+},4);
+</script></body></html>

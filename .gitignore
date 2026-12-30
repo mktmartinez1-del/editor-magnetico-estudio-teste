@@ -5,3 +5,4 @@ node_modules/
 # peças geradas por projetos locais (têm caminhos do computador de quem gerou)
 skills/editor-magnetico-estudio/studio/templates/ad-*.html
 skills/editor-magnetico-estudio/studio/exemplos-reels/*.html
+skills/editor-magnetico-estudio/studio/templates/_*.html

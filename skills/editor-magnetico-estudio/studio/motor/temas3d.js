@@ -8,7 +8,7 @@ window.TEMAS3D = {
   bez:'linear-gradient(140deg,#5a5a5e 0%,#1a1a1d 18%,#0a0a0c 50%,#262629 78%,#6a6a70 100%)', bezline:'rgba(255,255,255,.08)', devsh:'0 80px 160px rgba(0,0,0,.75)',
   scr:'#0C0C0E', scrInk:'#F2F2EE', tap:'rgba(242,242,238,.85)', capbg:'rgba(20,21,24,.92)', capink:'#F2F2EE',
   glowA:'#F2C81B', glowB:'#7A6410', glowOp:.22},
- 'marca-estudio': {nome:'Marca Estúdio (oficial)', claro:false, fonte:"Inter,Arial,Helvetica,sans-serif",
+ 'marca-estudio': {nome:'Marca Editor Magnético Pro (oficial)', claro:false, fonte:"Inter,Arial,Helvetica,sans-serif",
   bg:'#090B0A', bg2:'#111412', dot:'rgba(231,233,236,.05)', vig:'rgba(0,0,0,.78)', ink:'#E7E9EC', sub:'#A4AAB2',
   ac:'#CEFA20', ac2:'#DDFB66', acglow:'rgba(206,250,32,.45)', onac:'#090B0A',
   card:'#151917', cardsh:'0 60px 140px rgba(0,0,0,.6)', cardline:'rgba(231,233,236,.08)', chip:'#1C211E',

@@ -1,5 +1,5 @@
-"""Editor Magnético Estúdio · imagens de apoio grátis (B-roll) do Pexels e do Pixabay.
-Ambos liberam uso comercial. O Pexels parou de emitir chaves novas (dez/2026); o Estúdio usa o Pixabay com a chave do produto.
+"""Editor Magnético Pro · imagens de apoio grátis (B-roll) do Pexels e do Pixabay.
+Ambos liberam uso comercial. O Pexels parou de emitir chaves novas (dez/2026); o Editor Magnético Pro usa o Pixabay com a chave do produto.
 
 uso:
   (sem chave: use uma chave grátis sua do Pixabay, em pixabay.com/api/docs, com o comando "chave" abaixo)
@@ -16,7 +16,7 @@ Busque em inglês (os acervos acham muito mais): "coffee shop barista", "miami a
 """
 import json, os, re, sys, pathlib, subprocess, urllib.request, urllib.parse, html
 CH = pathlib.Path.home() / 'Constancy-Videos/chaves.json'          # chave própria do aluno (opcional)
-PRODUTO = pathlib.Path(__file__).resolve().parent.parent / 'chaves-estudio.json'   # chave do Estúdio, já vem no pacote
+PRODUTO = pathlib.Path(__file__).resolve().parent.parent / 'chaves-estudio.json'   # chave do Editor Magnético Pro, já vem no pacote
 CACHE = pathlib.Path.home() / 'Constancy-Videos/.cache-broll'        # o Pixabay pede para guardar cada busca por 24 h
 UA = {'User-Agent': 'EditorMagneticoEstudio/1.0'}
 e = html.escape
@@ -117,7 +117,7 @@ def main():
         print('chave guardada:', a[1].lower()); return
     if a[0] == 'chave-estudio' and len(a) == 3:
         k = json.loads(PRODUTO.read_text()) if PRODUTO.exists() else {}
-        k[a[1].lower()] = a[2].strip(); PRODUTO.write_text(json.dumps(k, indent=1)); print('chave do Estúdio guardada:', a[1].lower()); return
+        k[a[1].lower()] = a[2].strip(); PRODUTO.write_text(json.dumps(k, indent=1)); print('chave do Editor Magnético Pro guardada:', a[1].lower()); return
     if a[0] == 'status':
         k = chaves(); print('chaves:', ', '.join(k) if k else 'nenhuma'); return
     if a[0] == 'buscar' and len(a) >= 2:

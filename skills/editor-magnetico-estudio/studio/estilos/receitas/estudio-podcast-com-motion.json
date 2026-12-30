@@ -1,0 +1,105 @@
+{
+ "id": "estudio-podcast-com-motion",
+ "nome": "Podcast com motion",
+ "tags": [
+  "podcast",
+  "motion",
+  "pessoa",
+  "B-roll",
+  "conversa"
+ ],
+ "usar_quando": "pessoa falando para a câmera, opinião, história, venda, conexão",
+ "origem": "Editor Magnético Pro",
+ "ritmo": {
+  "cortes_por_minuto": 12.8,
+  "plano_medio_s": 3.74,
+  "plano_mediano_s": 3.0,
+  "plano_curto_s": 0.11,
+  "plano_longo_s": 9.83,
+  "cortes_nos_3s": 0
+ },
+ "gancho": "Pessoa em tela cheia com um letreiro curto da promessa no topo; primeiro motion em cartão perto dos 2 s.",
+ "legenda": {
+  "resumo": "uma a três palavras por vez, no peito da pessoa",
+  "palavras_por_vez": 2.3,
+  "altura": 0.54,
+  "tamanho": 0.038,
+  "caixa": "alta",
+  "peso": "extra negrito",
+  "destaque": "uma palavra por vez na cor de destaque"
+ },
+ "enquadramento": {
+  "resumo": "pessoa em tela cheia, rosto bem perto",
+  "zoom": "suave, alternando a cada frase"
+ },
+ "motion": {
+  "tipos": [
+   "cartão sobre o vídeo",
+   "motion em tela cheia",
+   "letreiro com palavra em destaque"
+  ],
+  "densidade": "média, nos momentos fortes"
+ },
+ "transicoes": "motion entra e sai no ritmo da frase; zoom suave na pessoa",
+ "broll": "sim, em tela cheia ou cartão, quando ilustra a frase",
+ "energia": "próxima e dinâmica",
+ "som": {
+  "volume_lufs": -13.8,
+  "musica": "sem música no exemplo; opcional, sempre abaixo da voz"
+ },
+ "como_fazer": {
+  "estilo": "podcast",
+  "motions": [
+   "m03",
+   "m11",
+   "m12",
+   "m36"
+  ],
+  "roteiro": {
+   "zoom": "suave"
+  },
+  "passos": "Alternar cartão e tela cheia, com letreiros nas palavras-chave e respiros só com a pessoa."
+ },
+ "cores_e_fontes": "Cores e fontes vêm da marca ou da escolha da pessoa, nunca da referência.",
+ "medidas": {
+  "plano_medio": 3.74,
+  "movimento": 14.37,
+  "palavras_por_vez": 2.3,
+  "legenda_y": 0.54,
+  "legenda_tam": 0.038,
+  "rosto_em": 0.75,
+  "rosto_tam": 0.28,
+  "rosto_y": 0.56,
+  "texto_em": 1.0
+ },
+ "o_que_importa": {
+  "peso_extra": [],
+  "pesos": {}
+ },
+ "som_design": {
+  "ouvido": true,
+  "nota": "Sons do próprio Editor Magnético Pro.",
+  "eventos": [
+   {
+    "quando": "cada motion entra",
+    "som": "clique"
+   }
+  ]
+ },
+ "camera": [
+  {
+   "movimento": "suave, alternando a cada frase",
+   "no_estudio": "já é assim"
+  }
+ ],
+ "tipografia": {
+  "carater": "a do tema escolhido",
+  "uso": "Só quando a pessoa deixa a escolha com o Claude. Com marca ou fonte escolhida, usar a da pessoa."
+ },
+ "motor": {
+  "pronto": [
+   "tudo: é um dos 3 estilos do Editor Magnético Pro"
+  ],
+  "falta": []
+ }
+}

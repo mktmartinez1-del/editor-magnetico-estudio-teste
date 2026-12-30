@@ -1,361 +1,174 @@
 <!doctype html>
 <html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Editor Magnético Estúdio</title>
+<title>Editor Magnético Pro</title>
+<link rel="icon" href="/marca/icone-principal.svg">
 <style>
 @font-face{font-family:Inter;src:url(/fonte/Inter.ttf);font-weight:100 900}
-:root{--bg:#090B0A;--c1:#111412;--c2:#171a18;--ln:#262b28;--tx:#E7E9EC;--sub:#A4AAB2;--ac:#CEFA20;--er:#FF6B5E}
-*{box-sizing:border-box}
-html,body{margin:0;background:var(--bg);color:var(--tx);font-family:Inter,Arial,sans-serif;-webkit-font-smoothing:antialiased}
-button,input,textarea{font:inherit;color:inherit}
-header{display:flex;align-items:center;justify-content:center;padding:28px 20px 8px}
-header img{width:260px;height:auto}
-main{max-width:880px;margin:0 auto;padding:12px 20px 80px}
-h1{font-weight:800;font-size:34px;letter-spacing:-.03em;margin:28px 0 6px;text-align:center}
-.lead{color:var(--sub);text-align:center;margin:0 0 26px;font-size:17px}
-.passo{display:none}.passo.on{display:block}
-/* passo 1 */
-#zona{border:2px dashed var(--ln);border-radius:28px;background:var(--c1);min-height:330px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;cursor:pointer;transition:border-color .2s,background .2s;padding:30px;text-align:center}
-#zona:hover,#zona.sobre{border-color:var(--ac);background:#131711}
-#zona .ic{width:78px;height:78px;border-radius:50%;background:var(--c2);display:flex;align-items:center;justify-content:center}
-#zona b{font-size:22px;font-weight:800}
-#zona span{color:var(--sub)}
-.prog{width:100%;max-width:460px;height:10px;border-radius:9px;background:var(--c2);overflow:hidden;display:none}
-.prog i{display:block;height:100%;width:0;background:var(--ac);border-radius:9px;transition:width .2s}
-/* passo 2 */
-.enviado{display:flex;align-items:center;gap:12px;justify-content:center;color:var(--sub);margin:-10px 0 18px;font-size:15px}
-.enviado em{font-style:normal;color:var(--tx);font-weight:600}
-.enviado button{background:none;border:0;color:var(--ac);cursor:pointer;font-weight:600;padding:0}
-.grade{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:14px}
-.cartao{position:relative;background:var(--c1);border:2px solid var(--ln);border-radius:22px;overflow:hidden;cursor:pointer;text-align:left;padding:0;transition:border-color .15s,transform .15s}
-.cartao:hover{transform:translateY(-2px)}
-.cartao.sel{border-color:var(--ac)}
-.cartao video{display:block;width:100%;aspect-ratio:9/12;object-fit:cover;background:#000}
-.cartao div{padding:12px 14px 14px}
-.cartao b{display:block;font-weight:800;font-size:16px}
-.cartao small{color:var(--sub);font-size:13px;line-height:1.35;display:block;margin-top:4px}
-.selo{position:absolute;top:10px;left:10px;background:var(--ac);color:var(--bg);font-weight:800;font-size:12px;padding:5px 10px;border-radius:99px}
-.cartao .ok{position:absolute;top:10px;right:10px;width:28px;height:28px;border-radius:50%;background:var(--ac);color:var(--bg);display:none;align-items:center;justify-content:center;font-weight:900}
-.cartao.sel .ok{display:flex}
-h2{font-size:20px;font-weight:800;margin:34px 0 12px;letter-spacing:-.02em}
-h2 small{font-weight:400;color:var(--sub);font-size:15px;margin-left:6px}
-.opcoes{display:flex;gap:10px;flex-wrap:wrap}
-.op{background:var(--c1);border:2px solid var(--ln);border-radius:16px;padding:12px 16px;cursor:pointer;text-align:left;min-width:170px;flex:1}
-.op b{display:block;font-weight:700}.op small{color:var(--sub);font-size:13px}
-.op.sel{border-color:var(--ac)}
-input[type=text],textarea{width:100%;background:var(--c1);border:2px solid var(--ln);border-radius:16px;padding:14px 16px;outline:none;font-size:16px}
-input[type=text]:focus,textarea:focus{border-color:var(--ac)}
-textarea{min-height:96px;resize:vertical}
-.musica{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
-.btn2{background:var(--c2);border:2px solid var(--ln);border-radius:14px;padding:11px 16px;cursor:pointer;font-weight:600}
-.btn2:hover{border-color:var(--sub)}
-.musica span{color:var(--sub);font-size:14px}
-.principal{display:block;width:100%;margin-top:34px;background:var(--ac);color:var(--bg);border:0;border-radius:18px;padding:20px;font-size:19px;font-weight:800;cursor:pointer}
-.principal:disabled{opacity:.5;cursor:default}
-.aviso{color:var(--er);text-align:center;margin-top:12px;min-height:20px}
-/* cinema */
-#cine{display:none}#cine.on{display:block}
-.recs{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:14px}
-.ce{background:var(--c1);border:2px solid var(--ln);border-radius:18px;overflow:hidden;cursor:pointer;text-align:left;padding:0;position:relative}
-.ce.sel{border-color:var(--ac)}
-.ce img{display:block;width:100%;aspect-ratio:16/9;object-fit:cover;background:#000}
-.ce div{padding:10px 12px 12px}.ce b{display:block;font-weight:800;font-size:15px}.ce small{color:var(--sub);font-size:13px;line-height:1.35;display:block;margin-top:3px}
-.ce .ok{position:absolute;top:8px;right:8px;width:26px;height:26px;border-radius:50%;background:var(--ac);color:var(--bg);display:none;align-items:center;justify-content:center;font-weight:900}
-.ce.sel .ok{display:flex}
-.ce .selo{top:8px;left:8px}
-.todos{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:10px}
-.todos .ce b{font-size:13px}.todos .ce div{padding:7px 9px 9px}
-.cat{color:var(--sub);font-size:13px;font-weight:700;text-transform:uppercase;letter-spacing:.06em;margin:22px 0 8px}
-#busca{margin-bottom:6px}
-.galeria{color:var(--ac);font-weight:600;text-decoration:none;font-size:14px}
-/* passo 3 */
-.trab{background:var(--c1);border:2px solid var(--ln);border-radius:26px;padding:34px 28px;text-align:center}
-.giro{width:54px;height:54px;border-radius:50%;border:5px solid var(--c2);border-top-color:var(--ac);animation:g 1s linear infinite;margin:0 auto 18px}
-@keyframes g{to{transform:rotate(360deg)}}
-#etapa{font-size:20px;font-weight:700;min-height:28px}
-#tempo{color:var(--sub);margin-top:8px;font-size:14px}
-.hist{list-style:none;padding:0;margin:22px auto 0;max-width:460px;text-align:left;color:var(--sub);font-size:15px}
-.hist li{padding:6px 0;display:flex;gap:10px}.hist li:before{content:'✓';color:var(--ac);font-weight:900}
-.pronto{display:none}
-.pronto video{display:block;width:100%;max-width:380px;margin:0 auto;border-radius:22px;background:#000;aspect-ratio:9/16}
-.leg{background:var(--c1);border:2px solid var(--ln);border-radius:20px;padding:18px;margin:22px auto 0;max-width:560px}
-.leg pre{white-space:pre-wrap;font:inherit;margin:0 0 14px;line-height:1.5}
-.ent{max-width:560px;margin:22px auto 0;text-align:left}.ent h2{font-size:20px;margin:0 0 12px}
-.itens{display:grid;grid-template-columns:1fr 1fr;gap:12px}.item{background:var(--c1);border:2px solid var(--ln);border-radius:20px;padding:14px;display:flex;flex-direction:column;gap:8px}
-.item img{width:100%;border-radius:12px;display:block}.item span{font-size:14px;opacity:.8}.rv{margin:0}.item a{color:var(--ac,#CEFA20)}.ent details pre{max-height:320px;overflow:auto}
-.rv pre,#pubmd{white-space:pre-wrap;font:13px/1.5 ui-monospace,Menlo,monospace;margin:8px 0 0}
-.sl{display:inline-block;padding:4px 10px;border-radius:99px;font-weight:700;font-size:13px;margin:0 6px 6px 0}.sl.ok{background:#1f7a3a;color:#fff}.sl.at{background:#c98a00;color:#fff}.sl.cr{background:#c0392b;color:#fff}
-#rvres ul{margin:4px 0 0;padding-left:18px;font-size:14px}
-.linha{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin-top:18px}
-.linha a{color:var(--ac);text-decoration:none;font-weight:600}
-/* minha marca */
-.mbar{display:flex;align-items:center;gap:10px;justify-content:center;flex-wrap:wrap;margin:-6px 0 18px;color:var(--sub);font-size:15px}
-.mbar select{background:var(--c1);color:var(--ink,#fff);border:2px solid var(--ln);border-radius:12px;padding:7px 10px;font:inherit}
-.mbar button{background:none;border:0;color:var(--ac);font:inherit;font-weight:600;cursor:pointer;padding:4px}
-.mform{display:grid;grid-template-columns:1fr 1fr;gap:14px;text-align:left;max-width:620px;margin:0 auto}
-.mform label{display:flex;flex-direction:column;gap:6px;font-size:14px;color:var(--sub);font-weight:600}
-.mform input[type=text],.mform select{background:var(--c1);color:var(--ink,#fff);border:2px solid var(--ln);border-radius:12px;padding:11px 12px;font:inherit;font-size:16px}
-.mform .cores{grid-column:1/-1;display:flex;gap:14px;flex-wrap:wrap}.mform .cores label{flex:1;min-width:150px}
-.mform input[type=color]{width:100%;height:46px;border:2px solid var(--ln);border-radius:12px;background:var(--c1);padding:3px}
-.mform .tudo{grid-column:1/-1}
-#mprev{grid-column:1/-1;border-radius:18px;padding:22px;display:flex;align-items:center;gap:16px;border:2px solid var(--ln)}
-#mprev img{width:64px;height:64px;border-radius:50%;object-fit:cover;background:#0003}
-#mprev b{font-size:26px;letter-spacing:-.03em}#mprev em{font-style:normal;padding:2px 10px;border-radius:8px;font-weight:800}
-.ajus{max-width:560px;margin:22px auto 0;text-align:left;background:var(--c1);border:2px solid var(--ln);border-radius:20px;padding:18px}.ajus h2{font-size:20px;margin:0 0 4px}
-.aj{display:flex;align-items:center;gap:10px;padding:10px 0;border-top:1px solid var(--ln)}.aj time{font-variant-numeric:tabular-nums;color:var(--sub);width:46px;flex:none}
-.aj span{flex:1;font-size:15px}.aj button{background:var(--c2);color:inherit;border:2px solid var(--ln);border-radius:10px;padding:6px 10px;font:inherit;font-size:13px;font-weight:700;cursor:pointer}
-.aj button.on{background:var(--ac);color:var(--bg);border-color:var(--ac)}.aj input{display:none;width:100%;margin-top:6px}.aj.trocar input{display:block}
-.aj input,.ajlivre textarea{background:var(--bg);color:inherit;border:2px solid var(--ln);border-radius:10px;padding:8px;font:inherit;font-size:14px}
-.ajlivre{display:flex;flex-direction:column;gap:6px;font-size:14px;color:var(--sub);margin-top:12px}
-.erro{display:none;color:var(--er);font-weight:600;margin-top:10px}
-</style></head><body>
-<header><img src="/marca/horizontal-principal.svg" alt="Editor Magnético Estúdio"></header>
-<main>
+:root{color-scheme:dark;--bg:#090B0A;--c1:#101311;--ln:#262b27;--tx:#ECEEF0;--sub:#9DA3AA;--ac:#CEFA20;--er:#FF8A7E}
+*{box-sizing:border-box;min-width:0}
+html,body{height:100%;margin:0}
+body{background:var(--bg);color:var(--tx);font:16px/1.5 Inter,Arial,sans-serif;-webkit-font-smoothing:antialiased}
+button,input{font:inherit;color:inherit}button{cursor:pointer}
+:focus-visible{outline:2px solid var(--ac);outline-offset:3px}
+[hidden]{display:none!important}
+main{min-height:100%;display:grid;place-items:center;padding:24px}
+section{width:100%;max-width:600px}
+#v1{--h:clamp(190px,min(calc(100vh - 438px),calc((100vw - 100px)*.43)),500px);max-width:max(620px,calc(var(--h)*2.25 + 84px))}
+h1{font-size:clamp(30px,5.4vh,44px);font-weight:700;letter-spacing:-.035em;line-height:1.05;margin:0 0 clamp(20px,4vh,36px);text-align:center}
+h2{font-size:26px;font-weight:700;letter-spacing:-.025em;line-height:1.2;margin:0}
+#caixa{display:grid;grid-template-columns:1fr 1fr;background:var(--c1);border:1px solid var(--ln);border-radius:24px;overflow:hidden;transition:border-color .2s}
+#caixa.sobre{border-color:var(--ac)}
+#zona{width:100%;height:88px;border:0;background:none;display:flex;align-items:center;justify-content:center;gap:16px;padding:12px 20px;position:relative}
+#zona:focus-visible{outline-offset:-6px;border-radius:24px}
+#zona svg{width:38px;height:38px;flex:none;fill:var(--ac);transition:transform .35s cubic-bezier(.2,.9,.3,1.2);transform:rotate(-90deg)}
+#zona .play{transition:transform .35s cubic-bezier(.2,.9,.3,1.2);transform-origin:363px 224px;transform:rotate(90deg)}
+#zona:hover svg,.sobre #zona svg{transform:rotate(-90deg) scale(1.14)}
+#zona b{font-size:20px;font-weight:600;letter-spacing:-.015em;max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+#zona video{height:64px;max-width:114px;flex:none;border-radius:10px;background:#000}
+#barra{position:absolute;left:0;bottom:0;height:2px;width:0;background:var(--ac);transition:width .2s}
+#link{display:block;width:100%;height:88px;background:none;border:0;border-left:1px solid var(--ln);padding:0 22px;text-align:center;text-overflow:ellipsis}
+#link::placeholder{color:var(--sub);opacity:1}#link:focus{outline:0;background:#151916}
+#estilos{border:0;padding:0;margin:22px 0;display:flex;justify-content:space-between;gap:14px}
+#estilos label{position:relative;flex:1;display:flex;flex-direction:column;align-items:center;gap:14px}
+#estilos input{position:absolute;inset:0;opacity:0;margin:0;cursor:pointer}
+#estilos span{display:flex;align-items:center;height:40px;padding:0 16px;white-space:nowrap;border:1px solid var(--ln);border-radius:99px;font-size:15px;color:var(--sub);transition:.15s}
+#estilos label:hover span{color:var(--tx)}
+#estilos :checked+span{border-color:var(--ac);color:var(--tx)}
+#estilos :focus-visible+span{outline:2px solid var(--ac);outline-offset:3px}
+.cel{position:relative;height:var(--h);aspect-ratio:9/16;padding:5px;border-radius:calc(var(--h)*.075);background:#1c211d;box-shadow:0 0 0 1px #343b35;transition:box-shadow .2s,transform .35s cubic-bezier(.2,.9,.3,1)}
+.cel video{width:100%;height:100%;object-fit:cover;display:block;border-radius:calc(var(--h)*.075 - 5px);background:#090B0A}
+.cel::after{content:'';position:absolute;top:calc(5px + var(--h)*.014);left:50%;width:27%;height:calc(var(--h)*.022);border-radius:9px;background:#000;transform:translateX(-50%)}
+#estilos label:hover .cel{transform:translateY(-3px)}
+#estilos :checked~.cel{box-shadow:0 0 0 2px var(--ac),0 18px 60px -18px #cefa2059}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+.ir{display:flex;align-items:center;justify-content:center;width:100%;height:56px;border:0;border-radius:16px;background:var(--ac);color:#0b0d08;font-size:18px;font-weight:700;text-decoration:none;transition:.15s}
+.ir:hover{filter:brightness(1.08)}.ir:disabled{background:#1b1f1c;color:#80878c;cursor:default;filter:none}
+#av{min-height:48px;margin:12px 0 0;text-align:center;color:var(--er);font-size:15px;text-wrap:balance}
+#v2{text-align:center}
+#trilho{height:3px;border-radius:3px;background:#1d221e;overflow:hidden;margin:32px auto 26px;max-width:380px}
+#trilho i{display:block;height:100%;width:34%;background:var(--ac);border-radius:3px;animation:vai 1.8s ease-in-out infinite}
+#trilho.pct i{animation:none;transition:width .4s}#trilho.fim i{animation:none;width:0}
+@keyframes vai{0%{transform:translateX(-100%)}100%{transform:translateX(300%)}}
+#v2 p{color:var(--sub);margin:12px auto 0;max-width:440px;text-wrap:balance}
+.fio{background:none;border:0;color:var(--sub);text-decoration:underline;text-underline-offset:4px;padding:12px;min-height:44px}.fio:hover{color:var(--tx)}
+#v3{max-width:980px}
+.res{display:grid;grid-template-columns:auto minmax(0,1fr);gap:clamp(24px,4vw,56px);align-items:stretch}
+#final{height:min(82vh,760px);aspect-ratio:9/16;border-radius:20px;background:#000;display:block}
+.lado{display:flex;flex-direction:column;gap:20px;max-height:min(82vh,760px)}
+.lado h1{text-align:left;margin:0}
+.par{display:flex;gap:18px;align-items:center}
+.par img{height:120px;border-radius:10px;display:block}
+.par p{margin:0;color:var(--sub);font-size:15px}.par b{display:block;color:var(--tx);font-size:16px}
+.par a,summary{color:var(--tx);text-underline-offset:4px}
+details{font-size:15px}summary{cursor:pointer;padding:6px 0}
+pre{font:inherit;white-space:pre-wrap;overflow-wrap:anywhere;margin:0}
+#rev{max-height:180px;overflow:auto;color:var(--sub);font-size:14px}
+.leg{border-top:1px solid var(--ln);padding-top:16px;display:flex;flex-direction:column;flex:0 1 auto;min-height:0}
+.leg div{display:flex;justify-content:space-between;align-items:center}.leg b{font-size:16px}
+#legenda{overflow:auto;color:var(--sub);font-size:15px;min-height:60px}
+.pe{margin-top:auto}.pe p{margin:0 0 14px;color:var(--sub);font-size:15px}
+.acoes{display:flex;gap:10px;align-items:center}.acoes .ir{flex:1}
+@media(max-width:700px){#v1{--h:clamp(190px,calc(100vh - 590px),420px);max-width:460px}h1{font-size:30px}#caixa{grid-template-columns:minmax(0,1fr)}#link{height:56px;border-left:0;border-top:1px solid var(--ln)}#estilos{position:relative;display:grid;grid-template-columns:1fr 1fr;gap:10px}#estilos label{display:contents}#estilos input{pointer-events:none}#estilos span{justify-content:center;cursor:pointer}.cel{order:2;grid-column:1/-1;justify-self:center}#estilos input:not(:checked)~.cel{display:none}}
+@media(max-width:760px){.res{grid-template-columns:minmax(0,1fr)}#final{height:auto;width:100%;max-width:340px;margin:auto}.lado{max-height:none}#legenda{max-height:240px}}
+@media(max-height:700px){.par img{height:76px}.lado{gap:14px}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}#trilho i{animation-duration:6s}}
+</style></head><body><main>
 
-<section class="passo" id="p0">
-  <h1>Minha marca</h1>
-  <p class="lead">Preencha uma vez: o Estúdio usa as suas cores, a sua fonte, o seu logo e o seu @ em todo vídeo, na capa e na legenda.</p>
-  <div class="mform">
-    <label>Nome da marca<input type="text" id="mnome" placeholder="Ex.: Studio Ana" maxlength="60"></label>
-    <label>Seu @ no Instagram<input type="text" id="marroba" placeholder="@seuperfil" maxlength="40"></label>
-    <label>Seu nome (aparece na etiqueta)<input type="text" id="mpessoa" placeholder="Ex.: Ana Souza" maxlength="60"></label>
-    <label>O que você faz<input type="text" id="mcargo" placeholder="Ex.: Corretora em Orlando" maxlength="80"></label>
-    <div class="cores">
-      <label>Cor de destaque<input type="color" id="mac" value="#CEFA20"></label>
-      <label>Cor de fundo<input type="color" id="mbg" value="#090B0A"></label>
-      <label>Cor do texto<input type="color" id="mink" value="#FFFFFF"></label>
-    </div>
-    <label>Fonte<select id="mfonte"><option value="Inter">Inter (padrão, moderna)</option><option value="Manrope">Manrope (arredondada)</option><option value="arquivo">Enviar a fonte da minha marca (.ttf/.otf)</option></select></label>
-    <label>Logo (PNG ou JPG, opcional)<input type="file" id="mlogo" accept="image/png,image/jpeg,image/webp"></label>
-    <input type="file" id="mfarq" accept=".ttf,.otf,.woff,.woff2" hidden>
-    <details class="tudo" id="mmais"><summary style="cursor:pointer;color:var(--sub);font-weight:600">Mais sobre a marca (opcional, deixa os vídeos mais a sua cara)</summary>
-      <div class="mform" style="margin-top:12px">
-        <label class="tudo">Para quem é o seu conteúdo<input type="text" id="mpub" placeholder="Ex.: donos de pequenos negócios" maxlength="200"></label>
-        <label class="tudo">O que você divulga (com o link)<input type="text" id="mofe" placeholder="Ex.: minha mentoria · link na bio" maxlength="200"></label>
-        <label>O que a pessoa deve sentir<input type="text" id="msen" placeholder="Ex.: confiança, oportunidade" maxlength="200"></label>
-        <label>O que o vídeo nunca pode ter<input type="text" id="mnun" placeholder="Ex.: promessa de lucro" maxlength="200"></label>
-      </div></details>
-    <div id="mprev"><img id="mpimg" alt=""><div><b id="mpt">Sua marca</b><div style="margin-top:6px"><em id="mpe">destaque</em> <span id="mpa"></span></div></div></div>
-    <button class="principal tudo" id="msalvar">Salvar minha marca</button>
-    <p class="aviso tudo" id="mav"></p>
-    <a href="#" class="tudo" id="mdepois" style="color:var(--sub);text-align:center">Fazer isso depois</a>
+<section id="v1">
+  <h1>Editor Magnético Pro</h1>
+  <div id="caixa">
+    <button id="zona" type="button">
+      <svg id="ima" viewBox="88 96 464 448" aria-hidden="true"><g transform="translate(88 96)"><path d="M352 0H224a224 224 0 0 0 0 448H352V345H244a121 121 0 0 1 0-242H352Z"/><rect x="371" width="93" height="103" rx="2"/><rect x="371" y="345" width="93" height="103" rx="2"/><path class="play" d="M297 151 Q297 135 311 143 L432 216 Q445 224 432 232 L311 305 Q297 313 297 297Z"/></g></svg>
+      <video id="prev" muted playsinline hidden></video>
+      <b id="zt">Envie seu vídeo</b><i id="barra"></i>
+    </button>
+    <label class="sr" for="link">Link do vídeo</label>
+    <input id="link" type="url" inputmode="url" autocomplete="off" spellcheck="false" placeholder="ou cole um link (YouTube, Google Drive)">
   </div>
+  <input type="file" id="arq" accept="video/*,.mkv,.mov" hidden>
+  <fieldset id="estilos"><legend class="sr">Estilo de edição</legend></fieldset>
+  <button class="ir" id="ir" type="button" disabled>Editar</button>
+  <p id="av" role="alert"></p>
 </section>
 
-<section class="passo on" id="p1">
-  <h1>Suba o seu vídeo</h1>
-  <p class="lead">Arraste o vídeo aqui ou clique para escolher. Pode ser direto do celular, sem editar.</p>
-  <div id="zona" tabindex="0">
-    <div class="ic"><svg width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="#CEFA20" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 16V4M6 10l6-6 6 6"/><path d="M4 16v3a1 1 0 0 0 1 1h14a1 1 0 0 0 1-1v-3"/></svg></div>
-    <b id="zt">Arraste o vídeo ou clique aqui</b>
-    <span id="zs">MP4, MOV ou outro vídeo</span>
-    <div class="prog" id="prog"><i></i></div>
-  </div>
-  <input type="file" id="arq" accept="video/*" hidden>
-  <p class="aviso" id="av1"></p>
+<section id="v2" hidden>
+  <h2 id="etapa" aria-live="polite">Recebi o seu vídeo</h2>
+  <div id="trilho"><i></i></div>
+  <p id="info"></p>
+  <button class="fio" id="outro" type="button" hidden>Enviar outro vídeo</button>
 </section>
 
-<section class="passo" id="p2">
-  <h1>Como você quer a edição?</h1>
-  <p class="enviado">Vídeo: <em id="nomev"></em> <button id="trocar">trocar</button></p>
-  <div class="mbar" id="mbar" style="display:none">Marca: <select id="msel"></select> <button id="medit">editar</button> · <button id="mnova">nova marca</button></div>
-  <div class="grade" id="estilos"></div>
-
-  <section id="cine">
-    <h2>Escolha o estilo de cinema <small>o seu vídeo continua com você falando; o estilo entra nos momentos fortes</small></h2>
-    <div id="recs" class="recs"></div>
-    <h2>Todos os estilos <small><a class="galeria" href="https://lemomo-ai.github.io/lemo-opuscar/" target="_blank">ver os filmes de exemplo na galeria ↗</a></small></h2>
-    <input type="text" id="busca" placeholder="Procurar estilo (ex.: poster, mapa, neon)…">
-    <div id="todos"></div>
-  </section>
-
-  <h2>Cortes</h2>
-  <div class="opcoes" data-g="cortes">
-    <button class="op sel" data-v="dinamico"><b>Dinâmico</b><small>Tiro pausas, respiros e erros</small></button>
-    <button class="op" data-v="leve"><b>Leve</b><small>Só as pausas longas</small></button>
-    <button class="op" data-v="sem"><b>Sem cortes</b><small>O vídeo já está editado</small></button>
-  </div>
-
-  <h2>Palavra do CTA <small>o que o público deve comentar (opcional)</small></h2>
-  <input type="text" id="cta" placeholder="Ex.: QUERO" maxlength="40">
-
-  <h2>Música <small>opcional</small></h2>
-  <div class="musica"><button class="btn2" id="bmus">Enviar uma música</button><span id="nmus">Sem música: só a sua voz e efeitos discretos</span></div>
-  <input type="file" id="amus" accept="audio/*,video/*" hidden>
-
-  <h2>Quer pedir algo? <small>opcional</small></h2>
-  <textarea id="obs" placeholder="Ex.: destaque a parte do preço, não corte o começo…"></textarea>
-
-  <button class="principal" id="ir">Editar meu vídeo</button>
-  <p class="aviso" id="av2"></p>
-</section>
-
-<section class="passo" id="p3">
-  <div class="trab" id="trab">
-    <div class="giro"></div>
-    <div id="etapa">Pedido recebido</div>
-    <div id="tempo">Isso leva alguns minutos. Pode deixar esta página aberta.</div>
-    <ul class="hist" id="hist"></ul>
-    <div class="erro" id="erro"></div>
-  </div>
-  <div class="pronto" id="pronto">
+<section id="v3" hidden><div class="res">
+  <video id="final" controls playsinline></video>
+  <div class="lado">
     <h1>Seu vídeo está pronto</h1>
-    <p class="lead">Confira abaixo. O arquivo também está na pasta Constancy-Videos/exportacao.</p>
-    <video id="final" controls playsinline></video>
-    <div class="ent" id="ent" style="display:none">
-      <h2>Entrega: vídeo (acima, em alta qualidade), capa, legenda e revisão</h2>
-      <div class="itens">
-        <div class="item"><b>2 · Capa</b><a id="lcapa" target="_blank"><img id="capa" alt="Capa do Reels"></a><span><a id="bcapa" download>Baixar capa 9:16</a> · <a id="bfeed" download>Baixar recorte do feed</a></span></div>
-        <div class="item rv" id="rvbox"><b>4 · Revisão final</b><div id="rvres"></div><details><summary>Ver a revisão completa</summary><pre id="revisao"></pre></details></div>
-      </div>
-    </div>
-    <div class="leg"><b id="tleg" style="display:none">3 · Legenda para publicar</b><pre id="legenda"></pre><button class="principal" id="copiar" style="margin-top:0;padding:14px;font-size:16px">Copiar legenda</button>
-      <details id="dpub" style="display:none"><summary>Hashtags, texto alternativo, título do TikTok/Shorts e horário</summary><pre id="pubmd"></pre></details></div>
-    <div class="ajus" id="ajus" style="display:none">
-      <h2>Quer mudar alguma parte?</h2>
-      <p class="lead" style="font-size:15px">Escolha o que trocar ou tirar. Eu refaço só esse trecho, sem renderizar o vídeo todo.</p>
-      <div id="ajl"></div>
-      <label class="ajlivre">Outro ajuste (ex.: "muda a legenda em 1:05", "no segundo 12 coloca um gráfico")<textarea id="ajtx" rows="2"></textarea></label>
-      <button class="principal" id="ajenv" style="margin-top:12px;padding:14px;font-size:16px">Enviar ajustes</button>
-      <p class="aviso" id="ajav"></p>
-    </div>
-    <div class="linha"><a id="baixar" download>Baixar o vídeo</a> · <a href="#" id="novo">Editar outro vídeo</a></div>
+    <div class="par" id="pcapa" hidden><a id="lcapa" target="_blank"><img id="capa" alt="Capa do vídeo"></a><p><b>Capa</b><a id="bcapa" download>Baixar</a></p></div>
+    <div id="prev2" hidden><div class="par"><p><b>Revisão</b><span id="rvres"></span></p></div><details><summary>Ver a revisão</summary><pre id="rev"></pre></details></div>
+    <div class="leg" id="pleg" hidden><div><b>Legenda</b><button class="fio" id="copiar" type="button">Copiar</button></div><pre id="legenda" tabindex="0"></pre></div>
+    <div class="pe"><p>Quer mudar alguma coisa? Peça no chat do Claude.</p>
+      <div class="acoes"><a class="ir" id="baixar" download>Baixar vídeo</a><button class="fio" id="novo" type="button">Editar outro</button></div></div>
   </div>
-</section>
+</div></section>
 </main>
 <script>
-const $=id=>document.getElementById(id);
-const ESTILOS=[
- {v:'dividida',n:'Tela dividida com motions',d:'Você embaixo e, em cima, um motion para cada coisa que você fala.',a:'motions/m32-grafico-vidro-3d.mp4',rec:1},
- {v:'letreiro',n:'Letreiro atrás de você',d:'Palavras gigantes atrás da sua cabeça, no ritmo da fala.',a:'reels/letreiro-realtor.mp4'},
- {v:'motion',n:'Motion em tela cheia',d:'Cenas animadas ocupam a tela nos momentos fortes.',a:'reels/livre-motion.mp4'},
- {v:'cortes',n:'Só cortes e legenda',d:'Limpo e direto: cortes no ritmo e legenda forte.',a:'reels/corte-seco.mp4'},
- {v:'cinema',n:'Cinema premium',d:'Visual de filme, com estilos de cinema.',a:'motions/m31-celular-real-3d.mp4',cinema:1}];
-const P={video:'',nome:'',estilo:'dividida',cortes:'dinamico',musica:'',estiloCinema:''};
-let CINE=[],RECS=[];
-function escolheCine(slug){P.estiloCinema=slug;document.querySelectorAll('.ce').forEach(x=>x.classList.toggle('sel',x.dataset.s===slug));}
-function cartaoCine(e,rec){const img=rec&&rec.previa?'/extra/'+rec.previa:'/cinema/miniatura/'+e.slug+'.jpg';
-  return `<button class="ce" data-s="${e.slug}">${rec?'<span class="selo">Recomendado</span>':''}<span class="ok">✓</span><img loading="lazy" src="${img}" alt="" onerror="this.style.visibility='hidden'"><div><b>${e.nome}</b><small>${rec?esc(rec.motivo):esc(e.categoria)}</small></div></button>`;}
-function montaCine(){const q=($('busca').value||'').toLowerCase();const por={};
-  CINE.filter(e=>!q||(e.nome+' '+e.categoria+' '+e.slug).toLowerCase().includes(q)).forEach(e=>(por[e.categoria]=por[e.categoria]||[]).push(e));
-  $('todos').innerHTML=Object.entries(por).map(([c,l])=>`<div class="cat">${c}</div><div class="todos">${l.map(e=>cartaoCine(e)).join('')}</div>`).join('')||'<p class="lead">Nenhum estilo com esse nome.</p>';
-  ligaCine();}
-function ligaCine(){document.querySelectorAll('.ce').forEach(c=>{c.onclick=()=>escolheCine(c.dataset.s);c.classList.toggle('sel',c.dataset.s===P.estiloCinema);});}
-function mostraCine(){$('cine').classList.toggle('on',P.estilo==='cinema');if(P.estilo==='cinema'&&!CINE.length)fetch('/cinema/estilos').then(r=>r.json()).then(l=>{CINE=l;
-  $('recs').innerHTML=RECS.map(r=>{const e=l.find(x=>x.slug===r.slug);return e?cartaoCine(e,r):'';}).join('');montaCine();});}
-function mostra(n){document.querySelectorAll('.passo').forEach(s=>s.classList.toggle('on',s.id==='p'+n));scrollTo(0,0);}
+const $=i=>document.getElementById(i);
+const ESTILOS=[['so-motion','Só motion'],['dinamica','Edição dinâmica'],['podcast','Podcast'],['dividida','Tela dividida']];
+const P={video:'',estilo:'dinamica',envio:null};let timer=0,preso=false;
+const memo={get:()=>{try{return localStorage.getItem('pro-pedido')}catch(e){return null}},set:v=>{try{v?localStorage.setItem('pro-pedido',v):localStorage.removeItem('pro-pedido')}catch(e){}}};
+$('estilos').insertAdjacentHTML('beforeend',ESTILOS.map(([v,n])=>`<label><input type="radio" name="estilo" value="${v}"${v===P.estilo?' checked':''}><span>${n}</span><div class="cel" aria-hidden="true"><video src="/amostras/estilos/pro-${v}.mp4" poster="/amostras/estilos/pro-${v}.jpg" muted loop playsinline preload="auto" tabindex="-1"></video></div></label>`).join(''));
+const calmo=matchMedia('(prefers-reduced-motion:reduce)');
+const toca=()=>document.querySelectorAll('.cel video').forEach(v=>{v.muted=true;$('v1').hidden||calmo.matches?v.pause():v.play().catch(()=>{});});
+calmo.onchange=toca;document.addEventListener('visibilitychange',toca);
+$('estilos').onchange=e=>{P.estilo=e.target.value;};
+const vista=n=>{['v1','v2','v3'].forEach(v=>$(v).hidden=v!=='v'+n);toca();};
+const link=()=>{const l=$('link').value.trim();return l&&!/^https?:\/\//i.test(l)&&/^[\w-]+(\.[\w-]+)+\//.test(l)?'https://'+l:l;};
+const pode=()=>{$('ir').disabled=preso||!(P.video||link());};
+const avisa=t=>{$('av').textContent=t||'';};
+const mandar=async(u,d)=>{const r=await fetch(u,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(d)});const j=await r.json();if(!r.ok)throw j.erro;return j;};
+function limpa(){P.video='';$('prev').hidden=true;$('prev').removeAttribute('src');$('ima').style.display='';$('zt').textContent='Envie seu vídeo';$('barra').style.width=0;}
+function arquivo(f){if(!f)return;if(!/^video\//.test(f.type)&&!/\.(mov|mp4|m4v|mkv|webm|avi)$/i.test(f.name)){avisa('Esse arquivo não é um vídeo. Envie um MP4 ou MOV.');return;}
+  avisa();if(P.envio)P.envio.abort();limpa();$('link').value='';const x=P.envio=new XMLHttpRequest();preso=true;pode();$('zt').textContent='Enviando 0%';
+  x.open('POST','/enviar');x.setRequestHeader('X-Nome',encodeURIComponent(f.name));
+  x.upload.onprogress=e=>{if(e.lengthComputable){const p=Math.round(100*e.loaded/e.total);$('barra').style.width=p+'%';$('zt').textContent='Enviando '+p+'%';}};
+  const cai=t=>{preso=false;P.envio=null;limpa();avisa(t);pode();};
+  x.onerror=()=>cai('O envio parou. Tente de novo.');
+  x.onload=()=>{let r={};try{r=JSON.parse(x.responseText);}catch(e){}if(x.status!==200)return cai('O envio parou. Tente de novo.');
+    preso=false;P.envio=null;P.video=r.video;$('barra').style.width=0;$('zt').textContent=f.name;$('prev').src=URL.createObjectURL(f)+'#t=0.5';$('prev').hidden=false;$('ima').style.display='none';pode();};
+  x.send(f);}
+$('prev').onerror=()=>{if(P.video){$('prev').hidden=true;$('ima').style.display='';}};
+$('zona').onclick=()=>$('arq').click();$('arq').onchange=e=>{arquivo(e.target.files[0]);e.target.value='';};
+let dentro=0;addEventListener('dragenter',()=>{dentro++;$('caixa').classList.add('sobre');});addEventListener('dragleave',()=>{if(--dentro<=0){dentro=0;$('caixa').classList.remove('sobre');}});
+addEventListener('dragover',e=>e.preventDefault());
+addEventListener('drop',e=>{e.preventDefault();dentro=0;$('caixa').classList.remove('sobre');if($('v1').hidden)return;const f=e.dataTransfer.files[0],u=e.dataTransfer.getData('text/uri-list');if(f)arquivo(f);else if(u){$('link').value=u.split('\n')[0];$('link').oninput();}});
+$('link').oninput=()=>{avisa();if(link()){if(P.envio){P.envio.abort();P.envio=null;preso=false;}limpa();}pode();};
+$('link').onkeydown=e=>{if(e.key==='Enter'&&!$('ir').disabled)$('ir').click();};
 
-// ---- passo 1: subir
-function subir(f,ok,barra,txt){return new Promise((res,rej)=>{const x=new XMLHttpRequest();x.open('POST','/enviar');x.setRequestHeader('X-Nome',encodeURIComponent(f.name));
-  x.upload.onprogress=e=>{if(e.lengthComputable&&barra){barra.style.width=(100*e.loaded/e.total).toFixed(1)+'%';if(txt)txt.textContent=`Enviando… ${Math.round(100*e.loaded/e.total)}%`;}};
-  x.onload=()=>{try{const r=JSON.parse(x.responseText);x.status===200?res(r):rej(r.erro||'erro no envio');}catch(e){rej('erro no envio');}};x.onerror=()=>rej('A conexão caiu. Tente de novo.');x.send(f);});}
-async function escolheu(f){if(!f)return;if(!/^video\//.test(f.type)&&!/\.(mov|mp4|m4v|mkv|webm|avi)$/i.test(f.name)){$('av1').textContent='Esse arquivo não parece um vídeo.';return;}
-  $('av1').textContent='';const pg=$('prog');pg.style.display='block';$('zt').textContent='Enviando…';$('zs').textContent=f.name;
-  try{const r=await subir(f,null,pg.firstElementChild,$('zt'));P.video=r.video;P.nome=f.name;$('nomev').textContent=f.name;mostra(2);}
-  catch(e){$('av1').textContent=e;}finally{pg.style.display='none';pg.firstElementChild.style.width=0;$('zt').textContent='Arraste o vídeo ou clique aqui';$('zs').textContent='MP4, MOV ou outro vídeo';}}
-const Z=$('zona');Z.onclick=()=>$('arq').click();Z.onkeydown=e=>{if(e.key==='Enter'||e.key===' ')$('arq').click();};
-$('arq').onchange=e=>escolheu(e.target.files[0]);
-['dragenter','dragover'].forEach(k=>Z.addEventListener(k,e=>{e.preventDefault();Z.classList.add('sobre');}));
-['dragleave','drop'].forEach(k=>Z.addEventListener(k,e=>{e.preventDefault();Z.classList.remove('sobre');}));
-Z.addEventListener('drop',e=>escolheu(e.dataTransfer.files[0]));
-addEventListener('dragover',e=>e.preventDefault());addEventListener('drop',e=>e.preventDefault());
-$('trocar').onclick=()=>{$('arq').value='';mostra(1);};
+const espera=ms=>new Promise(r=>setTimeout(r,ms));
+function anda(t,info,pct){$('etapa').textContent!==t&&($('etapa').textContent=t);$('info').textContent=info||'';const k=$('trilho');k.className=pct==null?'':'pct';k.firstElementChild.style.width=pct==null?'':pct+'%';}
+async function trazer(l){const {id}=await mandar('/baixar',{link:l});for(let f=0;;){await espera(700);let d;try{d=await(await fetch('/baixar?id='+id)).json();f=0;}catch(e){if(++f>8)throw 'O editor foi fechado. Abra de novo pelo Claude.';continue;}
+  if(d.estado==='ok')return d.video;if(d.estado!=='baixando')throw d.erro||'Não consegui baixar desse link. Envie o arquivo aqui.';anda('Trazendo o seu vídeo',d.pct?d.pct+'%':'',d.pct||0);}}
+$('ir').onclick=async()=>{if($('ir').disabled)return;preso=true;pode();avisa();$('outro').hidden=true;
+  try{if(!P.video){anda('Trazendo o seu vídeo','',0);vista(2);P.video=await trazer(link());}
+    const d=await mandar('/pedido',{video:P.video,estilo:P.estilo,video_link:link()});memo.set(d.id);acompanhar(d.id);}
+  catch(e){vista(1);avisa(typeof e==='string'?e:'O editor não respondeu. Abra de novo pelo Claude.');}
+  preso=false;pode();};
 
-// ---- passo 2: estilo e ajustes
-fetch('/config').then(r=>r.json()).catch(()=>({})).then(cf=>{
-  $('estilos').innerHTML=ESTILOS.filter(e=>!e.cinema||cf.cinema).map(e=>`<button class="cartao${e.v===P.estilo?' sel':''}" data-v="${e.v}">
-   ${e.rec?'<span class="selo">Recomendado</span>':''}<span class="ok">✓</span>
-   <video src="/amostras/${e.a}" muted loop playsinline autoplay preload="metadata"></video><div><b>${e.n}</b><small>${e.d}</small></div></button>`).join('');
-  document.querySelectorAll('.cartao').forEach(c=>c.onclick=()=>{P.estilo=c.dataset.v;document.querySelectorAll('.cartao').forEach(x=>x.classList.toggle('sel',x===c));mostraCine();});
-  RECS=cf.recomendados||[];
-  if(cf.estilo&&document.querySelector(`.cartao[data-v="${cf.estilo}"]`)){P.estilo=cf.estilo;document.querySelectorAll('.cartao').forEach(x=>x.classList.toggle('sel',x.dataset.v===cf.estilo));}
-  if(cf.sessao&&localStorage.getItem('em-sessao')!==cf.sessao){localStorage.setItem('em-sessao',cf.sessao);localStorage.removeItem('em-pedido');clearInterval(timer);mostra(1);}
-  if(cf.video&&!localStorage.getItem('em-pedido')){P.video=cf.video;P.nome=cf.nome||cf.video.split('/').pop();$('nomev').textContent=P.nome;mostra(2);}
-  mostraCine();});
-$('busca').oninput=montaCine;
-document.querySelectorAll('.opcoes').forEach(g=>g.querySelectorAll('.op').forEach(b=>b.onclick=()=>{P[g.dataset.g]=b.dataset.v;g.querySelectorAll('.op').forEach(x=>x.classList.toggle('sel',x===b));}));
-$('bmus').onclick=()=>$('amus').click();
-$('amus').onchange=async e=>{const f=e.target.files[0];if(!f)return;$('nmus').textContent='Enviando a música…';
-  try{const r=await subir(f);P.musica=r.video;$('nmus').textContent='Música: '+f.name;$('bmus').textContent='Trocar música';}catch(err){$('nmus').textContent='Não consegui enviar a música: '+err;}};
-$('ir').onclick=async()=>{if(!P.video){mostra(1);return;}
-  if(P.estilo==='cinema'&&!P.estiloCinema){$('av2').textContent='Escolha um estilo de cinema acima.';$('cine').scrollIntoView({behavior:'smooth'});return;}$('ir').disabled=true;$('av2').textContent='';
-  try{const r=await fetch('/pedido',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({video:P.video,estilo:P.estilo,estiloCinema:P.estilo==='cinema'?P.estiloCinema:'',cortes:P.cortes,musica:P.musica,cta:$('cta').value,observacao:$('obs').value,marca:$('msel').value||''})});
-    const d=await r.json();if(!r.ok)throw d.erro||'erro';localStorage.setItem('em-pedido',d.id);acompanhar(d.id);}
-  catch(e){$('av2').textContent='Não consegui enviar o pedido: '+e;}finally{$('ir').disabled=false;}};
-
-// ---- passo 3: acompanhar
-let timer=null,hist=[],t0=0;
-function acompanhar(id){mostra(3);hist=[];$('hist').innerHTML='';$('trab').style.display='';$('pronto').style.display='none';$('erro').style.display='none';
-  document.querySelector('.giro').style.display='';t0=Date.now();clearInterval(timer);const tick=async()=>{
-  try{const r=await fetch('/status?id='+encodeURIComponent(id));if(r.status===404){localStorage.removeItem('em-pedido');clearInterval(timer);mostra(1);return;}const d=await r.json();
-    if(d.criado)t0=d.criado*1000;
-    if(d.etapa&&d.etapa!==hist[hist.length-1]){if(hist.length)$('hist').insertAdjacentHTML('beforeend',`<li>${esc(hist[hist.length-1])}</li>`);hist.push(d.etapa);$('etapa').textContent=d.etapa;}
-    const m=Math.floor((Date.now()-t0)/60000);$('tempo').textContent=d.estado==='novo'?'Esperando o editor começar…':`Editando há ${m<1?'menos de 1':m} min. Pode deixar esta página aberta.`;
-    if(d.estado==='pronto'&&d.resultado){clearInterval(timer);pronto(d.resultado);}
-    if(d.estado==='erro'){clearInterval(timer);document.querySelector('.giro').style.display='none';$('erro').style.display='block';$('erro').textContent=d.etapa||'Algo deu errado.';}
-  }catch(e){}};tick();timer=setInterval(tick,2000);}
-function pronto(r){$('trab').style.display='none';$('pronto').style.display='block';const src='/pronto/'+encodeURIComponent(r.arquivo);
-  $('final').src=src;$('baixar').href=src;$('baixar').setAttribute('download',r.arquivo);$('legenda').textContent=r.legenda||'';$('final').play().catch(()=>{});
-  const tem=!!r.pasta;$('ent').style.display=tem?'block':'none';$('tleg').style.display=tem?'block':'none';
-  ajustes(localStorage.getItem('em-pedido')||'');
-  if(!tem)return;const u=x=>'/pronto/'+x.split('/').map(encodeURIComponent).join('/');
-  $('final').src=u(r.arquivo);$('baixar').href=u(r.arquivo);$('baixar').setAttribute('download',r.pasta.replace(/_entrega$/,'')+'.mp4');
-  if(r.capa){$('capa').src=u(r.capa)+'?v='+Date.now();$('lcapa').href=u(r.capa);$('bcapa').href=u(r.capa);}
-  if(r.capa_feed)$('bfeed').href=u(r.capa_feed);
-  const cr=r.criticos||[];$('rvres').innerHTML=(cr.length?'<span class="sl cr">'+cr.length+' erro(s) crítico(s)</span>':'<span class="sl ok">Pode postar</span>')+
-    '<span class="sl ok">'+(r.ok||0)+' OK</span><span class="sl at">'+(r.atencao||0)+' atenção</span>'+(cr.length?'<ul>'+cr.map(c=>'<li>'+esc(c)+'</li>').join('')+'</ul>':'');
-  $('revisao').textContent=r.revisao||'';
-  if(r.legenda_md){$('dpub').style.display='block';$('pubmd').textContent=r.legenda_md.split('## Palavras-chave').slice(1).map(x=>'## Palavras-chave'+x).join('');}}
-// ---- corrigir só um trecho: lista dos motions do vídeo pronto, com trocar / remover
-const mmss=t=>Math.floor(t/60)+':'+String(Math.floor(t%60)).padStart(2,'0');
-async function ajustes(id){try{const d=await (await fetch('/cenas?id='+encodeURIComponent(id))).json();const cs=d.cenas||[];
-  $('ajus').style.display=cs.length?'block':'none';
-  $('ajl').innerHTML=cs.map((c,i)=>`<div class="aj" data-i="${i}" data-t="${c.ini}" data-c="${esc(c.texto||c.tipo)}"><time>${mmss(c.ini)}</time><div style="flex:1"><span>${esc(c.texto||c.tipo)}</span><input placeholder="O que você quer no lugar? (opcional)"></div>
-    <button data-a="trocar">Trocar</button><button data-a="remover">Remover</button></div>`).join('');
-  document.querySelectorAll('.aj button').forEach(b=>b.onclick=()=>{const r=b.closest('.aj'),on=!b.classList.contains('on');r.querySelectorAll('button').forEach(x=>x.classList.remove('on'));
-    if(on)b.classList.add('on');r.classList.toggle('trocar',on&&b.dataset.a==='trocar');});}catch(e){}}
-$('ajenv').onclick=async()=>{const id=localStorage.getItem('em-pedido');const aj=[...document.querySelectorAll('.aj')].map(r=>{const b=r.querySelector('button.on');
-  return b?{acao:b.dataset.a,segundo:+r.dataset.t,cena:r.dataset.c,texto:r.querySelector('input').value}:null;}).filter(Boolean);
-  if($('ajtx').value.trim())aj.push({acao:'outro',segundo:0,texto:$('ajtx').value.trim()});
-  if(!aj.length){$('ajav').textContent='Escolha um trecho para trocar ou remover, ou escreva o ajuste.';return;}
-  try{const r=await fetch('/ajuste',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({id,ajustes:aj})});if(!r.ok)throw (await r.json()).erro;
-    $('ajtx').value='';acompanhar(id);}catch(e){$('ajav').textContent='Não consegui enviar: '+e;}};
-$('copiar').onclick=async()=>{const t=$('legenda').textContent;try{await navigator.clipboard.writeText(t);}catch(e){const a=document.createElement('textarea');a.value=t;document.body.appendChild(a);a.select();document.execCommand('copy');a.remove();}
-  $('copiar').textContent='Legenda copiada ✓';setTimeout(()=>$('copiar').textContent='Copiar legenda',1800);};
-$('novo').onclick=e=>{e.preventDefault();localStorage.removeItem('em-pedido');clearInterval(timer);P.video='';P.musica='';$('nmus').textContent='Sem música: só a sua voz e efeitos discretos';$('bmus').textContent='Enviar uma música';$('cta').value='';$('obs').value='';$('arq').value='';mostra(1);};
-const esc=s=>String(s).replace(/[&<>]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;'}[c]));
-// ---- minha marca: perfis salvos (primeira vez: formulário; depois: escolhe na barra do passo 1)
-let MARCAS={lista:[],ativa:''},MEDIT=null,MLOGO=null,MFONTE=null;
-const ler=f=>new Promise((ok,er)=>{const r=new FileReader();r.onload=()=>ok(r.result);r.onerror=er;r.readAsDataURL(f);});
-function mprev(){const ac=$('mac').value,bg=$('mbg').value,ink=$('mink').value;Object.assign($('mprev').style,{background:bg,color:ink});
-  $('mpt').textContent=$('mnome').value||'Sua marca';$('mpe').style.background=ac;$('mpe').style.color=bg;$('mpa').textContent=$('marroba').value;
-  $('mpimg').style.display=$('mpimg').getAttribute('src')?'block':'none';}
-['mnome','marroba','mac','mbg','mink'].forEach(i=>$(i).oninput=mprev);
-$('mlogo').onchange=async e=>{const f=e.target.files[0];if(!f)return;MLOGO={d:await ler(f),n:f.name};$('mpimg').src=MLOGO.d;mprev();};
-$('mfonte').onchange=()=>{if($('mfonte').value==='arquivo')$('mfarq').click();};
-$('mfarq').onchange=async e=>{const f=e.target.files[0];if(!f){$('mfonte').value='Inter';return;}MFONTE={d:await ler(f),n:f.name};
-  const o=[...$('mfonte').options].find(x=>x.value==='arquivo');o.textContent='Fonte enviada: '+f.name;};
-function abreMarca(m){MEDIT=m||null;MLOGO=null;MFONTE=null;const k=(m&&m.cores)||{};
-  $('mnome').value=m?m.nome_marca||'':'';$('marroba').value=m?m.arroba||'':'';$('mpessoa').value=m?m.nome||'':'';$('mcargo').value=m?m.cargo||'':'';
-  $('mac').value=k.ac||'#CEFA20';$('mbg').value=k.bg||'#090B0A';$('mink').value=k.ink||'#FFFFFF';
-  $('mfonte').value=m&&m.fonte&&m.fonte.arquivo&&!['Inter','Manrope'].includes(m.fonte.familia)?'arquivo':((m&&m.fonte&&m.fonte.familia==='Manrope')?'Manrope':'Inter');
-  if(m&&m.logo)$('mpimg').src=m.logo+'?v='+Date.now();else $('mpimg').removeAttribute('src');
-  ['mpub:publico','mofe:oferta','msen:sensacao','mnun:nunca'].forEach(x=>{const[i,k]=x.split(':');$(i).value=m&&m[k]||'';});
-  $('mav').textContent='';mprev();mostra(0);}
-$('msalvar').onclick=async()=>{if(!$('mnome').value.trim()&&!$('marroba').value.trim()){$('mav').textContent='Escreva o nome da marca ou o seu @.';return;}
-  const fam=$('mfonte').value==='arquivo'?'Marca':$('mfonte').value;
-  const d={id:MEDIT?MEDIT.id:'',nome_marca:$('mnome').value,arroba:$('marroba').value,nome:$('mpessoa').value,cargo:$('mcargo').value,
-    cores:{ac:$('mac').value,bg:$('mbg').value,ink:$('mink').value},fonte:{familia:fam,uma:true},publico:$('mpub').value,oferta:$('mofe').value,sensacao:$('msen').value,nunca:$('mnun').value};
-  if(MLOGO){d.logo=MLOGO.d;d.logoNome=MLOGO.n;}if(MFONTE&&fam==='Marca'){d.fonteArq=MFONTE.d;d.fonteNome=MFONTE.n;}
-  $('msalvar').disabled=true;try{const r=await fetch('/marca',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(d)});const j=await r.json();if(!r.ok)throw j.erro;
-    await carregaMarcas(j.id);mostra(P.video?2:1);}catch(e){$('mav').textContent='Não consegui salvar: '+e;}$('msalvar').disabled=false;};
-async function carregaMarcas(sel){try{MARCAS=await (await fetch('/marcas')).json();}catch(e){return false;}
-  $('msel').innerHTML=MARCAS.lista.map(m=>`<option value="${esc(m.id)}">${esc(m.nome_marca||m.arroba||m.id)}${m.arroba?' · '+esc(m.arroba):''}</option>`).join('');
-  $('msel').value=sel||MARCAS.ativa||((MARCAS.lista[0]||{}).id)||'';$('mbar').style.display=MARCAS.lista.length?'flex':'none';return true;}
-$('msel').onchange=()=>fetch('/marca/ativar',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({id:$('msel').value})});
-$('medit').onclick=()=>abreMarca(MARCAS.lista.find(m=>m.id===$('msel').value));
-$('mnova').onclick=()=>abreMarca(null);
-$('mdepois').onclick=e=>{e.preventDefault();localStorage.setItem('em-marca-depois','1');mostra(P.video?2:1);};
-carregaMarcas().then(ok=>{if(ok&&!MARCAS.lista.length&&!localStorage.getItem('em-pedido')&&!localStorage.getItem('em-marca-depois'))abreMarca(null);});
-const salvo=localStorage.getItem('em-pedido');if(salvo)acompanhar(salvo);
-</script>
-</body></html>
+function acompanhar(id){clearInterval(timer);$('outro').hidden=true;vista(2);anda('Recebi o seu vídeo');
+  const ver=async()=>{let d;try{const r=await fetch('/status?id='+encodeURIComponent(id));if(r.status===404){recomeca();return;}d=await r.json();}catch(e){return;}
+    const s=Date.now()/1000-(d.criado||Date.now()/1000),m=Math.floor(s/60);
+    if(d.estado==='pronto'&&d.resultado){clearInterval(timer);pronto(d.resultado);return;}
+    if(d.estado==='erro'){clearInterval(timer);anda(d.etapa||'Algo deu errado');$('info').textContent='Fale comigo no chat do Claude para resolver.';$('trilho').className='fim';$('outro').hidden=false;return;}
+    if(d.estado==='pergunta'||d.estado==='aprovar'){anda(d.pergunta||'Tenho uma pergunta para você','Responda no chat do Claude para eu continuar.',50);return;}
+    if(d.estado==='novo'){anda('Recebi o seu vídeo',s>25?'Para começar, volte ao chat do Claude e escreva: pode editar.':'');return;}
+    anda(d.etapa||'Editando o seu vídeo',(m<1?'':'Há '+m+' min. ')+'Pode deixar esta página aberta. Se eu tiver uma dúvida, pergunto no chat do Claude.');};
+  ver();timer=setInterval(ver,2000);}
+function pronto(r){const u=x=>'/pronto/'+x.split('/').map(encodeURIComponent).join('/');
+  $('final').src=$('baixar').href=u(r.arquivo);$('baixar').download=r.pasta?r.pasta.replace(/_entrega$/,'')+'.mp4':r.arquivo;
+  $('pcapa').hidden=!r.capa;if(r.capa){$('capa').src=$('lcapa').href=$('bcapa').href=u(r.capa);}
+  const c=r.criticos||[];$('prev2').hidden=!r.revisao;$('rvres').textContent=c.length?'Antes de postar, veja: '+c.join('; '):r.atencao?'Pode postar. '+r.atencao+(r.atencao>1?' pontos':' ponto')+' de atenção.':'Pode postar.';$('rev').textContent=r.revisao||'';
+  $('pleg').hidden=!r.legenda;$('legenda').textContent=r.legenda||'';vista(3);}
+$('copiar').onclick=async()=>{try{await navigator.clipboard.writeText($('legenda').textContent);$('copiar').textContent='Copiada';}catch(e){getSelection().selectAllChildren($('legenda'));$('copiar').textContent='Selecionada: use ⌘C';}setTimeout(()=>$('copiar').textContent='Copiar',2000);};
+function recomeca(){clearInterval(timer);memo.set();$('final').removeAttribute('src');limpa();$('link').value='';avisa();preso=false;pode();vista(1);}
+$('novo').onclick=$('outro').onclick=recomeca;
+if(memo.get())acompanhar(memo.get());else toca();
+</script></body></html>

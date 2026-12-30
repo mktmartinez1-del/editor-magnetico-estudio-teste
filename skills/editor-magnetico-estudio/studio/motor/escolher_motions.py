@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Motion pela frase: lê a fala do projeto, divide em frases e escolhe um motion para cada frase que tem gatilho.
 
-Uso:  python3 escolher_motions.py <projeto> [--cta PALAVRA] [--intervalo 1.2]
+Uso:  python3 escolher_motions.py <projeto> [--cta PALAVRA] [--intervalo 1.2] [--todos]   (--todos: banco inteiro, não só os motions_padrao)
 Lê assets/transcript.json (linha do tempo final, depois dos cortes) ou, se não existir, assets/transcricoes/principal.json.
 Regras: grupos de studio/mapa-de-frases.json em ordem de prioridade; casa sem acento e no começo da palavra;
 o motion entra 0,2 s antes da palavra-gatilho; dentro do grupo prefere o motion menos usado e nunca repete o anterior
@@ -109,6 +109,10 @@ def main():
     cta = a[a.index('--cta') + 1] if '--cta' in a else ''
     intervalo = float(a[a.index('--intervalo') + 1]) if '--intervalo' in a else 1.2
     mapa = json.load(open(MAPA, encoding='utf-8')); grupos = mapa['grupos']; limite = mapa.get('max_por_video', 2)
+    padrao = set(mapa.get('motions_padrao') or [])
+    if padrao and '--todos' not in a:  # só os motions mais fortes entram sozinhos; --todos usa o banco inteiro
+        for g in grupos:
+            g['motions'] = [m for m in g['motions'] if m in padrao] or g['motions']
     if cta:
         alvo = next((g for g in grupos if g.get('recebe_cta')), grupos[0])
         alvo['gatilhos'] = [cta] + alvo['gatilhos']

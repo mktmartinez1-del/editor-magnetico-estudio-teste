@@ -1,0 +1,129 @@
+{
+ "id": "001-tres-passos-com-celular-3d",
+ "nome": "Três passos com celular 3D",
+ "tags": [
+  "3D",
+  "motion",
+  "podcast",
+  "passos",
+  "lista",
+  "tutorial",
+  "celular",
+  "número gigante",
+  "calmo",
+  "premium"
+ ],
+ "usar_quando": "dicas numeradas, tutorial de aplicativo, passo a passo, truques, \"3 jeitos de fazer X\"",
+ "origem": "Pinterest",
+ "ritmo": {
+  "cortes_por_minuto": 19.8,
+  "plano_medio_s": 2.83,
+  "plano_mediano_s": 2.27,
+  "plano_curto_s": 0.96,
+  "plano_longo_s": 5.37,
+  "cortes_nos_3s": 1
+ },
+ "gancho": "Número gigante com a quantidade de dicas entra em desfoque já no primeiro meio segundo, com o título da promessa ao lado, em 2 ou 3 linhas que vão se completando. Dois objetos 3D do assunto aparecem atrás dos ombros da pessoa. Por volta de 2,3 s, um leve zoom.",
+ "legenda": {
+  "resumo": "sem legenda corrida: título curto no topo, trocado a cada ideia",
+  "palavras_por_vez": 2.0,
+  "altura": 0.25,
+  "tamanho": 0.037,
+  "caixa": "normal",
+  "peso": "título em negrito, linha de apoio fina e pequena",
+  "destaque": "o número e a parte forte do título na cor de destaque; o resto na cor do texto"
+ },
+ "enquadramento": {
+  "resumo": "pessoa sentada, em tela cheia, plano médio, com espaço livre acima da cabeça para os títulos",
+  "zoom": "câmera parada, com um leve zoom de vez em quando"
+ },
+ "motion": {
+  "tipos": [
+   "número gigante que some em degradê",
+   "contador de passos 1-2-3 no topo",
+   "selo vertical com ícone ao lado do título",
+   "celular 3D em tela cheia mostrando o passo",
+   "objetos 3D atrás da pessoa"
+  ],
+  "densidade": "alta nos títulos; cerca de metade do tempo é celular em tela cheia, metade é a pessoa"
+ },
+ "transicoes": "corte seco da pessoa para o celular; textos entram e saem em desfoque com transparência",
+ "broll": "nenhum; o papel do B-roll é da gravação de tela dentro do celular 3D",
+ "energia": "calma e segura, com ar premium: fundo escuro, luz quente e poucos elementos por vez",
+ "som": {
+  "volume_lufs": -14.1,
+  "musica": "não medido"
+ },
+ "como_fazer": {
+  "estilo": "podcast",
+  "motions": [
+   "m16",
+   "m31",
+   "m01",
+   "m11"
+  ],
+  "roteiro": {
+   "zoom": "nenhum",
+   "legY": 250,
+   "textoAni": "composto",
+   "legAni": "desfoque",
+   "corte": "impulso"
+  },
+  "passos": "Cada passo tem dois tempos: pessoa em tela cheia com o número gigante (textos com y 400 e tam 130 a 150) e, no corte seco, o celular 3D em tela cheia (m16 conversa, m31 painel, m01 tour do app) por 3 a 6 s. Títulos dos motions vazios, porque a legenda no topo já faz esse papel. O último motion vai até o fim do vídeo. Ainda não temos pronto: contador 1-2-3 com selo ao lado do número e objetos 3D atrás da pessoa."
+ },
+ "cores_e_fontes": "Cores e fontes vêm da marca ou da escolha da pessoa, nunca da referência.",
+ "medidas": {
+  "plano_medio": 2.83,
+  "movimento": 10.91,
+  "palavras_por_vez": 2.0,
+  "legenda_y": 0.25,
+  "legenda_tam": 0.037,
+  "rosto_em": 0.5,
+  "rosto_tam": 0.136,
+  "rosto_y": 0.46,
+  "texto_em": 0.58
+ },
+ "o_que_importa": {
+  "peso_extra": [],
+  "pesos": {}
+ },
+ "som_design": {
+  "ouvido": false,
+  "nota": "Os efeitos sonoros da referência não foram ouvidos nem identificados: só o volume geral foi medido. Os eventos são a nossa sugestão, no segundo do que se vê na tela.",
+  "eventos": [
+   {
+    "quando": "número gigante entra",
+    "som": "impacto-suave"
+   },
+   {
+    "quando": "corte para o celular",
+    "som": "whoosh"
+   },
+   {
+    "quando": "toque na tela",
+    "som": "clique"
+   }
+  ]
+ },
+ "camera": [
+  {
+   "movimento": "leve zoom de vez em quando",
+   "no_estudio": "zoom nenhum ou suave"
+  }
+ ],
+ "tipografia": {
+  "carater": "sem serifa pesada no número e no título, fina no apoio",
+  "uso": "Só quando a pessoa deixa a escolha com o Claude. Com marca ou fonte escolhida, usar a da pessoa."
+ },
+ "motor": {
+  "pronto": [
+   "celular 3D em tela cheia",
+   "título no topo",
+   "câmera parada",
+   "texto que entra e sai em desfoque",
+   "número da etapa no topo",
+   "objetos 3D na frente e atrás da pessoa"
+  ],
+  "falta": []
+ }
+}

@@ -1,0 +1,42 @@
+{
+ "colagem-recortes": {
+  "nome": "Colagem de recortes",
+  "faz": "Figuras e objetos recortados em profundidades diferentes, na frente e atrás da palavra",
+  "base": "as camadas já existem (props do estilos.py); faltam figuras recortadas de fotos"
+ },
+ "fundo-trocado": {
+  "nome": "Fundo trocado atrás da pessoa",
+  "faz": "A cena do assunto se abre atrás da pessoa, que continua do mesmo tamanho",
+  "base": "efeito tela-verde, que hoje encolhe a pessoa"
+ },
+ "broll-cartao": {
+  "nome": "B-roll em cartão",
+  "faz": "Vídeo de apoio de cantos arredondados sobre fundo liso, com a legenda por cima",
+  "base": "broll.py e modo card dos motions"
+ },
+ "camera-continua": {
+  "nome": "Câmera contínua entre motions",
+  "faz": "Todos os motions em um plano só; a câmera desliza de um para o outro, sem corte",
+  "base": "a travessia do padrão já leva de uma cena à outra; falta o plano único com várias cenas"
+ },
+ "texto-preso": {
+  "nome": "Texto preso à mão ou à pessoa",
+  "faz": "Número ou etiqueta acompanha o dedo, a mão ou o boné",
+  "base": "efeito texto-colado, por construir"
+ },
+ "tela-curvada": {
+  "nome": "Tela curvada",
+  "faz": "Gravação de tela em perspectiva curva, abrindo de perto para longe",
+  "base": "variação do m03"
+ },
+ "fundo-textura": {
+  "nome": "Fundo com textura",
+  "faz": "Grade, papel rasgado e faixa diagonal atrás dos cartões",
+  "base": "opção de fundo nos motions"
+ },
+ "tratamento-cena": {
+  "nome": "Momento em preto e branco com facho de luz",
+  "faz": "Uma frase forte vira cena dramática por 1 a 2 s",
+  "base": "efeito holofote"
+ }
+}

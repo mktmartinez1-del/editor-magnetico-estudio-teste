@@ -1,6 +1,7 @@
 <!doctype html><html><head><meta charset="utf-8"><title>R02 · Tela dividida · um motion por frase</title>
 <style>
 @font-face{font-family:I;src:url(../../assets/fonts/Inter.ttf);font-weight:100 900}
+@font-face{font-family:SerifaForte;src:url(../../assets/fonts/InstrumentSerif-Italic.ttf);font-style:italic}
 @font-face{font-family:S;src:url(../../assets/fonts/InstrumentSerif-Italic.ttf);font-style:italic}
 :root{--bg:#090B0A;--card:#121513;--card2:#181c19;--line:#29302b;--ink:#E7E9EC;--sub:#A4AAB2;--ac:#CEFA20;--acg:var(--ac);--onac:#090B0A;--red:#FF5A4E;--deep:#0d100e;--soft:#20251f;--muted:#232a25;--sky:#69A1E0}
 html,body{margin:0;background:#000;overflow:hidden}
@@ -22,6 +23,10 @@ html,body{margin:0;background:#000;overflow:hidden}
 .liga:before{left:40px}.liga:after{right:40px}
 #leg{position:absolute;left:0;width:1080px;text-align:center;font-weight:900;font-size:86px;letter-spacing:-.04em;z-index:30;color:#fff;-webkit-text-stroke:9px #000;paint-order:stroke fill;white-space:nowrap}
 #leg .ac{color:var(--ac)}
+#atr .let,#peito .let{position:absolute;left:0;width:1080px;white-space:nowrap;line-height:.95}
+.recorte #card{background:none;box-shadow:none}.recorte #painel{-webkit-mask-image:linear-gradient(#000 82%,transparent 98%)}.recorte .liga{display:none}
+#frt .let{position:absolute;left:0;width:1080px;text-align:center;white-space:nowrap;line-height:.95;font-weight:800;z-index:35}
+#frt .let em{font-style:normal;display:inline-block}
 #tapa{position:absolute;left:0;width:1080px;z-index:25;backdrop-filter:blur(24px);-webkit-backdrop-filter:blur(24px);-webkit-mask-image:linear-gradient(transparent,#000 25%,#000 75%,transparent);opacity:0;pointer-events:none}
 #card{position:absolute;overflow:hidden;z-index:20;background:#000;box-shadow:0 30px 90px rgba(0,0,0,.6),0 0 0 2px rgba(255,255,255,.08)}
 #card video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
@@ -47,11 +52,15 @@ html,body{margin:0;background:#000;overflow:hidden}
     <div id="cab"><div id="h1"></div><div id="h2"></div></div>
     <div id="mundo"><div id="trilho" style="position:absolute;left:0;top:0"></div></div>
   </div>
-  <div id="card"><video id="v" muted playsinline preload="auto"></video></div>
+  <div id="card"><div id="imp" style="position:absolute;inset:0;transform-origin:50% 38%"><video id="v" muted playsinline preload="auto"></video><div id="pAtras"></div><div id="atr"></div><video id="vp" muted playsinline preload="auto" style="display:none"></video><div id="chao"></div><div id="pFrente"></div><div id="peito"></div></div></div>
+  <div id="topo" style="position:absolute;inset:0;z-index:36;pointer-events:none"></div>
+  <div id="frt"></div>
   <div id="tapa"></div><div id="leg"></div>
 </div>
+<script src="../motor/textanim.js"></script>
+<script src="../motor/tela.js"></script>
 <script>
-// Tela dividida do Estúdio: em cima um motion por frase (o editor escolhe, ilustrando ao pé da letra o que é dito),
+// Tela dividida do Editor Magnético Pro: em cima um motion por frase (o editor escolhe, ilustrando ao pé da letra o que é dito),
 // embaixo a pessoa num cartão; legenda de uma palavra entre os dois; "cheia" = respiro com o rosto em tela cheia.
 // CONTEUDO = {dur, video, off?, rosto (trilha do motor/enquadrar.py: segue o rosto sozinho) ou focoY/focoYcheia (enquadramento fixo %), tapaY (y da legenda gravada no original, p/ borrar), legYcheia, palavras:[[ini,fim,'palavra']], destaques:['palavra'], cheia:[[ini,fim]],
 //   cores:{bg,card,card2,line,ink,sub,ac,acg (preenchimento, pode ser gradiente),onac (texto sobre o destaque),red,deep,soft,muted,sky} = tema da marca da pessoa,
@@ -195,8 +204,8 @@ const T={
    b.style.transform=`translate(${(-1000*out).toFixed(1)}px,${(y+(1-ent)*60).toFixed(1)}px) rotate(${(-16*out).toFixed(2)}deg) scale(${s.toFixed(3)})`;
    const st=b.querySelector('[data-s]'),a=u-tk;st.style.opacity=cl(a/.05);st.style.transform=`rotate(-7deg) scale(${(1.8-.8*eo(cl(a/.16))).toFixed(3)})`;});}}
 };
-// ---- montagem (montar() refaz tudo; o Editor do Estúdio chama de novo a cada mudança)
-const V=$('v');let CN=[],DEST=new Set(),cabAtual=-1,TOCANDO=false;
+// ---- montagem (montar() refaz tudo; o Editor Magnético Pro (ajustes) chama de novo a cada mudança)
+const V=$('v'),VP=$('vp');let CN=[],DEST=new Set(),cabAtual=-1,TOCANDO=false;
 let CORES=[];
 function montar(nc){if(nc)C=Object.assign({},PADRAO,nc);
   const st=$('stage').style;CORES.forEach(k=>st.removeProperty(k));CORES=Object.entries(Object.assign(C.cores&&C.cores.ac&&!C.cores.acg?{acg:C.cores.ac}:{},C.cores||{})).map(([k,v])=>{st.setProperty('--'+k,v);return '--'+k;});
@@ -204,6 +213,12 @@ function montar(nc){if(nc)C=Object.assign({},PADRAO,nc);
   $('stage').classList.toggle('umafonte',C.fonte==='uma');
   $('trilho').innerHTML=CN.map((c,i)=>`<div class="cena" id="c${i}" style="left:${i*1080}px;top:${+(c.dy||0)}px">${(T[c.tipo]||T.saldo).m(c)}</div>`).join('')+
     CN.slice(1).map((c,i)=>`<div class="liga" style="left:${i*1080+880}px;width:400px"></div>`).join('');
+  const RC=C.recorte&&C.pessoa;$('stage').classList.toggle('recorte',!!RC);
+  // padrão do Editor Magnético: a pessoa recortada fica no mesmo fundo do motion; na tela cheia, a palavra gigante entra atrás dela
+  if(RC){if(VP.getAttribute('src')!==C.pessoa)VP.src=C.pessoa;V.style.display='none';VP.style.display='block';VP.style.filter=`contrast(1.04) saturate(1.06) drop-shadow(0 0 20px color-mix(in srgb,var(--ac) 17%,transparent))`;TELA.cores($('stage'),C.recorte.cores);
+    $('chao').style.cssText='position:absolute;left:0;right:0;bottom:0;height:22%;background:linear-gradient(transparent,var(--bg) 94%)';$('pFrente').innerHTML=$('pAtras').innerHTML=$('topo').innerHTML='';TELA.montarProps(C.props,$('pFrente'),$('pAtras'));TELA.montarSelos(C.selos,$('topo'));}
+  const lt=q=>(C.letras||[]).map((L,i)=>(L.camada==='atras'?1:L.camada==='peito'?2:0)===q?`<div class="let" id="L${i}" style="top:${L.y}px;font-size:${L.tam}px"></div>`:'').join('');$('atr').innerHTML=lt(1);$('peito').innerHTML=lt(2);
+  $('frt').innerHTML=lt(0);(C.letras||[]).forEach((L,i)=>TXA.montar($('L'+i),L));
   if(V.getAttribute('src')!==C.video)V.src=C.video;cabAtual=-1;DEST=new Set((C.destaques||[]).map(w=>w.toLowerCase()));}
 montar();
 const sp1=s=>String(s).split(' ').map(w=>`<span>${w} </span>`).join('');
@@ -215,12 +230,13 @@ function temposFala(c,n){const ws=(String(c.h1||'')+' '+String(c.h2||'')).split(
   const P=C.palavras.filter(p=>p[0]>=c.ini-.4&&p[0]<c.ini+c._d),usado=new Set(),out=[];let ant=c.ini-.05;
   ws.forEach(w=>{const k=P.findIndex((p,i)=>!usado.has(i)&&nrm(p[2])===w);if(k>=0){usado.add(k);ant=Math.max(ant,P[k][0]-.1);}out.push(Math.max(c.ini-.3,ant));});return out;} // nunca antes da fala, sempre na ordem de leitura
 const limpa=w=>String(w).replace(/[.,!?:;]+$/,'');
-function cheiaK(t){let f=0;for(const[a,b]of C.cheia||[])f=Math.max(f,Math.min(cl((t-a)/.22),cl((b-t)/.22)));return e5(f);}
+function cheiaK(t){let f=0;for(const[a,b]of C.cheia||[])f=C.troca==='impulso'?(t>=a&&t<b?1:f):Math.max(f,Math.min(cl((t-a)/.22),cl((b-t)/.22)));return e5(f);}
 function quadro(t){
   // câmera anda pelo trilho de motions
-  let x=0;CN.forEach((c,i)=>{if(i>0)x+=1080*e5(cl((t-c.ini+.3)/.55));});
+  let x=0;const adi=c=>(C.cheia||[]).some(([a,b])=>c.ini>a+.05&&c.ini<=b+.3)?.95:.3; // durante a tela cheia, o trilho já anda escondido
+  CN.forEach((c,i)=>{if(i>0)x+=1080*e5(cl((t-c.ini+adi(c))/.55));});
   $('trilho').style.transform=`translateX(${(-x).toFixed(1)}px)`;
-  const cur=CN.reduce((n,c,i)=>t>=c.ini-.3?i:n,0);
+  const cur=CN.reduce((n,c,i)=>t>=c.ini-adi(c)?i:n,0);
   CN.forEach((c,i)=>{const el=$('c'+i);if(Math.abs(i-cur)>1){el.style.visibility='hidden';return;}el.style.visibility='visible';T[c.tipo].q(el,c,t-c.ini);});
   // cabeçalho: a frase se escreve palavra a palavra
   const ci=CN.reduce((n,c,i)=>t>=c.ini-.05?i:n,0),c=CN[ci];
@@ -229,16 +245,20 @@ function quadro(t){
   ws.forEach((w,k)=>{const a=(tf[k]!=null?t-tf[k]:u-.05-k*st),kk=sp(a,18,.7);w.style.opacity=cl(a/.1);w.style.transform=`translateY(${((1-kk)*28).toFixed(1)}px)`;w.style.filter=k>=$('h1').children.length?`blur(${(8*(1-cl(a/.25))).toFixed(1)}px)`:'none';});
   const sw=1-cl((t-(c.ini+c._d)+.25)/.2);$('cab').style.opacity=sw.toFixed(3);
   // cartão da pessoa: dividido <-> tela cheia
-  const f=cheiaK(t),R=[lerp(40,0,f),lerp(1076,0,f),lerp(1000,1080,f),lerp(806,1920,f),lerp(44,0,f)];
+  const f=cheiaK(t),rc=C.recorte&&C.pessoa,R=rc?[0,lerp(1076,0,f),1080,lerp(844,1920,f),0]:[lerp(40,0,f),lerp(1076,0,f),lerp(1000,1080,f),lerp(806,1920,f),lerp(44,0,f)];
+  if(rc){const p=$('painel').style;p.opacity=(1-cl(f*1.5)).toFixed(3);p.transform=`scale(${(1+.5*f).toFixed(4)})`;p.filter=f>.01?`blur(${(14*f).toFixed(1)}px)`:'none';for(const id of['atr','peito','pFrente','pAtras'])$(id).style.opacity=cl((f-.55)/.4).toFixed(3);TELA.quadroProps(C.props,t,1);TELA.quadroSelos(C.selos,t);}
   const cd=$('card');Object.assign(cd.style,{left:R[0]+'px',top:R[1]+'px',width:R[2]+'px',height:R[3]+'px',borderRadius:R[4]+'px'});
   if(RT&&V.videoWidth)enquadra(t,R[2],R[3],f);else V.style.objectPosition=`50% ${lerp(C.focoY??24,C.focoYcheia??40,f).toFixed(1)}%`;
+  // corte com impulso, clarão e letreiros (motor/tela.js e motor/textanim.js)
+  TELA.aplicar($('imp'),t,C.impulsos);TELA.clarao(t,C.claroes,$('stage'));
+  (C.letras||[]).forEach((L,i)=>{const el=$('L'+i),on=t>=L.ini-.05&&t<L.fim+.6;el.style.visibility=on?'visible':'hidden';if(on)TXA.quadro(el,L,t);});
   // legenda de uma palavra
   const P=C.palavras;let w=null;for(let i=0;i<P.length;i++){if(P[i][0]<=t&&t<((P[i+1]||[])[0]??P[i][1]+.4)&&t<P[i][1]+.6)w=P[i];}
   const lg=$('leg');if(w){const tx=limpa(w[2]);lg.innerHTML=`<span class="${DEST.has(tx.toLowerCase())?'ac':''}">${tx}</span>`;const k=eo(cl((t-w[0])/.12));lg.style.opacity=1;lg.style.transform=C.legenda==='seca'?'none':`scale(${(1.14-.14*k).toFixed(3)})`;}else lg.style.opacity=0;
   lg.style.top=lerp(966,C.legYcheia??1430,f).toFixed(1)+'px';
   // tapa: borra a legenda que já vem gravada no vídeo original (só aparece na tela cheia)
   const tp=$('tapa');if(C.tapaY){tp.style.top=(C.tapaY-90)+'px';tp.style.height='180px';tp.style.opacity=f.toFixed(3);}
-  if(!TOCANDO){const vt=Math.min(t+(C.off||0),(V.duration||999)-.04);if(Math.abs(V.currentTime-vt)>.001)V.currentTime=vt;}
+  if(!TOCANDO){const vt=Math.min(t+(C.off||0),(V.duration||999)-.04);if(Math.abs(V.currentTime-vt)>.001)V.currentTime=vt;if(C.recorte&&C.pessoa&&Math.abs(VP.currentTime-vt)>.001)VP.currentTime=vt;}
 }
 // enquadramento automático (CONTEUDO.rosto = trilha do enquadrar.py: [[t,cx,cy,h],...] ou {trilha:[...]}): o cartão segue o rosto,
 // rosto no terço de cima (com espaço para o cabelo), zoom fixo por estado (dividido / tela cheia), caminho já suavizado
@@ -247,15 +267,15 @@ function rostoEm(t){const tr=RT;t+=(C.off||0);if(t<=tr[0][0])return tr[0];for(le
 const ZR={};function zoomR(jw,jh,vw,vh){const k=jw+'x'+jh;if(ZR[k])return ZR[k];const base=Math.max(jw/vw,jh/vh);
   const zs=RT.map(a=>Math.min(1.6,Math.max(1,.30/Math.max(.05,a[3]*vh*base/jh)))).sort((a,b)=>a-b);return ZR[k]=zs[zs.length>>1];}
 function enquadra(t,jw,jh,f){const vw=V.videoWidth,vh=V.videoHeight,[,cx,cy,fh]=rostoEm(t);
-  const z=lerp(zoomR(1000,806,vw,vh),zoomR(1080,1920,vw,vh),f),s=Math.max(jw/vw,jh/vh)*z,W=vw*s,H=vh*s,fhw=fh*H/jh;
-  const ay=Math.max(lerp(.36,.30,f),.85*fhw+.06),x=cl(jw/2-cx*W,jw-W,0),y=cl(jh*ay-cy*H,jh-H,0);
-  Object.assign(V.style,{objectFit:'fill',inset:'auto',left:x.toFixed(1)+'px',top:y.toFixed(1)+'px',width:W.toFixed(1)+'px',height:H.toFixed(1)+'px'});}
+  const z=C.recorte&&C.pessoa?1:lerp(zoomR(1000,806,vw,vh),zoomR(1080,1920,vw,vh),f),s=Math.max(jw/vw,jh/vh)*z,W=vw*s,H=vh*s,fhw=fh*H/jh;
+  const rc=C.recorte&&C.pessoa,ay=rc?lerp(.5,.59,f):Math.max(lerp(.36,.30,f),.85*fhw+.06),x=cl(jw/2-cx*W,jw-W,0),y=cl(jh*ay-cy*H,jh-H,rc?400:0);
+  const po={objectFit:'fill',inset:'auto',left:x.toFixed(1)+'px',top:y.toFixed(1)+'px',width:W.toFixed(1)+'px',height:H.toFixed(1)+'px'};Object.assign(V.style,po);if(rc)Object.assign(VP.style,po);}
 const espera1=v=>(v.seeking||v.readyState<2)?new Promise(r=>{const h=()=>{v.removeEventListener('seeked',h);v.removeEventListener('loadeddata',h);r();};v.addEventListener('seeked',h);v.addEventListener('loadeddata',h);setTimeout(r,4000);}):Promise.resolve();
-window.esperar=()=>Promise.all([V,...[...document.querySelectorAll('[data-mv]')].filter(v=>v.closest('.cena').style.visibility!=='hidden')].map(espera1)).then(()=>new Promise(r=>requestAnimationFrame(()=>requestAnimationFrame(r))));
+window.esperar=()=>Promise.all([V,...(C.recorte&&C.pessoa?[VP]:[]),...[...document.querySelectorAll('[data-mv]')].filter(v=>v.closest('.cena').style.visibility!=='hidden')].map(espera1)).then(()=>new Promise(r=>requestAnimationFrame(()=>requestAnimationFrame(r))));
 const QS=new URLSearchParams(location.search),T0=+(QS.get('de')||0);window.DURATION=(+QS.get('ate')||C.dur)-T0;window.seek=t=>quadro(t+T0); // ?de=12&ate=20 renderiza só esse trecho (render em partes)
 document.fonts.ready.then(()=>window.seek(0));
 if(!location.search.includes('render')&&!location.search.includes('editor')){const t0=performance.now();const loop=()=>{quadro(((performance.now()-t0)/1000)%C.dur);requestAnimationFrame(loop);};requestAnimationFrame(loop);}
-// ---- ponte com o Editor do Estúdio (mesma origem: http://localhost do servir.py)
+// ---- ponte com o Editor Magnético Pro (ajustes) (mesma origem: http://localhost do servir.py)
 window.editor={t:0,aplicar(nc){montar(nc);quadro(this.t);},seek(t){this.t=t;quadro(t);},
   tocar(t,cb){TOCANDO=true;V.muted=false;V.currentTime=t+(C.off||0);const fim=()=>{this.pausar();cb&&cb(this.t,true);};
     const loop=()=>{if(!TOCANDO)return;const tt=V.currentTime-(C.off||0);this.t=tt;quadro(tt);cb&&cb(tt);if(tt>=C.dur-.04||V.ended)return fim();requestAnimationFrame(loop);};

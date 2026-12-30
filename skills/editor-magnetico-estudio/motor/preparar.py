@@ -137,8 +137,9 @@ def projeto_novo(pasta, estilo):
 
 def main():
     a = sys.argv[1:]
-    if not a: print(__doc__); sys.exit(1)
-    pasta = a.pop(0)
+    if not a or a[0].startswith("-") or os.path.isfile(os.path.expanduser(a[0])) or not any("=" in x for x in a[1:]):
+        print(__doc__); raise SystemExit("Uso: primeiro a pasta do projeto, depois papel=arquivo. Ex.: preparar.py ~/Constancy-Videos/projetos/2026-12-30_meu-video principal=/caminho/video.mp4")
+    pasta = os.path.expanduser(a.pop(0))
     estilo = "11"
     if "--estilo" in a:
         i = a.index("--estilo"); estilo = a[i + 1]; del a[i:i + 2]
